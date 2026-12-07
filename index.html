@@ -1617,10 +1617,72 @@ function purgeOldStorage(){
  }catch(e){}
 }
 
-function loadEmbedded(silent=false){
- purgeOldStorage();
- const n=importText(KELIMELER,'YDS & IELTS En Çok Çıkan Kelimeler',true,true);
- if(!silent){msg=n?n+' kelime güncellendi/eklendi.':'Tüm site kelimeleri güncel.';render()}
+function parse(line) {
+  const raw = String(line || '').trim();
+  if (!raw || raw.startsWith('#')) return null;
+
+  const seps = [' - ', ' – ', ' — ', '\t', '|', '='];
+  for (const sep of seps) {
+    const idx = raw.indexOf(sep);
+    if (idx > 0) {
+      const en = raw.slice(0, idx).trim();
+      const tr = raw
+        .slice(idx + sep.length)
+        .split(';')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .join('\n');
+      if (en && tr) return { en, tr, note: '' };
+    }
+  }
+  return { en: raw, tr: '', note: '' };
+}
+
+function loadEmbedded() {
+  W = [];
+  const deckName = 'YDS & IELTS En Çok Çıkan Kelimeler';
+  KELIMELER.split('\n').forEach(l => {
+    const t = l.trim();
+    if (!t || t.startsWith('#')) return;
+    const item = parse(t);
+    if (item && item.en) {
+      W.push({
+        id: uid(),
+        d: deckName,
+        en: item.en,
+        tr: item.tr,
+        note: item.note || '',
+        s: 'new',
+        w: 0,
+        k: 0
+      });
+    }
+  });
+}
+
+function studyHtml() {
+  const f = W.filter(w =>
+    (dk === 'all' || (w.d || 'Kelime') === dk) &&
+    (!sq || (w.en + ' ' + w.tr + ' ' + w.note).toLowerCase().includes(sq))
+  );
+  if (!f.length) return '<div class="box">Sonuç yok.</div>';
+
+  const g = {};
+  f.slice(0, 500).forEach(w => {
+    const d = w.d || 'Kelime';
+    (g[d] = g[d] || []).push(w);
+  });
+
+  return Object.entries(g).map(([d, a]) =>
+    `<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>` +
+    a.map(w =>
+      `<div class="sr"><div><b class="sen">${esc(w.en)}</b>` +
+      `<div class="str">${w.tr ? esc(w.tr) : '<i class="badt">cevap eksik</i>'}</div></div>` +
+      `<span class="pill">${ST[w.s]}</span>` +
+      `<button data-a="sp" data-v="${w.id}">🔊</button></div>`
+    ).join('') +
+    `</details>`
+  ).join('');
 }
 
 const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunamadı 🌱 Filtreyi değiştir ya da site listesini yeniden yükle.</p><button class="pri" data-a="reload">✨ Site kelimelerini yükle</button></div>';
@@ -1867,6 +1929,5 @@ function importText(t,d0,silent=false,overwriteEmbedded=false){t=t.trim();let it
 setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
 
 loadEmbedded(true);
-initSB();
 render();
 </script></body></html>
