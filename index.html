@@ -52,7 +52,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 <h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),K='vocab_ielts_yds_v6';
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v7';
 const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
 
 const KELIMELER = `
@@ -1551,21 +1551,12 @@ function cleanTableLine(line){
  return t;
 }
 
-function formatMeaningLines(rawTr, defaultNote){
- const notes=[];
- if(defaultNote)notes.push(defaultNote.trim());
- const parts=rawTr.split(';').map(p=>p.trim()).filter(Boolean);
- const lines=parts.map(part=>{
-  const m=part.match(/^(.*?)\s*[\(\[]((?:n|v|adj|adv|conj|prep|pron|interj)\.?|isim|fiil|sıfat|zarf|bağlaç|edat|zamir)[\)\]]\s*$/i);
-  if(m){
-   const txt=m[1].trim().replace(/[;,]\s*$/,'').trim()||part;
-   const tag=m[2].trim();
-   if(!notes.includes(tag))notes.push(tag);
-   return `${txt} (${tag})`;
-  }
-  return part;
- });
- return {tr:lines.join('\n'), note:notes.join(' · ')};
+function splitMeaningsToLines(rawTr){
+ return rawTr
+  .split(';')
+  .map(p=>p.trim())
+  .filter(Boolean)
+  .join('\n');
 }
 
 function parse(line){
@@ -1575,27 +1566,23 @@ function parse(line){
  for(const s of [' - ',' – ',' — ','\t','|','=']){
   const i=line.indexOf(s);
   if(i>0){
-   let en=line.slice(0,i).trim();
-   let rawTr=line.slice(i+s.length).trim();
-   let initNote='';
-   const mEn=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,18})[\)\]]$/);
-   if(mEn){en=mEn[1].trim();initNote=mEn[2].trim()}
-   const fm=formatMeaningLines(rawTr,initNote);
-   if(en&&fm.tr)return{en,tr:fm.tr,note:fm.note};
+   const en=line.slice(0,i).trim();
+   const tr=splitMeaningsToLines(line.slice(i+s.length).trim());
+   if(en&&tr)return{en,tr,note:''};
   }
  }
  const ci=line.indexOf(':');
  if(ci>0){
   const en=line.slice(0,ci).trim();
-  const fm=formatMeaningLines(line.slice(ci+1).trim(),'');
-  if(en&&fm.tr)return{en,tr:fm.tr,note:fm.note};
+  const tr=splitMeaningsToLines(line.slice(ci+1).trim());
+  if(en&&tr)return{en,tr,note:''};
  }
  return{en:line,tr:'',note:''};
 }
 
 function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kelime')+'|'+w.en.toLowerCase()+'|'+w.tr.toLowerCase()));
  for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
-  W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:x.tr||'',note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
+  W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:splitMeaningsToLines(x.tr||''),note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
  if(!silent||n>0)save();return n}
 
 function loadEmbedded(silent=false){
