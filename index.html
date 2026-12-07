@@ -1729,17 +1729,35 @@ function rCard(m){if(!C||!pool().includes(C))nextCard();if(!C)return m.innerHTML
  m.innerHTML=`<div class="fc ${flip?'fl':''}" data-a="flip"><div class="in"><div class="face f"><div class="en">${esc(C.en)}</div><div class="mu">Çevirmek için dokun / Boşluk</div><div class="mu">${ST[C.s]}</div></div><div class="face b"><div class="tr">${esc(C.tr)}</div>${C.note?`<div class="mu">${esc(C.note)}</div>`:''}<div class="mu">${esc(C.en)}</div></div></div></div>
  <div class="row"><button data-a="speak" title="S">🔊</button><button class="bad" data-a="rate" data-v="again">1 Tekrar</button><button class="wa" data-a="rate" data-v="hard">2 Zor</button><button class="ok" data-a="rate" data-v="good">3 Biliyorum</button></div>`}
 
-const ans=w=>qd=='en'?w.tr:w.en,qst=w=>qd=='en'?w.en:w.tr;
-function rQuiz(m){
- if(!Q){m.innerHTML=`<div class="box"><div class="row"><button class="${qd=='en'?'on':''}" data-a="qdir" data-v="en">İngilizce → Türkçe</button><button class="${qd=='tr'?'on':''}" data-a="qdir" data-v="tr">Türkçe → İngilizce</button></div><button class="pri" data-a="qstart">Teste başla (10 soru)</button><p class="mu">${msg}</p></div>`;return}
- if(Q.i>=Q.l.length){m.innerHTML=`<div class="box"><h3>Sonuç: ${Q.ok} / ${Q.l.length}</h3>${Q.bad.length?'<p>Yanlışlar:</p>'+Q.bad.map(w=>`<div>${esc(w.en)} — ${esc(w.tr)}</div>`).join(''):'<p class="okt">Hepsi doğru!</p>'}<button class="pri" data-a="qreset">Yeni test</button></div>`;return}
- const w=Q.l[Q.i];
- if(!Q.o){const all=W.filter(x=>x.tr&&x.id!=w.id&&ans(x).toLowerCase()!=ans(w).toLowerCase()),u=[];
-  for(const x of shuf(all)){if(u.length>=3)break;if(!u.some(y=>ans(y).toLowerCase()==ans(x).toLowerCase()))u.push(x)}
-  Q.o=shuf([w,...u]).map(ans)}
- m.innerHTML=`<div class="mu">Soru ${Q.i+1}/${Q.l.length}</div><div class="card" style="cursor:default"><div class="en">${esc(qst(w))}</div>${qd=='en'?`<button data-a="speak">🔊</button>`:''}</div>
- ${Q.o.map((o,i)=>`<button class="opt ${Q.a!=null?(o==ans(w)?'c':i==Q.a?'w':''):''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}
- ${Q.a!=null?'<button class="pri" data-a="qnext">Sonraki (Enter)</button>':''}`}
+const formatQuizText = t => String(t || '').replace(/\s*\n+\s*/g, ', ').trim();
+const ans = w => qd == 'en' ? formatQuizText(w.tr) : w.en;
+const qst = w => qd == 'en' ? w.en : formatQuizText(w.tr);
+
+function rQuiz(m) {
+  if (!Q) {
+    m.innerHTML = `<div class="box"><div class="row"><button class="${qd == 'en' ? 'on' : ''}" data-a="qdir" data-v="en">İngilizce → Türkçe</button><button class="${qd == 'tr' ? 'on' : ''}" data-a="qdir" data-v="tr">Türkçe → İngilizce</button></div><button class="pri" data-a="qstart">Teste başla (10 soru)</button><p class="mu">${msg}</p></div>`;
+    return;
+  }
+  if (Q.i >= Q.l.length) {
+    m.innerHTML = `<div class="box"><h3>Sonuç: ${Q.ok} / ${Q.l.length}</h3>${Q.bad.length ? '<p>Yanlışlar:</p>' + Q.bad.map(w => `<div>${esc(w.en)} — ${esc(formatQuizText(w.tr))}</div>`).join('') : '<p class="okt">Hepsi doğru!</p>'}<button class="pri" data-a="qreset">Yeni test</button></div>`;
+    return;
+  }
+  const w = Q.l[Q.i];
+  const targetAns = ans(w);
+  if (!Q.o) {
+    const all = W.filter(x => x.tr && x.id != w.id && ans(x).toLowerCase() != targetAns.toLowerCase());
+    const u = [];
+    for (const x of shuf(all)) {
+      if (u.length >= 3) break;
+      const cand = ans(x);
+      if (!u.some(y => y.toLowerCase() == cand.toLowerCase())) u.push(cand);
+    }
+    Q.o = shuf([targetAns, ...u]);
+  }
+  m.innerHTML = `<div class="mu">Soru ${Q.i + 1}/${Q.l.length}</div><div class="card" style="cursor:default"><div class="en">${esc(qst(w))}</div>${qd == 'en' ? `<button data-a="speak">🔊</button>` : ''}</div>
+  ${Q.o.map((o, i) => `<button class="opt ${Q.a != null ? (o == targetAns ? 'c' : i == Q.a ? 'w' : '') : ''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}
+  ${Q.a != null ? '<button class="pri" data-a="qnext">Sonraki (Enter)</button>' : ''}`;
+}
 
 function nextW(){const p=pool();R=p.length?{w:pick(p,R&&R.w.id),h:0,r:null,v:''}:null}
 function rWrite(m){if(!R||!pool().includes(R.w))nextW();if(!R)return m.innerHTML=empty();
