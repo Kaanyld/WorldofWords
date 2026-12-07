@@ -1903,7 +1903,7 @@ function rDuelTab(m) {
   m.innerHTML = `<div class="box"><h3>⚔️ Düello</h3><p class="mu">Kendi kelimelerinden 8 soru, soru başına ${DT} sn, otomatik sesli okuma ve hız bonusu.<br>Aktif kaynak: <b>${dk == 'all' ? 'Tüm dersler' : esc(dk)}</b> (${p.length} uygun kelime)</p><button class="pri" data-a="dmake">Düello kur</button><div class="row" style="margin-top:10px"><input id="dc" placeholder="Düello kodu" style="text-transform:uppercase"><button data-a="djoin">Katıl</button></div><p class="mu">${esc(dm)}</p></div>`;
 }
  SB=supabase.createClient(u,k);
- SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})}
+ SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})
 async function pullState(){try{const{data}=await SB.from('states').select('data').eq('user_id',ME.id).maybeSingle();
  if(data?.data){const d=data.data;
   if(d.ver===LIST_VER){
