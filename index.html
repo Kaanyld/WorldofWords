@@ -52,7 +52,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 <h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),K='vocab_ielts_yds_v10',LIST_VER='2026_12_07_v10';
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v11';
 const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
 
 const KELIMELER = `
@@ -1539,20 +1539,8 @@ function mark(w,r){xp(r);w.w=w.w||0;w.k=w.k||0;
  save()}
 function speak(t){if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
 
-function cleanTableLine(line){
- const t=line.trim();
- if(!t)return null;
- if(/^(# |YDS İngilizce|DC:|Sıra İngilizce|Enes Özdemir)/.test(t))return null;
- if(/^\d{4}\s+(YDS|Nisan|Ekim|Kasım|Mart|Aralık|Ocak|Şubat)\b/i.test(t))return null;
- const mRow=t.match(/^\d+\s+([A-Za-z-]+(?:\s+\([^)]+\))?)\s+(isim|sıfat|zarf|fiil|bağlaç|edat|zamir|n\.|v\.|adj\.|adv\.|conj\.|prep\.)\s+(.+?)(?:\s+\d+(?:\s+\d+){3,}.*)?$/i);
- if(mRow){
-  return `${mRow[1].trim()} - ${mRow[3].trim()} (${mRow[2].trim()})`;
- }
- return t;
-}
-
 function splitMeaningsToLines(rawTr){
- return rawTr
+ return String(rawTr||'')
   .split(';')
   .map(p=>p.trim())
   .filter(Boolean)
@@ -1560,128 +1548,49 @@ function splitMeaningsToLines(rawTr){
 }
 
 function parse(line){
- const cleaned=cleanTableLine(line);
- if(!cleaned)return null;
- line=cleaned;
- for(const s of [' - ',' – ',' — ','\t','|','=']){
-  const i=line.indexOf(s);
+ const raw=String(line||'').trim();
+ if(!raw||raw.startsWith('#'))return null;
+ const m=raw.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+ if(m){
+  const en=m[1].trim();
+  const tr=splitMeaningsToLines(m[2].trim());
+  if(en&&tr)return{en,tr,note:''};
+ }
+ for(const s of ['\t','|','=']){
+  const i=raw.indexOf(s);
   if(i>0){
-   const en=line.slice(0,i).trim();
-   const tr=splitMeaningsToLines(line.slice(i+s.length).trim());
+   const en=raw.slice(0,i).trim();
+   const tr=splitMeaningsToLines(raw.slice(i+s.length).trim());
    if(en&&tr)return{en,tr,note:''};
   }
  }
- const ci=line.indexOf(':');
+ const ci=raw.indexOf(':');
  if(ci>0){
-  const en=line.slice(0,ci).trim();
-  const tr=splitMeaningsToLines(line.slice(ci+1).trim());
+  const en=raw.slice(0,ci).trim();
+  const tr=splitMeaningsToLines(raw.slice(ci+1).trim());
   if(en&&tr)return{en,tr,note:''};
  }
- return{en:line,tr:'',note:''};
+ return{en:raw,tr:'',note:''};
 }
 
-function addItems(a,silent=false,overwriteEmbedded=false){
- let n=0;
- const byKey=new Map(W.map((w,idx)=>[(w.d||'Kelime')+'|'+w.en.toLowerCase(),idx]));
- for(const x of a){
-  if(!x||!x.en)continue;
-  const deckName=x.d||'Kelime';
-  const cleanTr=splitMeaningsToLines(x.tr||'');
-  const k=deckName+'|'+x.en.toLowerCase();
-  if(byKey.has(k)){
-   const existing=W[byKey.get(k)];
-   if(overwriteEmbedded&&cleanTr&&(existing.tr!==cleanTr||existing.note!==(x.note||''))){
-    existing.tr=cleanTr;
-    existing.note=x.note||'';
-    n++;
-   }
-   continue;
+function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kelime')+'|'+w.en.toLowerCase()+'|'+w.tr.toLowerCase()));
+ for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
+  W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:splitMeaningsToLines(x.tr||''),note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
+ if(!silent||n>0)save();return n}
+
+function loadEmbedded(silent=false){
+ const deckName='YDS & IELTS En Çok Çıkan Kelimeler';
+ const parsed=[];
+ KELIMELER.split(/\r?\n/).forEach(l=>{
+  const item=parse(l);
+  if(item&&item.en){
+   parsed.push({id:uid(),d:deckName,en:item.en,tr:item.tr,note:item.note||'',s:'new',w:0,k:0});
   }
-  W.push({id:uid(),d:deckName,en:x.en,tr:cleanTr,note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});
-  byKey.set(k,W.length-1);
-  n++;
- }
- if(!silent||n>0)save();
- return n;
-}
-
-function purgeOldStorage(){
- try{
-  Object.keys(localStorage).forEach(k=>{
-   if(k.startsWith('vocab_ielts_yds_')&&k!==K&&k!==K+'_s'&&k!==K+'_cfg'&&k!==K+'_room'){
-    localStorage.removeItem(k);
-   }
-  });
-  // Eski bozuk kayıtları temizle
-  W=W.filter(w=>w&&w.en&&!/\s[-–—]\s/.test(w.en));
- }catch(e){}
-}
-
-function parseLineItem(line) {
-  const raw = String(line || '').trim();
-  if (!raw || raw.startsWith('#')) return null;
-
-  // İlk " - " (veya tire) ayrıcından solunu İngilizce, sağını Türkçe yap
-  const m = raw.match(/^(.+?)\s+[-–—]\s+(.+)$/);
-  if (!m) return { en: raw, tr: '', note: '' };
-
-  const en = m[1].trim();
-  const tr = m[2]
-    .split(';')
-    .map(part => part.trim())
-    .filter(Boolean)
-    .join('\n');
-
-  return { en, tr, note: '' };
-}
-
-function loadEmbedded() {
-  const deckName = 'YDS & IELTS En Çok Çıkan Kelimeler';
-  const lines = KELIMELER.split(/\r?\n/);
-  const parsed = [];
-
-  for (const line of lines) {
-    const item = parseLineItem(line);
-    if (!item || !item.en) continue;
-    parsed.push({
-      id: uid(),
-      d: deckName,
-      en: item.en,
-      tr: item.tr,
-      note: item.note || '',
-      s: 'new',
-      w: 0,
-      k: 0
-    });
-  }
-
-  W = parsed;
-  try { localStorage.setItem(K, JSON.stringify(W)); } catch (e) {}
-}
-
-function studyHtml() {
-  const f = W.filter(w =>
-    (dk === 'all' || (w.d || 'Kelime') === dk) &&
-    (!sq || (w.en + ' ' + w.tr + ' ' + w.note).toLowerCase().includes(sq))
-  );
-  if (!f.length) return '<div class="box">Sonuç yok.</div>';
-
-  const g = {};
-  f.slice(0, 500).forEach(w => {
-    const d = w.d || 'Kelime';
-    (g[d] = g[d] || []).push(w);
-  });
-
-  return Object.entries(g).map(([d, a]) =>
-    `<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>` +
-    a.map(w =>
-      `<div class="sr"><div><b class="sen">${esc(w.en)}</b>` +
-      `<div class="str">${w.tr ? esc(w.tr) : '<i class="badt">cevap eksik</i>'}</div></div>` +
-      `<span class="pill">${ST[w.s]}</span>` +
-      `<button data-a="sp" data-v="${w.id}">🔊</button></div>`
-    ).join('') +
-    `</details>`
-  ).join('');
+ });
+ const existingCustom=W.filter(w=>w.d!==deckName);
+ W=[...parsed,...existingCustom];
+ save();
+ if(!silent){msg=parsed.length+' kelime yüklendi.';render()}
 }
 
 const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunamadı 🌱 Filtreyi değiştir ya da site listesini yeniden yükle.</p><button class="pri" data-a="reload">✨ Site kelimelerini yükle</button></div>';
@@ -1729,35 +1638,21 @@ function rCard(m){if(!C||!pool().includes(C))nextCard();if(!C)return m.innerHTML
  m.innerHTML=`<div class="fc ${flip?'fl':''}" data-a="flip"><div class="in"><div class="face f"><div class="en">${esc(C.en)}</div><div class="mu">Çevirmek için dokun / Boşluk</div><div class="mu">${ST[C.s]}</div></div><div class="face b"><div class="tr">${esc(C.tr)}</div>${C.note?`<div class="mu">${esc(C.note)}</div>`:''}<div class="mu">${esc(C.en)}</div></div></div></div>
  <div class="row"><button data-a="speak" title="S">🔊</button><button class="bad" data-a="rate" data-v="again">1 Tekrar</button><button class="wa" data-a="rate" data-v="hard">2 Zor</button><button class="ok" data-a="rate" data-v="good">3 Biliyorum</button></div>`}
 
-const formatQuizText = t => String(t || '').replace(/\s*\n+\s*/g, ', ').trim();
-const ans = w => qd == 'en' ? formatQuizText(w.tr) : w.en;
-const qst = w => qd == 'en' ? w.en : formatQuizText(w.tr);
+const formatQuizText=t=>String(t||'').replace(/\s*\n+\s*/g,', ').trim();
+const ans=w=>qd=='en'?formatQuizText(w.tr):w.en;
+const qst=w=>qd=='en'?w.en:formatQuizText(w.tr);
 
-function rQuiz(m) {
-  if (!Q) {
-    m.innerHTML = `<div class="box"><div class="row"><button class="${qd == 'en' ? 'on' : ''}" data-a="qdir" data-v="en">İngilizce → Türkçe</button><button class="${qd == 'tr' ? 'on' : ''}" data-a="qdir" data-v="tr">Türkçe → İngilizce</button></div><button class="pri" data-a="qstart">Teste başla (10 soru)</button><p class="mu">${msg}</p></div>`;
-    return;
-  }
-  if (Q.i >= Q.l.length) {
-    m.innerHTML = `<div class="box"><h3>Sonuç: ${Q.ok} / ${Q.l.length}</h3>${Q.bad.length ? '<p>Yanlışlar:</p>' + Q.bad.map(w => `<div>${esc(w.en)} — ${esc(formatQuizText(w.tr))}</div>`).join('') : '<p class="okt">Hepsi doğru!</p>'}<button class="pri" data-a="qreset">Yeni test</button></div>`;
-    return;
-  }
-  const w = Q.l[Q.i];
-  const targetAns = ans(w);
-  if (!Q.o) {
-    const all = W.filter(x => x.tr && x.id != w.id && ans(x).toLowerCase() != targetAns.toLowerCase());
-    const u = [];
-    for (const x of shuf(all)) {
-      if (u.length >= 3) break;
-      const cand = ans(x);
-      if (!u.some(y => y.toLowerCase() == cand.toLowerCase())) u.push(cand);
-    }
-    Q.o = shuf([targetAns, ...u]);
-  }
-  m.innerHTML = `<div class="mu">Soru ${Q.i + 1}/${Q.l.length}</div><div class="card" style="cursor:default"><div class="en">${esc(qst(w))}</div>${qd == 'en' ? `<button data-a="speak">🔊</button>` : ''}</div>
-  ${Q.o.map((o, i) => `<button class="opt ${Q.a != null ? (o == targetAns ? 'c' : i == Q.a ? 'w' : '') : ''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}
-  ${Q.a != null ? '<button class="pri" data-a="qnext">Sonraki (Enter)</button>' : ''}`;
-}
+function rQuiz(m){
+ if(!Q){m.innerHTML=`<div class="box"><div class="row"><button class="${qd=='en'?'on':''}" data-a="qdir" data-v="en">İngilizce → Türkçe</button><button class="${qd=='tr'?'on':''}" data-a="qdir" data-v="tr">Türkçe → İngilizce</button></div><button class="pri" data-a="qstart">Teste başla (10 soru)</button><p class="mu">${msg}</p></div>`;return}
+ if(Q.i>=Q.l.length){m.innerHTML=`<div class="box"><h3>Sonuç: ${Q.ok} / ${Q.l.length}</h3>${Q.bad.length?'<p>Yanlışlar:</p>'+Q.bad.map(w=>`<div>${esc(w.en)} — ${esc(formatQuizText(w.tr))}</div>`).join(''):'<p class="okt">Hepsi doğru!</p>'}<button class="pri" data-a="qreset">Yeni test</button></div>`;return}
+ const w=Q.l[Q.i];
+ const targetAns=ans(w);
+ if(!Q.o){const all=W.filter(x=>x.tr&&x.id!=w.id&&ans(x).toLowerCase()!=targetAns.toLowerCase()),u=[];
+  for(const x of shuf(all)){if(u.length>=3)break;const cand=ans(x);if(!u.some(y=>y.toLowerCase()==cand.toLowerCase()))u.push(cand)}
+  Q.o=shuf([targetAns,...u])}
+ m.innerHTML=`<div class="mu">Soru ${Q.i+1}/${Q.l.length}</div><div class="card" style="cursor:default"><div class="en">${esc(qst(w))}</div>${qd=='en'?`<button data-a="speak">🔊</button>`:''}</div>
+ ${Q.o.map((o,i)=>`<button class="opt ${Q.a!=null?(o==targetAns?'c':i==Q.a?'w':''):''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}
+ ${Q.a!=null?'<button class="pri" data-a="qnext">Sonraki (Enter)</button>':''}`}
 
 function nextW(){const p=pool();R=p.length?{w:pick(p,R&&R.w.id),h:0,r:null,v:''}:null}
 function rWrite(m){if(!R||!pool().includes(R.w))nextW();if(!R)return m.innerHTML=empty();
@@ -1836,85 +1731,22 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;
 
 const deb=(f,t)=>{let i;return()=>{clearTimeout(i);i=setTimeout(f,t)}};
 const nm=()=>ME?(ME.user_metadata?.name||ME.email.split('@')[0]):'';
-const pushState=deb(async()=>{if(!SB||!ME)return;try{await SB.from('states').upsert({user_id:ME.id,data:{ver:LIST_VER,W,S},updated_at:new Date().toISOString()})}catch(e){}},1500);
+const pushState=deb(async()=>{if(!SB||!ME)return;try{await SB.from('states').upsert({user_id:ME.id,data:{W,S},updated_at:new Date().toISOString()})}catch(e){}},1500);
 const pushRoom=deb(async()=>{if(!SB||!ME||!ROOM)return;try{await SB.from('room_members').upsert({room_code:ROOM.code,user_id:ME.id,name:nm(),score:ROOM.score,correct:ROOM.ok,total:ROOM.n,wk:ROOM.wk,wscore:ROOM.ws||0,updated_at:new Date().toISOString()})}catch(e){}},1200);
 function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(ROOM.wk!=wk()){ROOM.wk=wk();ROOM.ws=0}ROOM.score+=pt;ROOM.ws=(ROOM.ws||0)+pt;ROOM.n++;if(r=='good')ROOM.ok++;try{localStorage.setItem(K+'_room',JSON.stringify(ROOM))}catch(e){}pushRoom()}
 
 try{cfg=JSON.parse(localStorage.getItem(K+'_cfg'))||{}}catch(e){}
 const SB_URL='https://slnbzmsixqefojpjdtuq.supabase.co',SB_KEY='sb_publishable_FgYZgqN-XjI7NJZfKgKS9w_aFRtJIIF';
-function initSB() {
-  const u = ((cfg && cfg.u) || SB_URL || '').trim();
-  const k = ((cfg && cfg.k) || SB_KEY || '').trim();
-  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-    SB = null;
-    msg = 'Supabase SDK yüklenemedi.';
-    return;
-  }
-  if (!u || !k) {
-    SB = null;
-    msg = 'Supabase URL veya Key eksik.';
-    return;
-  }
-  try {
-    SB = window.supabase.createClient(u, k);
-    msg = '';
-    SB.auth.onAuthStateChange((_e, ss) => {
-      ME = ss?.user || null;
-      setTimeout(() => {
-        if (ME) {
-          pullState();
-          try { ROOM = JSON.parse(localStorage.getItem(K + '_room')); } catch (e) {}
-          refreshRoom();
-        } else {
-          ROOM = null;
-        }
-        render();
-      }, 0);
-    });
-  } catch (err) {
-    SB = null;
-    msg = 'Supabase hatası: ' + (err && err.message ? err.message : String(err));
-  }
+function initSB(){
+ const u=(cfg.u||SB_URL||'').trim(),k=(cfg.k||SB_KEY||'').trim();
+ if(!u||!k||!window.supabase||typeof window.supabase.createClient!=='function')return;
+ try{
+  SB=window.supabase.createClient(u,k);
+  SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)});
+ }catch(e){SB=null}
 }
-
-function rRoom(m) {
-  if (!SB) initSB();
-  if (!SB) {
-    m.innerHTML = `<div class="box"><h3>Supabase bağlantısı</h3><p class="badt">${esc(msg || 'Bağlantı kurulamadı.')}</p><input id="su" placeholder="https://xxxx.supabase.co" value="${esc((cfg && cfg.u) || SB_URL || '')}"><input id="sk" placeholder="anon public key" value="${esc((cfg && cfg.k) || SB_KEY || '')}"><button class="pri" data-a="cfg">Bağlan</button></div>`;
-    return;
-  }
-  if (!ME) return m.innerHTML = authBox();
-  m.innerHTML = `<div class="box"><b>👤 ${esc(nm())}</b> <button data-a="logout">Çıkış</button> <span class="mu">☁️ kartların ve ilerlemen hesabına senkron</span></div>` + (ROOM
-    ? `<div class="box"><h3>🏆 ${esc(ROOM.name)} <span class="mu">kod: ${ROOM.code}</span></h3><p class="mu">Kodu arkadaşına gönder. Odadayken yaptığın her doğru +10 puan (zor +2). Ortak kartlar “👥 ${esc(ROOM.name)}” destesinde çıkar.</p><div id="lb">${lb()}</div></div>
-    <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button class="rref" data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
-    : `<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button class="pri" data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`);
-  refreshRoom();
-}
-
-function rDuelTab(m) {
-  if (!SB) initSB();
-  if (!SB) {
-    m.innerHTML = `<div class="box"><p class="badt">${esc(msg || 'Önce Supabase bağlantısı kurulmalı.')}</p><button class="pri" data-a="tab" data-v="room">Oda bağlantısına git</button></div>`;
-    return;
-  }
-  if (!ME) return m.innerHTML = authBox();
-  if (D) return m.innerHTML = duelView();
-  const p = pool();
-  m.innerHTML = `<div class="box"><h3>⚔️ Düello</h3><p class="mu">Kendi kelimelerinden 8 soru, soru başına ${DT} sn, otomatik sesli okuma ve hız bonusu.<br>Aktif kaynak: <b>${dk == 'all' ? 'Tüm dersler' : esc(dk)}</b> (${p.length} uygun kelime)</p><button class="pri" data-a="dmake">Düello kur</button><div class="row" style="margin-top:10px"><input id="dc" placeholder="Düello kodu" style="text-transform:uppercase"><button data-a="djoin">Katıl</button></div><p class="mu">${esc(dm)}</p></div>`;
-}
- SB=supabase.createClient(u,k);
- SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})
 async function pullState(){try{const{data}=await SB.from('states').select('data').eq('user_id',ME.id).maybeSingle();
- if(data?.data){const d=data.data;
-  if(d.ver===LIST_VER){
-   const ids=new Set(W.map(w=>w.id));
-   (d.W||[]).forEach(w=>{if(w&&w.en&&!/\s[-–—]\s/.test(w.en)&&!ids.has(w.id))W.push(w)});
-   if(d.S&&d.S.xp>S.xp)S=d.S;
-   save();
-  }else{
-   pushState();
-  }
- }}catch(e){}render()}
+ if(data?.data){const d=data.data,ids=new Set(W.map(w=>w.id));(d.W||[]).forEach(w=>{if(!ids.has(w.id))W.push(w)});if(d.S&&d.S.xp>S.xp)S=d.S;save()}}catch(e){}render()}
 async function login(){const{error}=await SB.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value});msg=error?error.message:'';render()}
 async function signup(){const{error}=await SB.auth.signUp({email:$('#ae').value.trim(),password:$('#ap').value,options:{data:{name:$('#an').value.trim()}}});msg=error?error.message:'Kayıt tamam. E-posta onayı açıksa mailini onayla, sonra giriş yap.';render()}
 async function makeRoom(){const name=$('#rn').value.trim();if(!name){msg='Oda adı yaz.';return render()}
@@ -1955,13 +1787,7 @@ function rRoom(m){
 let D=null,dm='',lastSpokenDuelKey='';const DT=12;
 function rDuelTab(m){
  if(!window.supabase)return m.innerHTML='<div class="box">Supabase kütüphanesi yüklenemedi.</div>';
- if (!SB) {
-  initSB();
-  if (!SB) {
-    m.innerHTML = `<div class="box"><p>Önce Supabase bağlantısı kurulmalı.</p><button class="pri" data-a="tab" data-v="room">Oda / Bağlantı ekranına git</button></div>`;
-    return;
-  }
-}
+ if(!SB)return m.innerHTML='<div class="box">Önce Supabase bağlantısı kurulmalı.</div>';
  if(!ME)return m.innerHTML=authBox();
  if(D)return m.innerHTML=duelView();
  const p=pool();
@@ -2001,12 +1827,12 @@ function studyHtml(){const f=W.filter(w=>(dk=='all'||(w.d||'Kelime')==dk)&&(!sq|
  return Object.entries(g).map(([d,a])=>`<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>${a.map(w=>`<div class="sr"><div><b class="sen">${esc(w.en)}</b> <span class="mu">${esc(w.note)}</span><div class="str">${w.tr?esc(w.tr):'<i class="badt">cevap eksik</i>'}</div></div><span class="pill">${ST[w.s]}</span><button data-a="sp" data-v="${w.id}">🔊</button></div>`).join('')}</details>`).join('')}
 function rStudy(m){m.innerHTML=`<input id="ssq" placeholder="Kelime veya anlam ara…" value="${esc(sq)}"><div id="sr">${studyHtml()}</div>`}
 
-function importText(t,d0,silent=false,overwriteEmbedded=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
+function importText(t,d0,silent=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
  try{if(t[0]=='[')items=JSON.parse(t);else t.split('\n').forEach(l=>{l=l.trim();if(!l)return;
   if(/^#\s+/.test(l)){d=l.replace(/^#+\s*/,'')||d;return}
   const p=l.split(';'),x=p.length>=2&&(p[3]===undefined||ST[p[3]])?{en:p[0].trim(),tr:p[1].trim(),note:(p[2]||'').trim(),s:p[3],d:(p[4]||'').trim()||d}:parse(l);
   if(x){x.d=x.d||d;items.push(x)}})}catch(e){return 0}
- return addItems(items,silent,overwriteEmbedded)}
+ return addItems(items,silent)}
 
 setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
 
