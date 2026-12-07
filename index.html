@@ -52,7 +52,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 <h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),K='vocab_ielts_yds_v9';
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v10',LIST_VER='2026_12_07_v10';
 const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
 
 const KELIMELER = `
@@ -1580,63 +1580,49 @@ function parse(line){
  return{en:line,tr:'',note:''};
 }
 
-function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kelime')+'|'+w.en.toLowerCase()+'|'+w.tr.toLowerCase()));
- for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
-  W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:splitMeaningsToLines(x.tr||''),note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
- if(!silent||n>0)save();return n}
- const LIST_VER = '2026_12_07_v1';
-const VER_KEY = K + '_ver';
-
-function purgeOldStorage() {
-  try {
-    Object.keys(localStorage).forEach(k => {
-      if (k.startsWith('vocab_ielts_yds_') && !k.startsWith(K)) {
-        localStorage.removeItem(k);
-      }
-    });
-    if (localStorage.getItem(VER_KEY) !== LIST_VER) {
-      W = [];
-      localStorage.removeItem(K);
-      localStorage.setItem(VER_KEY, LIST_VER);
-    }
-  } catch (e) {}
-}
-
-function loadEmbedded(silent = false) {
-  purgeOldStorage();
-  const n = importText(KELIMELER, 'YDS & IELTS En Çok Çıkan Kelimeler', true);
-  if (!silent) {
-    msg = n ? n + ' yeni kelime yüklendi.' : 'Tüm site kelimeleri zaten listenizde mevcut.';
-    render();
+function addItems(a,silent=false,overwriteEmbedded=false){
+ let n=0;
+ const byKey=new Map(W.map((w,idx)=>[(w.d||'Kelime')+'|'+w.en.toLowerCase(),idx]));
+ for(const x of a){
+  if(!x||!x.en)continue;
+  const deckName=x.d||'Kelime';
+  const cleanTr=splitMeaningsToLines(x.tr||'');
+  const k=deckName+'|'+x.en.toLowerCase();
+  if(byKey.has(k)){
+   const existing=W[byKey.get(k)];
+   if(overwriteEmbedded&&cleanTr&&(existing.tr!==cleanTr||existing.note!==(x.note||''))){
+    existing.tr=cleanTr;
+    existing.note=x.note||'';
+    n++;
+   }
+   continue;
   }
+  W.push({id:uid(),d:deckName,en:x.en,tr:cleanTr,note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});
+  byKey.set(k,W.length-1);
+  n++;
+ }
+ if(!silent||n>0)save();
+ return n;
 }
 
-async function pullState() {
-  try {
-    const { data } = await SB.from('states').select('data').eq('user_id', ME.id).maybeSingle();
-    if (data?.data) {
-      const d = data.data;
-      if (d.ver === LIST_VER) {
-        const ids = new Set(W.map(w => w.id));
-        (d.W || []).forEach(w => {
-          if (!ids.has(w.id)) W.push(w);
-        });
-        if (d.S && d.S.xp > S.xp) S = d.S;
-        save();
-      } else {
-        // Buluttaki eski sürüm kaydını yeni parse edilmiş listeyle otomatik ez
-        try {
-          await SB.from('states').upsert({
-            user_id: ME.id,
-            data: { ver: LIST_VER, W, S },
-            updated_at: new Date().toISOString()
-          });
-        } catch (e) {}
-      }
-    }
-  } catch (e) {}
-  render();
+function purgeOldStorage(){
+ try{
+  Object.keys(localStorage).forEach(k=>{
+   if(k.startsWith('vocab_ielts_yds_')&&k!==K&&k!==K+'_s'&&k!==K+'_cfg'&&k!==K+'_room'){
+    localStorage.removeItem(k);
+   }
+  });
+  // Eski bozuk kayıtları temizle
+  W=W.filter(w=>w&&w.en&&!/\s[-–—]\s/.test(w.en));
+ }catch(e){}
 }
+
+function loadEmbedded(silent=false){
+ purgeOldStorage();
+ const n=importText(KELIMELER,'YDS & IELTS En Çok Çıkan Kelimeler',true,true);
+ if(!silent){msg=n?n+' kelime güncellendi/eklendi.':'Tüm site kelimeleri güncel.';render()}
+}
+
 const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunamadı 🌱 Filtreyi değiştir ya da site listesini yeniden yükle.</p><button class="pri" data-a="reload">✨ Site kelimelerini yükle</button></div>';
 
 function head(){const n=W.length,l=W.filter(w=>w.s=='learned').length,p=n?Math.round(l/n*100):0;
@@ -1771,16 +1757,7 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;
 
 const deb=(f,t)=>{let i;return()=>{clearTimeout(i);i=setTimeout(f,t)}};
 const nm=()=>ME?(ME.user_metadata?.name||ME.email.split('@')[0]):'';
-const pushState = deb(async () => {
-  if (!SB || !ME) return;
-  try {
-    await SB.from('states').upsert({
-      user_id: ME.id,
-      data: { ver: LIST_VER, W, S },
-      updated_at: new Date().toISOString()
-    });
-  } catch (e) {}
-}, 1500);
+const pushState=deb(async()=>{if(!SB||!ME)return;try{await SB.from('states').upsert({user_id:ME.id,data:{ver:LIST_VER,W,S},updated_at:new Date().toISOString()})}catch(e){}},1500);
 const pushRoom=deb(async()=>{if(!SB||!ME||!ROOM)return;try{await SB.from('room_members').upsert({room_code:ROOM.code,user_id:ME.id,name:nm(),score:ROOM.score,correct:ROOM.ok,total:ROOM.n,wk:ROOM.wk,wscore:ROOM.ws||0,updated_at:new Date().toISOString()})}catch(e){}},1200);
 function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(ROOM.wk!=wk()){ROOM.wk=wk();ROOM.ws=0}ROOM.score+=pt;ROOM.ws=(ROOM.ws||0)+pt;ROOM.n++;if(r=='good')ROOM.ok++;try{localStorage.setItem(K+'_room',JSON.stringify(ROOM))}catch(e){}pushRoom()}
 
@@ -1790,7 +1767,16 @@ function initSB(){const u=SB_URL||cfg.u,k=SB_KEY||cfg.k;if(!u||!k||!window.supab
  SB=supabase.createClient(u,k);
  SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})}
 async function pullState(){try{const{data}=await SB.from('states').select('data').eq('user_id',ME.id).maybeSingle();
- if(data?.data){const d=data.data,ids=new Set(W.map(w=>w.id));(d.W||[]).forEach(w=>{if(!ids.has(w.id))W.push(w)});if(d.S&&d.S.xp>S.xp)S=d.S;save()}}catch(e){}render()}
+ if(data?.data){const d=data.data;
+  if(d.ver===LIST_VER){
+   const ids=new Set(W.map(w=>w.id));
+   (d.W||[]).forEach(w=>{if(w&&w.en&&!/\s[-–—]\s/.test(w.en)&&!ids.has(w.id))W.push(w)});
+   if(d.S&&d.S.xp>S.xp)S=d.S;
+   save();
+  }else{
+   pushState();
+  }
+ }}catch(e){}render()}
 async function login(){const{error}=await SB.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value});msg=error?error.message:'';render()}
 async function signup(){const{error}=await SB.auth.signUp({email:$('#ae').value.trim(),password:$('#ap').value,options:{data:{name:$('#an').value.trim()}}});msg=error?error.message:'Kayıt tamam. E-posta onayı açıksa mailini onayla, sonra giriş yap.';render()}
 async function makeRoom(){const name=$('#rn').value.trim();if(!name){msg='Oda adı yaz.';return render()}
@@ -1871,16 +1857,15 @@ function studyHtml(){const f=W.filter(w=>(dk=='all'||(w.d||'Kelime')==dk)&&(!sq|
  return Object.entries(g).map(([d,a])=>`<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>${a.map(w=>`<div class="sr"><div><b class="sen">${esc(w.en)}</b> <span class="mu">${esc(w.note)}</span><div class="str">${w.tr?esc(w.tr):'<i class="badt">cevap eksik</i>'}</div></div><span class="pill">${ST[w.s]}</span><button data-a="sp" data-v="${w.id}">🔊</button></div>`).join('')}</details>`).join('')}
 function rStudy(m){m.innerHTML=`<input id="ssq" placeholder="Kelime veya anlam ara…" value="${esc(sq)}"><div id="sr">${studyHtml()}</div>`}
 
-function importText(t,d0,silent=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
+function importText(t,d0,silent=false,overwriteEmbedded=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
  try{if(t[0]=='[')items=JSON.parse(t);else t.split('\n').forEach(l=>{l=l.trim();if(!l)return;
   if(/^#\s+/.test(l)){d=l.replace(/^#+\s*/,'')||d;return}
   const p=l.split(';'),x=p.length>=2&&(p[3]===undefined||ST[p[3]])?{en:p[0].trim(),tr:p[1].trim(),note:(p[2]||'').trim(),s:p[3],d:(p[4]||'').trim()||d}:parse(l);
   if(x){x.d=x.d||d;items.push(x)}})}catch(e){return 0}
- return addItems(items,silent)}
+ return addItems(items,silent,overwriteEmbedded)}
 
 setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
 
-purgeOldStorage();
 loadEmbedded(true);
 initSB();
 render();
