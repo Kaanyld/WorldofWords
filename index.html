@@ -1584,12 +1584,59 @@ function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kel
  for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
   W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:splitMeaningsToLines(x.tr||''),note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
  if(!silent||n>0)save();return n}
+ const LIST_VER = '2026_12_07_v1';
+const VER_KEY = K + '_ver';
 
-function loadEmbedded(silent=false){
- const n=importText(KELIMELER,'YDS & IELTS En Çok Çıkan Kelimeler',true);
- if(!silent){msg=n?n+' yeni kelime yüklendi.':'Tüm site kelimeleri zaten listenizde mevcut.';render()}
+function purgeOldStorage() {
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k.startsWith('vocab_ielts_yds_') && !k.startsWith(K)) {
+        localStorage.removeItem(k);
+      }
+    });
+    if (localStorage.getItem(VER_KEY) !== LIST_VER) {
+      W = [];
+      localStorage.removeItem(K);
+      localStorage.setItem(VER_KEY, LIST_VER);
+    }
+  } catch (e) {}
 }
 
+function loadEmbedded(silent = false) {
+  purgeOldStorage();
+  const n = importText(KELIMELER, 'YDS & IELTS En Çok Çıkan Kelimeler', true);
+  if (!silent) {
+    msg = n ? n + ' yeni kelime yüklendi.' : 'Tüm site kelimeleri zaten listenizde mevcut.';
+    render();
+  }
+}
+
+async function pullState() {
+  try {
+    const { data } = await SB.from('states').select('data').eq('user_id', ME.id).maybeSingle();
+    if (data?.data) {
+      const d = data.data;
+      if (d.ver === LIST_VER) {
+        const ids = new Set(W.map(w => w.id));
+        (d.W || []).forEach(w => {
+          if (!ids.has(w.id)) W.push(w);
+        });
+        if (d.S && d.S.xp > S.xp) S = d.S;
+        save();
+      } else {
+        // Buluttaki eski sürüm kaydını yeni parse edilmiş listeyle otomatik ez
+        try {
+          await SB.from('states').upsert({
+            user_id: ME.id,
+            data: { ver: LIST_VER, W, S },
+            updated_at: new Date().toISOString()
+          });
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  render();
+}
 const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunamadı 🌱 Filtreyi değiştir ya da site listesini yeniden yükle.</p><button class="pri" data-a="reload">✨ Site kelimelerini yükle</button></div>';
 
 function head(){const n=W.length,l=W.filter(w=>w.s=='learned').length,p=n?Math.round(l/n*100):0;
@@ -1724,7 +1771,16 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;
 
 const deb=(f,t)=>{let i;return()=>{clearTimeout(i);i=setTimeout(f,t)}};
 const nm=()=>ME?(ME.user_metadata?.name||ME.email.split('@')[0]):'';
-const pushState=deb(async()=>{if(!SB||!ME)return;try{await SB.from('states').upsert({user_id:ME.id,data:{W,S},updated_at:new Date().toISOString()})}catch(e){}},1500);
+const pushState = deb(async () => {
+  if (!SB || !ME) return;
+  try {
+    await SB.from('states').upsert({
+      user_id: ME.id,
+      data: { ver: LIST_VER, W, S },
+      updated_at: new Date().toISOString()
+    });
+  } catch (e) {}
+}, 1500);
 const pushRoom=deb(async()=>{if(!SB||!ME||!ROOM)return;try{await SB.from('room_members').upsert({room_code:ROOM.code,user_id:ME.id,name:nm(),score:ROOM.score,correct:ROOM.ok,total:ROOM.n,wk:ROOM.wk,wscore:ROOM.ws||0,updated_at:new Date().toISOString()})}catch(e){}},1200);
 function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(ROOM.wk!=wk()){ROOM.wk=wk();ROOM.ws=0}ROOM.score+=pt;ROOM.ws=(ROOM.ws||0)+pt;ROOM.n++;if(r=='good')ROOM.ok++;try{localStorage.setItem(K+'_room',JSON.stringify(ROOM))}catch(e){}pushRoom()}
 
@@ -1824,6 +1880,7 @@ function importText(t,d0,silent=false){t=t.trim();let items=[],d=d0||(dk=='all'?
 
 setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
 
+purgeOldStorage();
 loadEmbedded(true);
 initSB();
 render();
