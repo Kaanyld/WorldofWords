@@ -29,9 +29,9 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 .in{position:relative;min-height:250px;transition:transform .5s;transform-style:preserve-3d}.fc.fl .in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cd);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:18px;text-align:center}
 .face.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}.face.b .mu{color:rgba(255,255,255,.85)}
-.en{font-size:2.1rem;font-weight:800;word-break:break-word}.tr{font-size:1.5rem;font-weight:700}.mu{color:var(--mu);font-size:.9rem}
+.en{font-size:2.1rem;font-weight:800;word-break:break-word}.tr{font-size:1.35rem;font-weight:700;white-space:pre-line}.mu{color:var(--mu);font-size:.9rem}
 .hint{letter-spacing:.15em;font-family:ui-monospace,monospace}
-.row>input{flex:1;min-width:140px}textarea,#sq,#ssq{width:100%;margin:6px 0}.sr{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.sr>div{flex:1}.sen{font-size:1.15rem}summary{cursor:pointer}
+.row>input{flex:1;min-width:140px}textarea,#sq,#ssq{width:100%;margin:6px 0}.sr{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.sr>div{flex:1}.sen{font-size:1.15rem}.str{white-space:pre-line}summary{cursor:pointer}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;animation:pop .25s}.opt.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--cd))}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--cd))}
 .rw{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;padding:6px;border-radius:12px;background:var(--cd);box-shadow:var(--sh)}
 .rw input{flex:1 1 110px;min-width:0;padding:6px;border-width:1px}.rw select{padding:6px;border-width:1px}.rw.miss{outline:2px solid var(--bad)}
@@ -52,7 +52,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 <h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),K='vocab_ielts_yds_v5';
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v6';
 const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
 
 const KELIMELER = `
@@ -1365,9 +1365,9 @@ intimate - yakın, samimi (sıfat)
 low-income - düşük gelirli (sıfat)
 myth - mit, efsane (isim)
 obesity - obezite (isim)
-official - yetkili (isim)
+official - yetkili (sıfat)
 organic - organik (sıfat)
-plastic - plastik (isim)
+plastic - plastik (sıfat)
 politics - siyaset (isim)
 proficiency - yeterlik (isim)
 properly - düzgün biçimde (zarf)
@@ -1484,7 +1484,7 @@ const GRAMMAR_MODULES = [
   },
   {
     id: 'conditionals',
-    group: 'Koşul & KİP',
+    group: 'Koşul & Kip',
     title: 'If Clauses (Koşul Cümleleri)',
     formula: 'Type 1: If + V1, will V1 | Type 2: If + V2/were, would V1 | Type 3: If + had V3, would have V3',
     usage: 'Gerçek olasılıklar, hayali/varsayımsal durumlar ve geçmişteki tersi ihtimaller.',
@@ -1494,7 +1494,7 @@ const GRAMMAR_MODULES = [
   },
   {
     id: 'passive-modals',
-    group: 'Koşul & KİP',
+    group: 'Koşul & Kip',
     title: 'Passive & Modals (Edilgen ve Kipler)',
     formula: 'Passive: am/is/are/was/were + V3  |  Past Modal: modal + have + V3',
     usage: 'Eylemi yapan yerine yapılan işin öne çıkması ve geçmiş çıkarımlar.',
@@ -1544,12 +1544,28 @@ function cleanTableLine(line){
  if(!t)return null;
  if(/^(# |YDS İngilizce|DC:|Sıra İngilizce|Enes Özdemir)/.test(t))return null;
  if(/^\d{4}\s+(YDS|Nisan|Ekim|Kasım|Mart|Aralık|Ocak|Şubat)\b/i.test(t))return null;
- // Sıra numarasıyla başlayan satır: "479 property isim özellik; mülk 17 5 0 12 0 9 ..."
  const mRow=t.match(/^\d+\s+([A-Za-z-]+(?:\s+\([^)]+\))?)\s+(isim|sıfat|zarf|fiil|bağlaç|edat|zamir|n\.|v\.|adj\.|adv\.|conj\.|prep\.)\s+(.+?)(?:\s+\d+(?:\s+\d+){3,}.*)?$/i);
  if(mRow){
   return `${mRow[1].trim()} - ${mRow[3].trim()} (${mRow[2].trim()})`;
  }
  return t;
+}
+
+function formatMeaningLines(rawTr, defaultNote){
+ const notes=[];
+ if(defaultNote)notes.push(defaultNote.trim());
+ const parts=rawTr.split(';').map(p=>p.trim()).filter(Boolean);
+ const lines=parts.map(part=>{
+  const m=part.match(/^(.*?)\s*[\(\[]((?:n|v|adj|adv|conj|prep|pron|interj)\.?|isim|fiil|sıfat|zarf|bağlaç|edat|zamir)[\)\]]\s*$/i);
+  if(m){
+   const txt=m[1].trim().replace(/[;,]\s*$/,'').trim()||part;
+   const tag=m[2].trim();
+   if(!notes.includes(tag))notes.push(tag);
+   return `${txt} (${tag})`;
+  }
+  return part;
+ });
+ return {tr:lines.join('\n'), note:notes.join(' · ')};
 }
 
 function parse(line){
@@ -1560,25 +1576,19 @@ function parse(line){
   const i=line.indexOf(s);
   if(i>0){
    let en=line.slice(0,i).trim();
-   let tr=line.slice(i+s.length).trim();
-   let note='';
+   let rawTr=line.slice(i+s.length).trim();
+   let initNote='';
    const mEn=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,18})[\)\]]$/);
-   if(mEn){en=mEn[1].trim();note=mEn[2].trim()}
-   const mTrEnd=tr.match(/^(.*?)\s*[\(\[]((?:n|v|adj|adv|conj|prep|pron|interj)\.?|isim|fiil|sıfat|zarf|bağlaç|edat|zamir)[\)\]]\s*$/i);
-   if(mTrEnd){
-    tr=mTrEnd[1].trim().replace(/[;,]\s*$/,'').trim();
-    if(!note)note=mTrEnd[2].trim();
-   }
-   if(en&&tr)return{en,tr,note};
+   if(mEn){en=mEn[1].trim();initNote=mEn[2].trim()}
+   const fm=formatMeaningLines(rawTr,initNote);
+   if(en&&fm.tr)return{en,tr:fm.tr,note:fm.note};
   }
  }
- for(const s of [';',':']){
-  const i=line.indexOf(s);
-  if(i>0){
-   let en=line.slice(0,i).trim();
-   let tr=line.slice(i+s.length).trim();
-   if(en&&tr)return{en,tr,note:''};
-  }
+ const ci=line.indexOf(':');
+ if(ci>0){
+  const en=line.slice(0,ci).trim();
+  const fm=formatMeaningLines(line.slice(ci+1).trim(),'');
+  if(en&&fm.tr)return{en,tr:fm.tr,note:fm.note};
  }
  return{en:line,tr:'',note:''};
 }
@@ -1658,7 +1668,7 @@ function rWrite(m){if(!R||!pool().includes(R.w))nextW();if(!R)return m.innerHTML
  ${R.r=='ok'?'<p class="okt">Doğru!</p>':R.r=='no'?'<p class="badt">Yanlış — doğrusu: '+esc(w.en)+'</p>':''}`;
  if(!R.r)$('#wi').focus()}
 
-const rowsHtml=f=>f.slice(0,lim).map(w=>`<div class="rw ${w.tr?'':'miss'}" data-id="${w.id}"><input data-f="en" value="${esc(w.en)}"><input data-f="tr" value="${esc(w.tr)}" placeholder="Türkçe eksik"><input data-f="note" value="${esc(w.note)}" placeholder="tür / not"><input data-f="d" value="${esc(w.d||'Kelime')}" placeholder="deste"><select data-f="s">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${w.s==k?'selected':''}>${v}</option>`).join('')}</select><button data-a="del" data-v="${w.id}">✕</button></div>`).join('');
+const rowsHtml=f=>f.slice(0,lim).map(w=>`<div class="rw ${w.tr?'':'miss'}" data-id="${w.id}"><input data-f="en" value="${esc(w.en)}"><textarea data-f="tr" rows="2" placeholder="Türkçe eksik">${esc(w.tr)}</textarea><input data-f="note" value="${esc(w.note)}" placeholder="tür / not"><input data-f="d" value="${esc(w.d||'Kelime')}" placeholder="deste"><select data-f="s">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${w.s==k?'selected':''}>${v}</option>`).join('')}</select><button data-a="del" data-v="${w.id}">✕</button></div>`).join('');
 const flt=()=>W.filter(w=>!q||(w.en+' '+w.tr).toLowerCase().includes(q));
 function rList(m){const f=flt();
  m.innerHTML=`<div class="box"><input id="dn" list="dl" placeholder="Ders / deste adı (ör. Kendi Notlarım)" value="${dk=='all'?'':esc(dk)}"><datalist id="dl">${decks().map(d=>`<option value="${esc(d)}">`).join('')}</datalist><textarea id="pt" rows="4" placeholder="Kendi eklemek istediğin ekstra kelimeleri yaz (soru - cevap):&#10;abandon - terk etmek (v.)"></textarea><button class="pri" data-a="add">Ekle</button> <button data-a="reload">🔄 Site listesini güncelle</button> <span class="mu">${msg}</span></div>
@@ -1721,7 +1731,7 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;
   if(e.key==' '){e.preventDefault();act('flip')}
   else if(e.key=='1'||e.key=='2'||e.key=='3')act('rate',['','again','hard','good'][+e.key]);
   else if(e.key=='s'||e.key=='S')speak(C.en)}
- else if(e.key=='Enter'){
+ else if(e.key=='Enter'&&t!='TEXTAREA'){
   if(tab=='write'&&R){e.preventDefault();act(R.r?'wnext':'wchk')}
   else if(tab=='quiz'&&Q&&Q.a!=null&&Q.i<Q.l.length){e.preventDefault();act('qnext')}}});
 
@@ -1771,8 +1781,8 @@ function rRoom(m){
  if(!ME)return m.innerHTML=authBox();
  m.innerHTML=`<div class="box"><b>👤 ${esc(nm())}</b> <button data-a="logout">Çıkış</button> <span class="mu">☁️ kartların ve ilerlemen hesabına senkron</span></div>`+(ROOM?
  `<div class="box"><h3>🏆 ${esc(ROOM.name)} <span class="mu">kod: ${ROOM.code}</span></h3><p class="mu">Kodu arkadaşına gönder. Odadayken yaptığın her doğru +10 puan (zor +2). Ortak kartlar “👥 ${esc(ROOM.name)}” destesinde çıkar.</p><div id="lb">${lb()}</div></div>
- <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
- :`<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`);
+ <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button class="rref" data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
+ :`<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button class="pri" data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`);
  refreshRoom()}
 
 let D=null,dm='',lastSpokenDuelKey='';const DT=12;
@@ -1815,7 +1825,7 @@ let sq='';
 function studyHtml(){const f=W.filter(w=>(dk=='all'||(w.d||'Kelime')==dk)&&(!sq||(w.en+' '+w.tr+' '+w.note).toLowerCase().includes(sq)));
  if(!f.length)return W.length?'<div class="box">Sonuç yok.</div>':empty();
  const g={};f.slice(0,500).forEach(w=>(g[w.d||'Kelime']=g[w.d||'Kelime']||[]).push(w));
- return Object.entries(g).map(([d,a])=>`<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>${a.map(w=>`<div class="sr"><div><b class="sen">${esc(w.en)}</b> <span class="mu">${esc(w.note)}</span><div>${w.tr?esc(w.tr):'<i class="badt">cevap eksik</i>'}</div></div><span class="pill">${ST[w.s]}</span><button data-a="sp" data-v="${w.id}">🔊</button></div>`).join('')}</details>`).join('')}
+ return Object.entries(g).map(([d,a])=>`<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>${a.map(w=>`<div class="sr"><div><b class="sen">${esc(w.en)}</b> <span class="mu">${esc(w.note)}</span><div class="str">${w.tr?esc(w.tr):'<i class="badt">cevap eksik</i>'}</div></div><span class="pill">${ST[w.s]}</span><button data-a="sp" data-v="${w.id}">🔊</button></div>`).join('')}</details>`).join('')}
 function rStudy(m){m.innerHTML=`<input id="ssq" placeholder="Kelime veya anlam ara…" value="${esc(sq)}"><div id="sr">${studyHtml()}</div>`}
 
 function importText(t,d0,silent=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
