@@ -1617,47 +1617,46 @@ function purgeOldStorage(){
  }catch(e){}
 }
 
-function parse(line) {
+function parseLineItem(line) {
   const raw = String(line || '').trim();
   if (!raw || raw.startsWith('#')) return null;
 
-  const seps = [' - ', ' – ', ' — ', '\t', '|', '='];
-  for (const sep of seps) {
-    const idx = raw.indexOf(sep);
-    if (idx > 0) {
-      const en = raw.slice(0, idx).trim();
-      const tr = raw
-        .slice(idx + sep.length)
-        .split(';')
-        .map(s => s.trim())
-        .filter(Boolean)
-        .join('\n');
-      if (en && tr) return { en, tr, note: '' };
-    }
-  }
-  return { en: raw, tr: '', note: '' };
+  // İlk " - " (veya tire) ayrıcından solunu İngilizce, sağını Türkçe yap
+  const m = raw.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+  if (!m) return { en: raw, tr: '', note: '' };
+
+  const en = m[1].trim();
+  const tr = m[2]
+    .split(';')
+    .map(part => part.trim())
+    .filter(Boolean)
+    .join('\n');
+
+  return { en, tr, note: '' };
 }
 
 function loadEmbedded() {
-  W = [];
   const deckName = 'YDS & IELTS En Çok Çıkan Kelimeler';
-  KELIMELER.split('\n').forEach(l => {
-    const t = l.trim();
-    if (!t || t.startsWith('#')) return;
-    const item = parse(t);
-    if (item && item.en) {
-      W.push({
-        id: uid(),
-        d: deckName,
-        en: item.en,
-        tr: item.tr,
-        note: item.note || '',
-        s: 'new',
-        w: 0,
-        k: 0
-      });
-    }
-  });
+  const lines = KELIMELER.split(/\r?\n/);
+  const parsed = [];
+
+  for (const line of lines) {
+    const item = parseLineItem(line);
+    if (!item || !item.en) continue;
+    parsed.push({
+      id: uid(),
+      d: deckName,
+      en: item.en,
+      tr: item.tr,
+      note: item.note || '',
+      s: 'new',
+      w: 0,
+      k: 0
+    });
+  }
+
+  W = parsed;
+  try { localStorage.setItem(K, JSON.stringify(W)); } catch (e) {}
 }
 
 function studyHtml() {
