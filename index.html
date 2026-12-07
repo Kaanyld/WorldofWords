@@ -10,7 +10,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--tx);background:var(--g1);background:linear-gradient(160deg,var(--g1),var(--g2)) fixed;font:16px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2,h3,.en,.tr,.sen,.pill,.tabs button,.chip{font-family:"Fredoka","Nunito",system-ui,sans-serif}
-#app{max-width:760px;margin:0 auto;padding:14px}
+#app{max-width:780px;margin:0 auto;padding:14px}
 h1{font-size:1.7rem;margin:4px 0 10px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 h1 small{font-size:.8rem;-webkit-text-fill-color:var(--mu);color:var(--mu)}
 .pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:var(--cd);border-radius:99px;padding:4px 12px;box-shadow:var(--sh);font-weight:700;font-size:.9rem}
@@ -20,11 +20,11 @@ button.on,button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));bor
 button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);border-color:var(--bad)}button.wa{color:var(--wa);border-color:var(--wa)}
 .bar{height:8px;background:var(--bd);border-radius:4px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#7be0b4);transition:width .5s}
 .chips,.tabs,.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.tabs{background:var(--cd);padding:5px;border-radius:16px;box-shadow:var(--sh)}.tabs button{flex:1;border:0;background:transparent;padding:8px 4px;font-size:.85rem;white-space:nowrap}.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.tabs{background:var(--cd);padding:5px;border-radius:16px;box-shadow:var(--sh)}.tabs button{flex:1;border:0;background:transparent;padding:8px 4px;font-size:.82rem;white-space:nowrap}.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
 .chip{padding:4px 12px;font-size:.85rem;border-radius:99px}
 .row button{flex:1}.box>input{width:100%;margin:4px 0}
 .card,.box{background:var(--cd);border-radius:20px;padding:18px;margin:10px 0;box-shadow:var(--sh)}
-.card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.card{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
 .fc{perspective:1000px;margin:10px 0;min-height:250px;cursor:pointer}
 .in{position:relative;min-height:250px;transition:transform .5s;transform-style:preserve-3d}.fc.fl .in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cd);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:18px;text-align:center}
@@ -36,12 +36,12 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 .rw{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;padding:6px;border-radius:12px;background:var(--cd);box-shadow:var(--sh)}
 .rw input{flex:1 1 110px;min-width:0;padding:6px;border-width:1px}.rw select{padding:6px;border-width:1px}.rw.miss{outline:2px solid var(--bad)}
 .okt{color:var(--ok);font-weight:700}.badt{color:var(--bad);font-weight:700}
-.g-sec{border-top:1px solid var(--bd);padding-top:12px;margin-top:12px}
-.g-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
-.g-form{display:inline-block;background:color-mix(in srgb,var(--ac) 14%,var(--cd));color:var(--ac);font-weight:800;padding:3px 10px;border-radius:8px;font-family:ui-monospace,monospace;font-size:.92rem;margin:4px 0}
-.g-ex{background:color-mix(in srgb,var(--bd) 35%,var(--cd));padding:10px 12px;border-radius:12px;margin:6px 0;border-left:4px solid var(--ac)}
-.g-tip{background:color-mix(in srgb,var(--wa) 14%,var(--cd));padding:9px 12px;border-radius:12px;margin:6px 0;border-left:4px solid var(--wa);font-size:.92rem}
-.g-badge{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--bd);margin-right:6px;font-weight:700}
+.g-card{background:var(--cd);border-radius:20px;padding:18px;margin:12px 0;box-shadow:var(--sh)}
+.g-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.g-form{background:color-mix(in srgb,var(--ac) 13%,var(--cd));color:var(--ac);font-weight:800;padding:7px 12px;border-radius:10px;font-family:ui-monospace,monospace;font-size:.9rem;margin:8px 0}
+.g-ex{background:color-mix(in srgb,var(--bd) 32%,var(--cd));padding:10px 12px;border-radius:12px;margin:6px 0;border-left:4px solid var(--ac)}
+.g-tip{background:color-mix(in srgb,var(--wa) 14%,var(--cd));padding:9px 12px;border-radius:12px;margin:8px 0 0;border-left:4px solid var(--wa);font-size:.92rem}
+.g-badge{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--bd);font-weight:700}
 @keyframes pop{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 <h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),K='vocab_ielts_yds_v4';
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v5';
 const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
 
 const KELIMELER = `
@@ -535,235 +535,982 @@ action - eylem, hareket (n.)
 central - merkezi, temel (adj.)
 complex - karmaşık (adj.)
 largely - büyük ölçüde (adv.)
+property - özellik; mülk (isim)
+protection - koruma (isim)
+side - yan, taraf (isim)
+week - hafta (isim)
+wide - geniş (sıfat)
+conflict - çatışma (isim)
+efficient - verimli, etkin (sıfat)
+extremely - son derece (zarf)
+greatly - büyük ölçüde (zarf)
+progress - ilerleme (isim)
+severe - şiddetli, ciddi (sıfat)
+colleague - meslektaş (isim)
+education - eğitim (isim)
+flavour - tat, lezzet (isim)
+phenomenon - olgu, fenomen (isim)
+protein - protein (isim)
+skin - deri, cilt (isim)
+support - destek (isim)
+percent - yüzde (isim)
+training - eğitim (isim)
+design - tasarım (isim)
+emission - salım, emisyon (isim)
+position - konum (isim)
+toxic - zehirli (sıfat)
+virus - virüs (isim)
+aircraft - uçak, hava aracı (isim)
+universe - evren (isim)
+vaccine - aşı (isim)
+pasteurisation - pastörizasyon (isim)
+scroll - parşömen, tomar (isim)
+rather - oldukça; daha çok (zarf)
+further - daha da; ayrıca (zarf)
+necessary - gerekli (sıfat)
+contact - temas, iletişim (isim)
+habit - alışkanlık (isim)
+trait - özellik (isim)
+advance - ilerleme, gelişme (isim)
+art - sanat (isim)
+general - genel (sıfat)
+quickly - hızla (zarf)
+regular - düzenli (sıfat)
+sometimes - bazen (zarf)
+figure - rakam; figür, şahsiyet (isim)
+machine - makine (isim)
+name - ad (isim)
+national - ulusal (sıfat)
+safe - güvenli (sıfat)
+sure - emin (sıfat)
+therapy - terapi (isim)
+car - araba (isim)
+commercial - ticari (sıfat)
+girl - kız (isim)
+surgery - ameliyat (isim)
+waste - atık; israf (isim)
+chemical - kimyasal (sıfat)
+exploration - keşif (isim)
+middle - orta (sıfat)
+salt - tuz (isim)
+botanical - botanik, bitkisel (sıfat)
+honeybee - bal arısı (isim)
+carpet - halı (isim)
+cataract - katarakt (isim)
+slavery - kölelik (isim)
+dangerous - tehlikeli (sıfat)
+detail - ayrıntı (isim)
+interaction - etkileşim (isim)
+adolescent - ergen (isim)
+fully - tamamen (zarf)
+night - gece (isim)
+observation - gözlem (isim)
+turn - sıra; dönüş (isim)
+away - uzağa, uzakta (zarf)
+chance - şans, olasılık (isim)
+direct - doğrudan (sıfat)
+entire - bütün, tüm (sıfat)
+reader - okur (isim)
+single - tek (sıfat)
+sophisticated - gelişmiş, karmaşık (sıfat)
+team - ekip (isim)
+unique - benzersiz, eşsiz (sıfat)
+attempt - girişim, teşebbüs (isim)
+impossible - imkânsız (sıfat)
+majority - çoğunluk (isim)
+recognition - tanıma; takdir (isim)
+sound - ses (isim)
+writing - yazı; yazma (isim)
+agriculture - tarım (isim)
+chemistry - kimya (isim)
+increasingly - giderek (zarf)
+perspective - bakış açısı (isim)
+sugar - şeker (isim)
+war - savaş (isim)
+foreign - yabancı (sıfat)
+intake - alım (besin vb.) (isim)
+neutral - tarafsız, nötr (sıfat)
+norm - norm, kural (isim)
+online - çevrimiçi (zarf)
+predator - yırtıcı (isim)
+relevant - ilgili, alakalı (sıfat)
+substance - madde (isim)
+variation - çeşitlilik, değişim (isim)
+pharmaceutical - ilaç (sanayi) (sıfat)
+honey - bal (isim)
+counsellor - danışman (isim)
+hay - saman (isim)
+lutein - lutein (isim)
+nanotechnology - nanoteknoloji (isim)
+whaling - balina avcılığı (isim)
+feature - özellik (isim)
+productivity - verimlilik (isim)
+demand - talep (isim)
+developing - gelişmekte olan (sıfat)
+everyday - gündelik (sıfat)
+extent - ölçü, kapsam (isim)
+face - yüz (isim)
+scholar - akademisyen, bilgin (isim)
+simply - sadece; basitçe (zarf)
+accurately - doğru biçimde, kesin olarak (zarf)
+archaeologist - arkeolog (isim)
+care - bakım, özen (isim)
+chronic - kronik, süreğen (sıfat)
+closely - yakından (zarf)
+cost - maliyet (isim)
+huge - devasa (sıfat)
+law - yasa, hukuk (isim)
+participant - katılımcı (isim)
+security - güvenlik (isim)
+service - hizmet (isim)
+special - özel (sıfat)
+building - bina; inşa (isim)
+calorie - kalori (isim)
+force - güç, kuvvet (isim)
+invention - icat (isim)
+money - para (isim)
+private - özel (sıfat)
+rarely - nadiren (zarf)
+site - alan, yer (isim)
+caffeine - kafein (isim)
+creativity - yaratıcılık (isim)
+dinosaur - dinozor (isim)
+flight - uçuş (isim)
+leaf - yaprak (isim)
+muscle - kas (isim)
+writer - yazar (isim)
+automobile - otomobil (isim)
+ecosystem - ekosistem (isim)
+lie - yalan (isim)
+precision - kesinlik (isim)
+cycle - döngü (isim)
+lung - akciğer (isim)
+strain - suş (bakteri); zorlanma (isim)
+title - başlık (isim)
+active - etkin, aktif (sıfat)
+excessive - aşırı (sıfat)
+numerous - çok sayıda (sıfat)
+subject - konu; denek (isim)
+alone - tek başına, yalnız (zarf)
+contribution - katkı (isim)
+diversity - çeşitlilik (isim)
+size - boyut, büyüklük (isim)
+together - birlikte (zarf)
+well-being - iyi oluş (isim)
+wrong - yanlış (zarf)
+aspect - yön, boyut (isim)
+being - varlık, canlı (isim)
+historical - tarihsel (sıfat)
+improvement - iyileşme, gelişme (isim)
+status - statü, durum (isim)
+threat - tehdit (isim)
+awareness - farkındalık (isim)
+educational - eğitsel (sıfat)
+extinction - yok olma (nesil tükenmesi) (isim)
+internal - iç (sıfat)
+lifestyle - yaşam tarzı (isim)
+star - yıldız (isim)
+stimulus - uyaran (isim)
+underlying - altta yatan (sıfat)
+urban - kentsel (sıfat)
+weak - zayıf (sıfat)
+ancestor - ata, cet (isim)
+degree - derece; diploma (isim)
+device - cihaz, araç (isim)
+physician - hekim (isim)
+underwater - sualtı (sıfat)
+colony - koloni (isim)
+vessel - damar; gemi (isim)
+futile - boşuna, sonuçsuz (sıfat)
+literary - edebi (sıfat)
+obsession - takıntı (isim)
+chicken - tavuk (isim)
+obvious - açık, belli (sıfat)
+heavy - ağır (sıfat)
+intense - yoğun, şiddetli (sıfat)
+mission - görev (isim)
+perhaps - belki (zarf)
+scale - ölçek (isim)
+efficiency - verimlilik (isim)
+frequently - sık sık (zarf)
+further - daha fazla, ek (sıfat)
+immune - bağışık (sıfat)
+medication - ilaç (isim)
+previously - daha önce (zarf)
+biodiversity - biyolojik çeşitlilik (isim)
+collection - koleksiyon; toplama (isim)
+educator - eğitimci (isim)
+emergence - ortaya çıkış (isim)
+hardly - neredeyse hiç (zarf)
+long-term - uzun vadeli (sıfat)
+negative - olumsuz (sıfat)
+pollution - kirlilik (isim)
+series - dizi (isim)
+style - tarz (isim)
+taste - tat (isim)
+cold - soğuk (sıfat)
+depression - depresyon (isim)
+diverse - çeşitli, farklı (sıfat)
+head - baş, kafa; lider (isim)
+innovative - yenilikçi (sıfat)
+instrument - araç; çalgı (isim)
+molecule - molekül (isim)
+reliable - güvenilir (sıfat)
+shift - kayma, değişim (isim)
+solar - güneş (sıfat)
+trade - ticaret (isim)
+widespread - yaygın (sıfat)
+coffee - kahve (isim)
+news - haber (isim)
+road - yol (isim)
+cent - yüzde (per cent), sent (isim)
+cheese - peynir (isim)
+indoor - kapalı alan (sıfat)
+aphasia - afazi (dil yitimi) (isim)
+industrialised - sanayileşmiş (sıfat)
+surroundings - çevre (isim)
+ecotourism - ekoturizm (isim)
+glass - cam, bardak (isim)
+hydrogen - hidrojen (isim)
+mushroom - mantar (isim)
+useful - yararlı (sıfat)
+commonly - yaygın olarak (zarf)
+comparison - karşılaştırma (isim)
+crucial - çok önemli, hayati (sıfat)
+dramatically - çarpıcı biçimde (zarf)
+ice - buz (isim)
+professional - profesyonel, mesleki (sıfat)
+relation - ilişki (isim)
+barrier - engel, bariyer (isim)
+beginning - başlangıç (isim)
+complex - kompleks, yapı topluluğu (isim)
+connection - bağlantı (isim)
+job - iş (isim)
+play - oyun (isim)
+speed - hız (isim)
+standard - standart (isim)
+whole - bütün (sıfat)
+component - bileşen (isim)
+constantly - sürekli (zarf)
+contrary - aksi, karşıt (sıfat)
+gender - toplumsal cinsiyet (isim)
+living - canlı, yaşayan (sıfat)
+location - konum (isim)
+mineral - mineral (isim)
+philosopher - filozof (isim)
+worldwide - dünya çapında (sıfat)
+article - makale (isim)
+artist - sanatçı (isim)
+attack - saldırı (isim)
+compound - bileşik (isim)
+construction - inşa, yapı (isim)
+lake - göl (isim)
+leadership - liderlik (isim)
+mechanism - mekanizma (isim)
+microbe - mikrop (isim)
+perception - algı (isim)
+worry - endişe (isim)
+antioxidant - antioksidan (isim)
+concentration - yoğunlaşma; konsantrasyon (isim)
+concert - konser (isim)
+fat - yağ (isim)
+hospital - hastane (isim)
+initially - başlangıçta (zarf)
+innate - doğuştan (sıfat)
+plastic - plastik (sıfat)
+supply - arz, tedarik (isim)
+aesthetic - estetik (sıfat)
+contemporary - çağdaş (sıfat)
+elderly - yaşlı (sıfat)
+electricity - elektrik (isim)
+motor - motor (isim)
+song - şarkı (isim)
+talent - yetenek (isim)
+white - beyaz (sıfat)
+aqueduct - su kemeri (isim)
+budget - bütçe (isim)
+flesh - et (isim)
+fluid - akışkan (sıfat)
+spring - ilkbahar; kaynak (isim)
+lipid - lipit (isim)
+syllable - hece (isim)
+background - arka plan, geçmiş (isim)
+behavioural - davranışsal (sıfat)
+extreme - aşırı, uç (sıfat)
+formal - resmi, biçimsel (sıfat)
+line - çizgi; satır (isim)
+regularly - düzenli olarak (zarf)
+responsible - sorumlu (sıfat)
+access - erişim (isim)
+assumption - varsayım (isim)
+beneficial - yararlı, faydalı (sıfat)
+complexity - karmaşıklık (isim)
+considerably - önemli ölçüde (zarf)
+critic - eleştirmen (isim)
+detrimental - zararlı (sıfat)
+interested - ilgili, meraklı (sıfat)
+look - bakış; görünüm (isim)
+naturally - doğal olarak (zarf)
+profit - kâr (isim)
+rapidly - hızla (zarf)
+sign - işaret, belirti (isim)
+strict - katı, sıkı (sıfat)
+topic - konu (isim)
+appearance - görünüş; ortaya çıkış (isim)
+audience - izleyici, dinleyici kitlesi (isim)
+authority - otorite, yetki; yetkili makam (isim)
+decrease - azalma (isim)
+discipline - disiplin; bilim dalı (isim)
+era - çağ, dönem (isim)
+facility - tesis, olanak (isim)
+familiar - tanıdık, aşina (sıfat)
+generation - kuşak; üretim (isim)
+length - uzunluk (isim)
+next - sonraki (sıfat)
+pain - acı, ağrı (isim)
+policy - politika (isim)
+primarily - öncelikle (zarf)
+responsibility - sorumluluk (isim)
+vital - hayati (sıfat)
+wealth - zenginlik (isim)
+worker - işçi, çalışan (isim)
+accuracy - doğruluk, kesinlik (isim)
+boundary - sınır (isim)
+classical - klasik (sıfat)
+conservation - koruma (isim)
+crisis - kriz (isim)
+famous - ünlü (sıfat)
+fast - hızlı (sıfat)
+heat - ısı (isim)
+income - gelir (isim)
+increasing - artan (sıfat)
+investment - yatırım (isim)
+opinion - görüş (isim)
+procedure - prosedür, yöntem (isim)
+quantity - miktar (isim)
+respect - saygı; bakımdan (isim)
+rule - kural; yönetim (isim)
+travel - seyahat (isim)
+typically - genellikle (zarf)
+advanced - gelişmiş, ileri (sıfat)
+agreement - anlaşma; uzlaşı (isim)
+archaeological - arkeolojik (sıfat)
+argument - argüman, sav; tartışma (isim)
+beauty - güzellik (isim)
+collaboration - iş birliği (isim)
+crime - suç (isim)
+limitation - sınırlama, kısıt (isim)
+pandemic - pandemi (isim)
+preservation - koruma (isim)
+prominent - önde gelen (sıfat)
+regional - bölgesel (sıfat)
+self-esteem - özsaygı (isim)
+shock - şok (isim)
+tax - vergi (isim)
+territory - bölge, toprak (isim)
+experiment - deney (isim)
+koala - koala (isim)
+manufacturing - imalat (isim)
+shy - utangaç (sıfat)
+carotenoid - karotenoid (isim)
+constitution - anayasa (isim)
+dentistry - diş hekimliği (isim)
+diplomacy - diplomasi (isim)
+poetic - şiirsel (sıfat)
+season - mevsim (isim)
+sweetener - tatlandırıcı (isim)
+wheat - buğday (isim)
+appliance - (ev) aleti, cihaz (isim)
+mitochondrial - mitokondriyal (sıfat)
+password - şifre (isim)
+poet - şair (isim)
+psittaci - psittaci (bakteri türü adı) (isim)
+careful - dikkatli (sıfat)
+implication - sonuç, ima (isim)
+stage - evre, aşama; sahne (isim)
+target - hedef (isim)
+claim - iddia (isim)
+completely - tamamen (zarf)
+deeply - derinden (zarf)
+distance - mesafe (isim)
+fossil - fosil (isim)
+fundamental - temel (sıfat)
+imagination - hayal gücü (isim)
+media - medya (isim)
+mention - söz etme (isim)
+normally - normalde (zarf)
+operation - işlem, operasyon (isim)
+popularity - popülerlik (isim)
+substantial - önemli, büyük (sıfat)
+unable - yapamayan (sıfat)
+account - açıklama, hesap; (take into account) hesaba katma (isim)
+basic - temel (sıfat)
+brief - kısa (sıfat)
+certainly - kesinlikle (zarf)
+combination - birleşim, kombinasyon (isim)
+dioxide - dioksit (isim)
+estimate - tahmin (isim)
+exception - istisna (isim)
+expensive - pahalı (sıfat)
+farmer - çiftçi (isim)
+growing - artan, büyüyen (sıfat)
+present - şimdiki zaman, şimdi (isim)
+previous - önceki (sıfat)
+professor - profesör (isim)
+reaction - tepki (isim)
+regulation - düzenleme, yönetmelik (isim)
+report - rapor (isim)
+symbol - sembol (isim)
+trouble - sorun (isim)
+appropriate - uygun (sıfat)
+cancer - kanser (isim)
+dead - ölü (sıfat)
+depth - derinlik (isim)
+digital - dijital (sıfat)
+distinction - ayrım (isim)
+driver - sürücü; etken (isim)
+emphasis - vurgu (isim)
+equally - eşit biçimde (zarf)
+expectation - beklenti (isim)
+full - dolu, tam (sıfat)
+hard - zor; sert (sıfat)
+heritage - miras (isim)
+layer - katman (isim)
+open - açık (sıfat)
+orbit - yörünge (isim)
+organism - organizma (isim)
+record - kayıt; rekor (isim)
+river - nehir (isim)
+asleep - uykuda (sıfat)
+border - sınır (isim)
+comfort - rahatlık, konfor (isim)
+engine - motor (isim)
+flow - akış (isim)
+green - yeşil (sıfat)
+hormone - hormon (isim)
+inflammation - iltihap (isim)
+ingredient - bileşen, malzeme (isim)
+marine - deniz (sıfat)
+meeting - toplantı (isim)
+self - benlik (isim)
+spacecraft - uzay aracı (isim)
+tour - tur (isim)
+vision - görme; vizyon (isim)
+accident - kaza (isim)
+advocate - savunucu, destekçi (isim)
+astronomer - gökbilimci (isim)
+average - ortalama (isim)
+eventually - sonunda, nihayetinde (zarf)
+literacy - okuryazarlık (isim)
+meditation - meditasyon (isim)
+migrant - göçmen (isim)
+recipe - tarif (isim)
+satellite - uydu (isim)
+scientifically - bilimsel olarak (zarf)
+treaty - antlaşma (isim)
+comet - kuyruklu yıldız (isim)
+oxygen - oksijen (isim)
+patrician - patrici (Roma soylusu) (isim)
+performer - icracı, sanatçı (isim)
+portrait - portre (isim)
+salience - belirginlik (isim)
+television - televizyon (isim)
+captive - tutsak, esir (sıfat)
+filmmaker - film yapımcısı (isim)
+livestock - çiftlik hayvanları (isim)
+mathematician - matematikçi (isim)
+rubbish - çöp (isim)
+currently - şu anda (zarf)
+efficiently - verimli biçimde (zarf)
+ethical - etik (sıfat)
+option - seçenek (isim)
+suffering - acı, ıstırap (isim)
+valuable - değerli (sıfat)
+violent - şiddetli (sıfat)
+vulnerable - savunmasız (sıfat)
+association - ilişki, çağrışım; dernek (isim)
+consideration - değerlendirme, dikkate alma (isim)
+desire - arzu, istek (isim)
+entirely - tamamen (zarf)
+initial - ilk, başlangıç (sıfat)
+key - kilit, temel (sıfat)
+piece - parça (isim)
+plenty - bolluk, çokluk (isim)
+reference - atıf (isim)
+rest - dinlenme; geri kalan (isim)
+workplace - işyeri (isim)
+act - eylem, davranış; yasa (isim)
+advertising - reklamcılık, reklam (isim)
+approximately - yaklaşık olarak (zarf)
+career - kariyer (isim)
+category - kategori, sınıf (isim)
+choice - seçim, tercih (isim)
+continent - kıta (isim)
+core - çekirdek, öz (isim)
+correct - doğru (sıfat)
+danger - tehlike (isim)
+debate - tartışma (isim)
+destination - varış yeri (isim)
+empire - imparatorluk (isim)
+existence - varlık (isim)
+exploitation - sömürü (isim)
+expression - ifade (isim)
+fascinating - büyüleyici (sıfat)
+formation - oluşum (isim)
+harm - zarar (isim)
+hope - umut (isim)
+influential - etkili (sıfat)
+item - öğe, madde (isim)
+manager - yönetici (isim)
+meaningful - anlamlı (sıfat)
+multiple - çoklu, birçok (sıfat)
+overall - genel (sıfat)
+philosophy - felsefe (isim)
+possibility - olasılık (isim)
+price - fiyat (isim)
+principle - ilke (isim)
+release - salınım; yayımlama (isim)
+seriously - ciddi biçimde (zarf)
+severely - ciddi biçimde (zarf)
+strength - güç (isim)
+substantially - önemli ölçüde (zarf)
+tiny - minik (sıfat)
+administrator - yönetici (isim)
+bright - parlak; zeki (sıfat)
+constant - sabit, sürekli (sıfat)
+dream - rüya, hayal (isim)
+experienced - deneyimli (sıfat)
+farm - çiftlik (isim)
+investor - yatırımcı (isim)
+king - kral (isim)
+navigation - seyrüsefer, yön bulma (isim)
+organ - organ (isim)
+poverty - yoksulluk (isim)
+proponent - savunucu (isim)
+theme - tema (isim)
+tip - uç; ipucu (isim)
+tourist - turist (isim)
+vegetable - sebze (isim)
+wave - dalga (isim)
+weather - hava durumu (isim)
+actor - oyuncu, aktör (isim)
+bat - yarasa (isim)
+black - siyah (sıfat)
+controversial - tartışmalı (sıfat)
+convention - gelenek; sözleşme (isim)
+criticism - eleştiri (isim)
+culturally - kültürel olarak (zarf)
+dialect - lehçe (isim)
+distress - sıkıntı, ıstırap (isim)
+duration - süre (isim)
+fatal - ölümcül (sıfat)
+herb - bitki, ot (isim)
+horse - at (isim)
+insomnia - uykusuzluk (isim)
+instability - istikrarsızlık (isim)
+leader - lider (isim)
+medieval - Orta Çağ (sıfat)
+molecular - moleküler (sıfat)
+mother - anne (isim)
+musical - müzikal (sıfat)
+newly - yeni (zarf)
+opera - opera (isim)
+pesticide - tarım ilacı (isim)
+realistic - gerçekçi (sıfat)
+sleeper - uyuyan kişi (isim)
+acidification - asitlenme (isim)
+expansion - genişleme (isim)
+hobby - hobi (isim)
+inner - iç (sıfat)
+loan - kredi, borç (isim)
+massive - devasa (sıfat)
+math - matematik (isim)
+obese - obez (sıfat)
+permafrost - donmuş toprak (isim)
+anonymity - anonimlik, kimliksizlik (isim)
+autonomous - özerk, otonom (sıfat)
+chlamydia - klamidya (isim)
+ideology - ideoloji (isim)
+non-industrialised - sanayileşmemiş (sıfat)
+odour - koku (isim)
+rice - pirinç (isim)
+element - öğe, unsur; element (isim)
+intellectual - entelektüel (sıfat)
+ordinary - sıradan (sıfat)
+psychology - psikoloji (isim)
+version - sürüm, biçim (isim)
+colour - renk (isim)
+composition - bileşim; beste (isim)
+else - başka (zarf)
+equipment - ekipman (isim)
+ground - zemin, yer (isim)
+hunting - avcılık (isim)
+integral - ayrılmaz (sıfat)
+intensity - yoğunluk (isim)
+literature - edebiyat; alanyazın (isim)
+project - proje (isim)
+pursuit - uğraş, arayış (isim)
+remarkable - dikkat çekici (sıfat)
+stable - istikrarlı (sıfat)
+successfully - başarıyla (zarf)
+town - kasaba (isim)
+unknown - bilinmeyen (sıfat)
+absolutely - kesinlikle, tamamen (zarf)
+again - tekrar, yine (zarf)
+breakthrough - çığır açan buluş, atılım (isim)
+close - yakına, yakında (zarf)
+comfortable - rahat (sıfat)
+destructive - yıkıcı (sıfat)
+discussion - tartışma (isim)
+dominant - baskın (sıfat)
+dramatic - çarpıcı, dramatik (sıfat)
+extensive - kapsamlı, geniş (sıfat)
+host - ev sahibi; konak (isim)
+impression - izlenim (isim)
+irrigation - sulama (isim)
+newspaper - gazete (isim)
+northern - kuzey (sıfat)
+novel - roman (isim)
+nutritional - besinsel (sıfat)
+office - ofis, makam (isim)
+permanent - kalıcı (sıfat)
+physically - fiziksel olarak (zarf)
+potentially - potansiyel olarak (zarf)
+precisely - tam olarak (zarf)
+race - ırk; yarış (isim)
+search - arama (isim)
+severity - şiddet (isim)
+significantly - önemli ölçüde (zarf)
+soon - yakında, kısa süre sonra (zarf)
+stream - akarsu; akış (isim)
+supportive - destekleyici (sıfat)
+uncertainty - belirsizlik (isim)
+unusual - alışılmadık (sıfat)
+wind - rüzgâr (isim)
+accurate - doğru, kesin (sıfat)
+advice - tavsiye, öğüt (isim)
+artefact - eser, insan yapımı nesne (isim)
+assistance - yardım, destek (isim)
+content - memnun, hoşnut (sıfat)
+creature - canlı, yaratık (isim)
+decision - karar (isim)
+document - belge (isim)
+fruit - meyve (isim)
+geographic - coğrafi (sıfat)
+gradually - giderek, yavaş yavaş (zarf)
+house - ev (isim)
+letter - mektup; harf (isim)
+metre - metre (isim)
+outer - dış (sıfat)
+plan - plan (isim)
+relatively - görece (zarf)
+scene - sahne (isim)
+transfer - aktarım (isim)
+transportation - ulaşım (isim)
+unrelated - ilgisiz (sıfat)
+beverage - içecek (isim)
+capital - sermaye; başkent (isim)
+caregiver - bakım veren (isim)
+class - sınıf; ders (isim)
+diagnosis - teşhis (isim)
+external - dış (sıfat)
+financial - mali, finansal (sıfat)
+fluctuation - dalgalanma (isim)
+genre - tür (sanat) (isim)
+hot - sıcak (sıfat)
+inequality - eşitsizlik (isim)
+operational - işlevsel, faal (sıfat)
+overwhelming - ezici, bunaltıcı (sıfat)
+radiation - radyasyon (isim)
+religious - dini (sıfat)
+speculation - spekülasyon, tahmin (isim)
+underground - yeraltında (zarf)
+utilisation - kullanım (isim)
+voice - ses (isim)
+airline - havayolu (isim)
+allergy - alerji (isim)
+app - uygulama (mobil) (isim)
+architecture - mimari (isim)
+bacterial - bakteriyel (sıfat)
+cortex - korteks (isim)
+export - ihracat (isim)
+grass - çimen, ot (isim)
+manufacturer - üretici (isim)
+migraine - migren (isim)
+mystery - gizem (isim)
+nuclear - nükleer (sıfat)
+pathogen - patojen (isim)
+prejudice - önyargı (isim)
+primate - primat (isim)
+reptile - sürüngen (isim)
+sedentary - hareketsiz (sıfat)
+spoilage - bozulma (isim)
+telecommunication - telekomünikasyon (isim)
+temperate - ılıman (sıfat)
+trial - deneme; dava (isim)
+tropical - tropik (sıfat)
+uniform - üniforma (isim)
+vaccination - aşılama (isim)
+warrior - savaşçı (isim)
+workload - iş yükü (isim)
+alphabetic - alfabetik (sıfat)
+aspartame - aspartam (tatlandırıcı) (isim)
+bronze - bronz (isim)
+chess - satranç (isim)
+deconstruction - yapısöküm (isim)
+ink - mürekkep (isim)
+plebeian - pleb (Roma halk sınıfı) (isim)
+pyramid - piramit (isim)
+radar - radar (isim)
+recreation - rekreasyon, eğlence (isim)
+respondent - katılımcı (ankete yanıt veren) (isim)
+sibling - kardeş (isim)
+souvenir - hatıra eşya (isim)
+timber - kereste (isim)
+wavelength - dalga boyu (isim)
+accordance - uygunluk (in accordance with: -e uygun olarak) (isim)
+adverse - olumsuz, zararlı (sıfat)
+extra - ek, fazladan (sıfat)
+interpretation - yorum (isim)
+outdoor - açık hava (sıfat)
+proportion - oran (isim)
+struggle - mücadele (isim)
+tale - masal, hikâye (isim)
+transition - geçiş (isim)
+accessible - erişilebilir, ulaşılabilir (sıfat)
+bank - banka; kıyı (isim)
+bed - yatak; yatak (nehir) (isim)
+capability - yetenek, kapasite (isim)
+citizen - vatandaş (isim)
+dependent - bağımlı (sıfat)
+diabetes - diyabet (isim)
+distinct - belirgin, farklı (sıfat)
+explanation - açıklama (isim)
+hazard - tehlike (isim)
+honest - dürüst (sıfat)
+impressive - etkileyici (sıfat)
+incredible - inanılmaz (sıfat)
+inevitable - kaçınılmaz (sıfat)
+key - anahtar (isim)
+likelihood - olasılık (isim)
+list - liste (isim)
+metal - metal (isim)
+paper - kâğıt; makale (isim)
+rapid - hızlı (sıfat)
+recording - kayıt (isim)
+remarkably - dikkat çekici biçimde (zarf)
+slow - yavaş (sıfat)
+sustainable - sürdürülebilir (sıfat)
+vocabulary - kelime dağarcığı (isim)
+warm - ılık, sıcak (sıfat)
+worth - değer (isim)
+achievement - başarı (isim)
+adulthood - yetişkinlik (isim)
+advent - ortaya çıkış, geliş (isim)
+beautiful - güzel (sıfat)
+bone - kemik (isim)
+broad - geniş, kapsamlı (sıfat)
+comprehensive - kapsamlı (sıfat)
+court - mahkeme; saray (isim)
+definitely - kesinlikle (zarf)
+directly - doğrudan (zarf)
+engineering - mühendislik (isim)
+explorer - kaşif (isim)
+fall - düşüş (isim)
+far - uzak (sıfat)
+female - dişi, kadın (isim)
+fever - ateş (hastalık) (isim)
+fire - ateş, yangın (isim)
+frog - kurbağa (isim)
+garden - bahçe (isim)
+impairment - bozukluk (isim)
+institution - kurum (isim)
+interesting - ilginç (sıfat)
+linguistic - dilbilimsel (sıfat)
+manner - tarz, biçim (isim)
+measurement - ölçüm (isim)
+minute - dakika (isim)
+neurological - nörolojik (sıfat)
+phobia - fobi (isim)
+precise - kesin, tam (sıfat)
+prediction - tahmin (isim)
+priority - öncelik (isim)
+quarter - çeyrek (isim)
+reality - gerçeklik (isim)
+relative - göreli (sıfat)
+session - oturum (isim)
+shape - şekil (isim)
+slightly - biraz (zarf)
+spread - yayılma (isim)
+unprecedented - benzeri görülmemiş (sıfat)
+altitude - yükseklik, rakım (isim)
+answer - cevap, yanıt (isim)
+apparent - açık, belirgin; görünürdeki (sıfat)
+aquatic - suda yaşayan, sucul (sıfat)
+autonomously - özerk biçimde (zarf)
+bodily - bedensel (sıfat)
+challenging - zorlu (sıfat)
+cinema - sinema (isim)
+comedy - komedi (isim)
+egg - yumurta (isim)
+evident - açık, belli (sıfat)
+fairly - oldukça; adilce (zarf)
+fashion - moda (isim)
+female - dişi, kadın (sıfat)
+frequency - sıklık (isim)
+genetically - genetik olarak (zarf)
+happy - mutlu (sıfat)
+historian - tarihçi (isim)
+intimate - yakın, samimi (sıfat)
+low-income - düşük gelirli (sıfat)
+myth - mit, efsane (isim)
+obesity - obezite (isim)
+official - yetkili (isim)
+organic - organik (sıfat)
+plastic - plastik (isim)
+politics - siyaset (isim)
+proficiency - yeterlik (isim)
+properly - düzgün biçimde (zarf)
+radio - radyo (isim)
+software - yazılım (isim)
+sun - güneş (isim)
+typical - tipik (sıfat)
+adjunct - ek, yardımcı unsur (isim)
+average - ortalama (sıfat)
+bilingual - iki dilli (sıfat)
+circulation - dolaşım (isim)
+composer - besteci (isim)
+congestion - tıkanıklık (isim)
+corporation - şirket (isim)
+curriculum - müfredat (isim)
+delivery - teslimat; doğum (isim)
+door - kapı (isim)
+evaluation - değerlendirme (isim)
+flower - çiçek (isim)
+forefront - ön saflar (isim)
+health-care - sağlık hizmeti (isim)
+helpful - yararlı (sıfat)
+implementation - uygulama (isim)
+inspiration - ilham (isim)
+instruction - talimat; öğretim (isim)
+jewellery - mücevher (isim)
+laboratory - laboratuvar (isim)
+library - kütüphane (isim)
+lion - aslan (isim)
+liver - karaciğer (isim)
+mouse - fare (isim)
 `;
 
 const GRAMMAR_MODULES = [
   {
-    id: 'tenses-present',
-    title: '1. Present Tenses (Geniş ve Şimdiki Zamanlar)',
-    level: 'Temel & YDS/IELTS',
-    summary: 'Bilimsel gerçekler, alışkanlıklar, şu an süregelen eylemler ve geçmişten bugüne uzanan süreçler.',
-    sections: [
-      {
-        name: 'Simple Present Tense (Geniş Zaman)',
-        formula: 'Özne + V1 (he/she/it için V1 + s/es) | Olumsuz: do/does not + V1',
-        usage: 'Genel geçer bilimsel gerçekler, doğa kanunları, düzenli tekrarlanan alışkanlıklar ve akademik tanımlarda kullanılır. YDS pasajlarında tanım cümlelerinin %80’i bu zamandadır.',
-        keywords: 'always, usually, often, frequently, rarely, seldom, every day, generally, in general',
-        examples: [
-          { en: 'Water boils at 100 degrees Celsius under normal atmospheric pressure.', tr: 'Su, normal atmosfer basıncı altında 100 santigrat derecede kaynar.' },
-          { en: 'Chronic stress significantly undermines the human immune system.', tr: 'Kronik stres, insan bağışıklık sistemini önemli ölçüde zayıflatır.' }
-        ],
-        tip: 'YDS İpucu: Zaman bağlaçlarından (when, after, before, until, as soon as) sonra gelecek anlamı olsa bile asla "will" gelmez; Simple Present kullanılır.'
-      },
-      {
-        name: 'Present Continuous Tense (Şimdiki Zaman)',
-        formula: 'Özne + am / is / are + V-ing',
-        usage: 'Konuşma anında gerçekleşen eylemler, günümüzde değişmekte olan trendler (increasingly, rapidly) ve yakın gelecekteki kesinleşmiş planlar için kullanılır.',
-        keywords: 'now, right now, at the moment, currently, presently, nowadays, these days, increasingly',
-        examples: [
-          { en: 'Global temperatures are rising faster than scientists previously predicted.', tr: 'Küresel sıcaklıklar, bilim insanlarının önceden tahmin ettiğinden daha hızlı yükseliyor.' },
-          { en: 'Researchers are currently investigating the long-term effects of microplastics.', tr: 'Araştırmacılar şu sıralar mikroplastiklerin uzun vadeli etkilerini inceliyor.' }
-        ],
-        tip: 'Durum bildiren fiiller (stative verbs: know, believe, belong, consist of, seem, understand) genellikle -ing almaz.'
-      },
-      {
-        name: 'Present Perfect Tense (Yakın Geçmiş / Etkisi Süren Zaman)',
-        formula: 'Özne + have / has + V3 (Past Participle)',
-        usage: 'Geçmişte belirsiz bir zamanda yapılmış ve etkisi/sonucu günümüzde devam eden eylemler ile geçmişte başlayıp hâlâ süren durumları anlatır.',
-        keywords: 'since, for, so far, up to now, until now, recently, lately, already, yet, ever, over the past decade',
-        examples: [
-          { en: 'Technological advancements have transformed modern communication over the last twenty years.', tr: 'Teknolojik gelişmeler son yirmi yılda modern iletişimi dönüştürdü.' },
-          { en: 'Scientists have not yet found a definitive cure for the disease.', tr: 'Bilim insanları hastalık için henüz kesin bir tedavi bulamadılar.' }
-        ],
-        tip: 'YDS Altın Kuralı: "Since + Simple Past (V2), Present Perfect (have/has V3)" kalıbı sınavlarda en sık sorulan zaman uyumudur.'
-      },
-      {
-        name: 'Present Perfect Continuous Tense',
-        formula: 'Özne + have / has + been + V-ing',
-        usage: 'Geçmişte başlayıp şu anda da kesintisiz devam eden eylemlerin sürekliliğini ve ne kadar süredir devam ettiğini vurgular.',
-        keywords: 'for + süreç, since + başlangıç, all day, for years',
-        examples: [
-          { en: 'Astronomers have been searching for habitable exoplanets for decades.', tr: 'Gökbilimciler onlarca yıldır yaşanabilir ötegezegenler aramaktadır.' }
-        ],
-        tip: 'Eylemin sonucuna/sayısına odaklanılıyorsa Present Perfect, eylemin süresine odaklanılıyorsa Present Perfect Continuous seçilir.'
-      }
-    ]
+    id: 'simple-present',
+    group: 'Zamanlar',
+    title: 'Simple Present (Geniş Zaman)',
+    formula: 'Özne + V1 (he/she/it: V1 + s/es)  |  Olumsuz: don’t / doesn’t + V1',
+    usage: 'Genel gerçekler, bilimsel doğrular, alışkanlıklar ve akademik tanımlar.',
+    keywords: 'always, usually, often, generally, every day',
+    example: { en: 'Water boils at 100°C at sea level.', tr: 'Su deniz seviyesinde 100°C’de kaynar.' },
+    tip: 'When, after, before, until bağlaçlarından sonra gelecek anlamı olsa bile will gelmez.'
   },
   {
-    id: 'tenses-past',
-    title: '2. Past Tenses (Geçmiş Zamanlar)',
-    level: 'YDS & IELTS Kritik',
-    summary: 'Tarihsel olaylar, geçmişte yarım kalan eylemler ve geçmişin geçmişi (Past Perfect).',
-    sections: [
-      {
-        name: 'Simple Past Tense (Di’li Geçmiş Zaman)',
-        formula: 'Özne + V2 (Düzenli fiillerde -ed) | Olumsuz: did not + V1',
-        usage: 'Geçmişte belirli bir zamanda başlamış ve tamamlanmış olaylar, tarihsel olgular ve biyografilerde kullanılır.',
-        keywords: 'yesterday, ago, in 1995, last year, during the 19th century, formerly, once, in ancient times',
-        examples: [
-          { en: 'Alexander Fleming discovered penicillin accidentally in 1928.', tr: 'Alexander Fleming penisilini 1928 yılında tesadüfen keşfetti.' },
-          { en: 'Ancient civilisations relied heavily on rivers for agriculture and trade.', tr: 'Antik uygarlıklar tarım ve ticaret için büyük ölçüde nehirlere bel bağlamıştı.' }
-        ],
-        tip: 'Cümlede geçmişe ait net bir tarih veya "ago / in ancient times" varsa Present Perfect değil, kesinlikle Simple Past kullanılır.'
-      },
-      {
-        name: 'Past Continuous Tense (Şimdiki Zamanın Hikâyesi)',
-        formula: 'Özne + was / were + V-ing',
-        usage: 'Geçmişte belirli bir anda devam etmekte olan eylemleri veya bir eylem sürerken başka bir eylemin araya girmesini anlatır.',
-        keywords: 'while, as, just as, when (genellikle V2 ile kesilir)',
-        examples: [
-          { en: 'While the team was conducting the experiment, they noticed an unexpected chemical reaction.', tr: 'Ekip deneyi yürütürken beklenmedik bir kimyasal tepkime fark etti.' }
-        ],
-        tip: '"While / As" bağlacından hemen sonra genellikle Past Continuous (was/were V-ing), diğer tarafta Simple Past (V2) yer alır.'
-      },
-      {
-        name: 'Past Perfect Tense (Miş’li Geçmiş Zaman)',
-        formula: 'Özne + had + V3',
-        usage: 'Geçmişteki iki olaydan daha önce gerçekleşmiş olanı vurgular ("geçmişin geçmişi"). Tek başına kullanılmaz, mutlaka geçmişte bir referans noktası ister.',
-        keywords: 'by the time, before, after, until, as soon as, already (past bağlamda)',
-        examples: [
-          { en: 'By the time rescue teams arrived at the area, the flood had already destroyed dozens of houses.', tr: 'Kurtarma ekipleri bölgeye ulaştığında, sel onlarca evi çoktan yıkmıştı.' }
-        ],
-        tip: 'By the time + Simple Past (V2), Past Perfect (had V3) kalıbı YDS gramer sorularının vazgeçilmezidir.'
-      }
-    ]
+    id: 'present-continuous',
+    group: 'Zamanlar',
+    title: 'Present Continuous (Şimdiki Zaman)',
+    formula: 'Özne + am / is / are + V-ing',
+    usage: 'Şu an süren eylemler ve günümüzdeki değişim/artış eğilimleri.',
+    keywords: 'now, right now, currently, nowadays, increasingly',
+    example: { en: 'Global temperatures are rising rapidly.', tr: 'Küresel sıcaklıklar hızla artıyor.' },
+    tip: 'Know, believe, seem, consist of gibi durum fiilleri genelde -ing almaz.'
   },
   {
-    id: 'tenses-future',
-    title: '3. Future Tenses (Gelecek Zamanlar)',
-    level: 'IELTS Writing & YDS',
-    summary: 'Tahminler, planlar, gelecekte belirli bir anda sürecek veya tamamlanmış olacak eylemler.',
-    sections: [
-      {
-        name: 'Future Simple (will) & Be Going To',
-        formula: 'Özne + will + V1  |  Özne + am/is/are going to + V1',
-        usage: '"Will" kanıta dayanmayan tahminler, anlık kararlar ve akademik öngörülerde (predict, expect, probably); "be going to" ise mevcut kanıta dayalı tahminlerde ve önceden planlanmış niyetlerde kullanılır.',
-        keywords: 'tomorrow, next year, soon, in the future, probably, likely, predict, expect',
-        examples: [
-          { en: 'Artificial intelligence will likely reshape the global labor market within two decades.', tr: 'Yapay zekâ muhtemelen yirmi yıl içinde küresel iş gücü piyasasını yeniden şekillendirecek.' }
-        ],
-        tip: 'IELTS Writing Task 2’de gelecek öngörüleri yazarken "will" yerine "is likely to / is expected to" kullanmak puanını artırır.'
-      },
-      {
-        name: 'Future Perfect Tense (Gelecekte Tamamlanmış Eylem)',
-        formula: 'Özne + will have + V3',
-        usage: 'Gelecekte belirli bir tarihe veya olaya kadar tamamlanmış olacak eylemleri ifade eder.',
-        keywords: 'by + gelecek zaman (by 2030, by next month, by the end of the century)',
-        examples: [
-          { en: 'By 2050, the world population will have reached nearly 10 billion people.', tr: '2050 yılına gelindiğinde dünya nüfusu neredeyse 10 milyara ulaşmış olacak.' }
-        ],
-        tip: '"By + gelecek zaman" gördüğünde aklına ilk olarak Future Perfect (will have V3) gelmelidir.'
-      }
-    ]
+    id: 'present-perfect',
+    group: 'Zamanlar',
+    title: 'Present Perfect (Etkisi Süren Geçmiş)',
+    formula: 'Özne + have / has + V3',
+    usage: 'Geçmişte başlayıp süren durumlar veya etkisi bugüne uzanan olaylar.',
+    keywords: 'since, for, so far, recently, already, yet, over the years',
+    example: { en: 'Researchers have found strong links between sleep and memory.', tr: 'Araştırmacılar uyku ile bellek arasında güçlü bağlar buldu.' },
+    tip: 'Since + Simple Past (V2), Present Perfect (have/has + V3) uyumu çok sık çıkar.'
+  },
+  {
+    id: 'present-perfect-cont',
+    group: 'Zamanlar',
+    title: 'Present Perfect Continuous',
+    formula: 'Özne + have / has + been + V-ing',
+    usage: 'Geçmişten bugüne kesintisiz devam eden eylemin süresini vurgular.',
+    keywords: 'for + süre, since + başlangıç, for decades',
+    example: { en: 'Scientists have been studying climate shifts for decades.', tr: 'Bilim insanları onlarca yıldır iklim değişimlerini inceliyor.' },
+    tip: 'Süreye odaklanılıyorsa Continuous, sonuca/sayıya odaklanılıyorsa Present Perfect seçilir.'
+  },
+  {
+    id: 'simple-past',
+    group: 'Zamanlar',
+    title: 'Simple Past (Geçmiş Zaman)',
+    formula: 'Özne + V2  |  Olumsuz: didn’t + V1',
+    usage: 'Geçmişte belirli bir zamanda bitmiş olaylar ve tarihi bilgiler.',
+    keywords: 'yesterday, ago, last year, in 1928, in ancient times',
+    example: { en: 'Alexander Fleming discovered penicillin in 1928.', tr: 'Alexander Fleming penisilini 1928’de keşfetti.' },
+    tip: 'Net geçmiş zaman ifadesi veya ago varsa Present Perfect değil Simple Past kullanılır.'
+  },
+  {
+    id: 'past-continuous',
+    group: 'Zamanlar',
+    title: 'Past Continuous (Geçmişte Süren Eylem)',
+    formula: 'Özne + was / were + V-ing',
+    usage: 'Geçmişte belirli bir anda devam eden eylem veya araya giren başka bir olay.',
+    keywords: 'while, as, when',
+    example: { en: 'While the team was testing the sample, the alarm rang.', tr: 'Ekip örneği test ederken alarm çaldı.' },
+    tip: 'While / as ardından genelde was/were + V-ing, diğer tarafta V2 gelir.'
+  },
+  {
+    id: 'past-perfect',
+    group: 'Zamanlar',
+    title: 'Past Perfect (Geçmişin Geçmişi)',
+    formula: 'Özne + had + V3',
+    usage: 'Geçmişteki iki olaydan daha önce gerçekleşmiş olanı belirtir.',
+    keywords: 'by the time, before, after, already',
+    example: { en: 'By the time help arrived, the fire had spread.', tr: 'Yardım ulaştığında yangın yayılmıştı.' },
+    tip: 'By the time + V2 cümlesiyle birlikte ana cümlede sıkça had + V3 görülür.'
+  },
+  {
+    id: 'future-tenses',
+    group: 'Zamanlar',
+    title: 'Future & Future Perfect (Gelecek Zamanlar)',
+    formula: 'will / be going to + V1  |  Future Perfect: will have + V3',
+    usage: 'Tahmin, plan ve gelecekte belirli bir zamana kadar bitecek işler.',
+    keywords: 'tomorrow, next year, likely, predict, by 2050',
+    example: { en: 'By 2050, demand for clean energy will have grown.', tr: '2050’ye kadar temiz enerji talebi artmış olacak.' },
+    tip: 'By + gelecek zaman ifadesi çoğu zaman will have + V3 gerektirir.'
   },
   {
     id: 'conditionals',
-    title: '4. Conditionals (If Clauses - Koşul Cümleleri)',
-    level: 'YDS & IELTS Yüksek Öncelik',
-    summary: 'Gerçek koşullar, hayali/varsayımsal durumlar, geçmişteki pişmanlıklar ve devrik (inversion) yapılar.',
-    sections: [
-      {
-        name: 'Type 0 & Type 1 (Gerçek ve Olası Koşullar)',
-        formula: 'Type 0: If + V1, V1  |  Type 1: If + V1, will / can / may / should + V1',
-        usage: 'Type 0 her zaman doğru olan bilimsel yasaları; Type 1 ise gerçekleşmesi muhtemel gelecek durumlarını anlatır.',
-        keywords: 'if, unless (= if not), provided that, as long as, on condition that',
-        examples: [
-          { en: 'If governments do not take immediate action, coastal cities will face severe flooding.', tr: 'Hükümetler acil önlem almazsa kıyı şehirleri şiddetli sellerle karşı karşıya kalacak.' },
-          { en: 'Unless carbon emissions are reduced, global warming will accelerate.', tr: 'Karbon salınımları azaltılmadıkça küresel ısınma hızlanacaktır.' }
-        ],
-        tip: '"Unless" zaten olumsuz anlam taşır (-medikçe/-madıkça); bu yüzden unless’li yan cümlede tekrar "not" kullanılmaz.'
-      },
-      {
-        name: 'Type 2 (Şu Anki Gerçek Dışı / Hayali Durum)',
-        formula: 'If + Simple Past (V2 / were), would / could / might + V1',
-        usage: 'Şu anda gerçek olmayan, hayali veya gerçekleşmesi çok düşük olasılıklı durumları anlatır. Tüm öznelerle "were" kullanılır.',
-        keywords: 'If I were you, Were + Özne + to V1 (devrik yapı)',
-        examples: [
-          { en: 'If renewable energy were cheaper, developing countries would adopt it much faster.', tr: 'Yenilenebilir enerji daha ucuz olsaydı, gelişmekte olan ülkeler onu çok daha hızlı benimserdi.' }
-        ],
-        tip: 'YDS Devrik Yapı: "If it were not for..." = "Were it not for..." (Olmasaydı).'
-      },
-      {
-        name: 'Type 3 & Mixed Conditionals (Geçmişteki Gerçek Dışı Durum)',
-        formula: 'Type 3: If + had V3, would / could / might + have V3',
-        usage: 'Geçmişte yaşanmış olayların tersini hayal etmek için kullanılır. Mixed Type’ta ise geçmişteki bir koşulun bugünkü sonucu (If + had V3, would + V1) anlatılır.',
-        keywords: 'Had + Özne + V3 (devrik yapı), But for (olmasaydı)',
-        examples: [
-          { en: 'If the warning system had functioned properly, thousands of lives could have been saved.', tr: 'Uyarı sistemi düzgün çalışsaydı, binlerce hayat kurtarılabilirdi.' },
-          { en: 'Had they invested in education earlier, the economy would be stronger today. (Mixed)', tr: 'Eğitime daha erken yatırım yapsalardı, ekonomi bugün daha güçlü olurdu.' }
-        ],
-        tip: 'YDS’de "If" atılıp "Had" başa alınabilir: "Had the government intervened..." = "If the government had intervened..."'
-      }
-    ]
+    group: 'Koşul & KİP',
+    title: 'If Clauses (Koşul Cümleleri)',
+    formula: 'Type 1: If + V1, will V1 | Type 2: If + V2/were, would V1 | Type 3: If + had V3, would have V3',
+    usage: 'Gerçek olasılıklar, hayali/varsayımsal durumlar ve geçmişteki tersi ihtimaller.',
+    keywords: 'if, unless (= if not), provided that, had + S + V3',
+    example: { en: 'Unless emissions fall, warming will continue.', tr: 'Salınımlar düşmedikçe ısınma sürecek.' },
+    tip: 'Unless zaten olumsuz anlam taşır; yanında tekrar not kullanılmaz.'
   },
   {
     id: 'passive-modals',
-    title: '5. Passive Voice & Modals (Edilgen Çatı ve Kipler)',
-    level: 'Akademik Okuma & Yazma',
-    summary: 'Akademik metinlerin dili olan edilgen yapılar ve olasılık/zorunluluk/çıkarım kipleri.',
-    sections: [
-      {
-        name: 'Passive Voice (Edilgen Çatı)',
-        formula: 'be (am/is/are/was/were/been/being) + V3',
-        usage: 'Eylemi yapan kişiden ziyade eylemin kendisi veya etkilenen nesne önemli olduğunda kullanılır. Akademik makaleler ve IELTS Task 1 süreç tariflerinde zorunludur.',
-        keywords: 'by (tarafından), is believed to, is thought to, is estimated that',
-        examples: [
-          { en: 'Significant amounts of data were collected during the six-month clinical trial.', tr: 'Altı aylık klinik deney süresince önemli miktarda veri toplandı.' },
-          { en: 'The ancient temple is believed to have been built over 3,000 years ago.', tr: 'Antik tapınağın 3.000 yıldan daha uzun süre önce inşa edildiğine inanılmaktadır.' }
-        ],
-        tip: 'Cümle başında boşluktan sonra nesne yoksa ve fiil geçişli (nesne alan) bir fiilse %90 ihtimalle Passive yapı gerekir.'
-      },
-      {
-        name: 'Modals & Past Modals (Kipler ve Geçmiş Çıkarımlar)',
-        formula: 'Present: modal + V1  |  Past: modal + have + V3',
-        usage: 'Zorunluluk (must, have to), tavsiye (should, ought to), olasılık (may, might, could) ve geçmişe dair çıkarımlar (must have V3 = -mış olmalı, cannot have V3 = -mış olamaz, should have V3 = yapmalıydı ama yapmadı).',
-        keywords: 'must have V3 (güçlü geçmiş tahmin), could have V3 (mümkündü ama olmadı), should have V3 (pişmanlık/eleştiri)',
-        examples: [
-          { en: 'Early humans must have migrated across land bridges during the Ice Age.', tr: 'İlk insanlar Buzul Çağı sırasında kara köprülerinden göç etmiş olmalılar.' },
-          { en: 'Authorities should have implemented stricter regulations before the crisis escalated.', tr: 'Yetkililer kriz tırmanmadan önce daha sıkı düzenlemeler uygulamalıydı (ama uygulamadılar).' }
-        ],
-        tip: 'YDS Favorisi: "should have V3" her zaman geçmişte yapılmamış bir gerekliliği eleştirir.'
-      }
-    ]
+    group: 'Koşul & KİP',
+    title: 'Passive & Modals (Edilgen ve Kipler)',
+    formula: 'Passive: am/is/are/was/were + V3  |  Past Modal: modal + have + V3',
+    usage: 'Eylemi yapan yerine yapılan işin öne çıkması ve geçmiş çıkarımlar.',
+    keywords: 'by, is believed to, must have V3, should have V3',
+    example: { en: 'Data were collected from 500 participants.', tr: 'Veriler 500 katılımcıdan toplandı.' },
+    tip: 'Should have + V3 geçmişte yapılmamış doğru davranışı/eleştiriyi anlatır.'
   },
   {
-    id: 'conjunctions-clauses',
-    title: '6. Conjunctions & Relative Clauses (Bağlaçlar ve Sıfat Cümlecikleri)',
-    level: 'YDS %25 Soru Ağırlığı',
-    summary: 'Zıtlık, neden-sonuç, ekleme bağlaçları ile cümleleri birleştiren ilgi zamirleri.',
-    sections: [
-      {
-        name: 'Zıtlık Bağlaçları (Contrast)',
-        formula: 'Bağlaç + Cümle (S+V)  vs.  Edat + İsim / V-ing',
-        usage: 'İki zıt fikri birleştirir. Gramer sorularında arkalarından cümle mi yoksa isim öbeği mi aldıkları test edilir.',
-        keywords: 'Cümle alanlar: although, though, even though, whereas, while | İsim alanlar: despite, in spite of | Zarflar: however, nevertheless, nonetheless',
-        examples: [
-          { en: 'Although renewable energy requires high initial investment, it is cost-effective in the long run.', tr: 'Yenilenebilir enerji yüksek başlangıç yatırımı gerektirmesine rağmen, uzun vadede maliyet etkindir.' },
-          { en: 'Despite numerous warnings from experts, deforestation continues at an alarming rate.', tr: 'Uzmanların sayısız uyarısına rağmen ormansızlaşma endişe verici bir hızda devam ediyor.' }
-        ],
-        tip: 'Dikkat: "Despite the fact that" ifadesinin sonunda "that" olduğu için artık arkasından tam cümle gelir!'
-      },
-      {
-        name: 'Neden - Sonuç Bağlaçları (Cause & Effect)',
-        formula: 'Neden + Cümle / İsim  |  Sonuç + Cümle',
-        usage: 'Bir olayın sebebini veya doğurduğu sonucu açıklar.',
-        keywords: 'Neden (cümle): because, since, as | Neden (isim): because of, due to, owing to, on account of | Sonuç: therefore, thus, hence, consequently, as a result',
-        examples: [
-          { en: 'Many species are facing extinction due to habitat loss and climate change.', tr: 'Birçok tür, yaşam alanı kaybı ve iklim değişikliği nedeniyle yok olma tehlikesiyle karşı karşıya.' }
-        ],
-        tip: '"Due to / Owing to" ifadelerinden sonra fiil gelmez; isim veya isimleştirilmiş yapı (noun phrase) gelir.'
-      },
-      {
-        name: 'Relative Clauses (Sıfat Cümlecikleri)',
-        formula: 'İsim + who / which / that / whose / where / when',
-        usage: 'Kendinden önce gelen ismi niteler ve tanımlar. İki virgül arasında (Non-defining) kullanıldığında "that" kullanılamaz.',
-        keywords: 'who (insan), which (cansız/hayvan), whose (iyelik + isim), where (yer + tam cümle), in which (= where)',
-        examples: [
-          { en: 'Countries whose economies depend solely on tourism suffered greatly during the pandemic.', tr: 'Ekonomileri yalnızca turizme dayanan ülkeler salgın sırasında büyük zarar gördü.' }
-        ],
-        tip: '"Whose" hem insanlar hem de cansız varlıklar (countries whose economies...) için kullanılabilir ve hemen ardından yalın isim alır.'
-      }
-    ]
+    id: 'clauses-conj',
+    group: 'Bağlaç & Cümlecik',
+    title: 'Bağlaçlar & Relative Clauses',
+    formula: 'Although/Because + Cümle | Despite/Due to + İsim/V-ing | who, which, whose, where',
+    usage: 'Zıtlık, neden-sonuç ilişkileri ve isim niteleme cümlecikleri.',
+    keywords: 'although, despite, because, due to, however, whose',
+    example: { en: 'Countries whose economies rely on tourism face seasonal shifts.', tr: 'Ekonomisi turizme dayalı ülkeler mevsimsel değişimlerle karşılaşır.' },
+    tip: 'Due to ve despite ardından tam cümle değil isim veya isim öbeği gelir.'
   }
 ];
 
@@ -790,39 +1537,41 @@ function mark(w,r){xp(r);w.w=w.w||0;w.k=w.k||0;
  else if(r=='hard'){w.k=0;w.s='hard'}
  else{w.k++;w.s=w.k>=2?'learned':'learning';if(w.w>0&&w.k>=2)w.w--}
  save()}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+
+function cleanTableLine(line){
+ const t=line.trim();
+ if(!t)return null;
+ if(/^(# |YDS İngilizce|DC:|Sıra İngilizce|Enes Özdemir)/.test(t))return null;
+ if(/^\d{4}\s+(YDS|Nisan|Ekim|Kasım|Mart|Aralık|Ocak|Şubat)\b/i.test(t))return null;
+ // Sıra numarasıyla başlayan satır: "479 property isim özellik; mülk 17 5 0 12 0 9 ..."
+ const mRow=t.match(/^\d+\s+([A-Za-z-]+(?:\s+\([^)]+\))?)\s+(isim|sıfat|zarf|fiil|bağlaç|edat|zamir|n\.|v\.|adj\.|adv\.|conj\.|prep\.)\s+(.+?)(?:\s+\d+(?:\s+\d+){3,}.*)?$/i);
+ if(mRow){
+  return `${mRow[1].trim()} - ${mRow[3].trim()} (${mRow[2].trim()})`;
+ }
+ return t;
+}
 
 function parse(line){
- line=line.trim();
- if(!line)return null;
- // Önce ana ayırıcıları kontrol et (virgül veya noktalı virgül çoklu Türkçe anlamlarda geçebilir)
+ const cleaned=cleanTableLine(line);
+ if(!cleaned)return null;
+ line=cleaned;
  for(const s of [' - ',' – ',' — ','\t','|','=']){
   const i=line.indexOf(s);
   if(i>0){
    let en=line.slice(0,i).trim();
    let tr=line.slice(i+s.length).trim();
    let note='';
-   const mEn=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,16})[\)\]]$/);
+   const mEn=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,18})[\)\]]$/);
    if(mEn){en=mEn[1].trim();note=mEn[2].trim()}
-   // Sondaki tür/not bilgisini ayır (ör. (n.), (adj.), (adv.), (conj.), (v.))
-   const mTrEnd=tr.match(/^(.*?)\s*[\(\[]((?:n|v|adj|adv|conj|prep|pron|interj)\.?|isim|fiil|sıfat|zarf|bağlaç|edat)[\)\]]\s*$/i);
+   const mTrEnd=tr.match(/^(.*?)\s*[\(\[]((?:n|v|adj|adv|conj|prep|pron|interj)\.?|isim|fiil|sıfat|zarf|bağlaç|edat|zamir)[\)\]]\s*$/i);
    if(mTrEnd){
     tr=mTrEnd[1].trim().replace(/[;,]\s*$/,'').trim();
     if(!note)note=mTrEnd[2].trim();
    }
-   // Arada kalan tek parantezli not varsa (ör. parça (metin); geçit)
-   const mTrMid=tr.match(/^([^()[\]]+?)\s*[\(\[]([^\)\]]{1,25})[\)\]]\s*(.*)$/);
-   if(mTrMid&&!note){
-    const before=mTrMid[1].trim();
-    const inside=mTrMid[2].trim();
-    const after=mTrMid[3].trim();
-    tr=[before,after].filter(Boolean).join(' ').replace(/\s*;\s*/g,'; ').replace(/\s{2,}/g,' ').trim();
-    note=inside;
-   }
    if(en&&tr)return{en,tr,note};
   }
  }
- // Yedek ayırıcı: yalnızca tek anlamlı satırlar için ';' veya ':'
  for(const s of [';',':']){
   const i=line.indexOf(s);
   if(i>0){
@@ -848,43 +1597,38 @@ const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunam
 
 function head(){const n=W.length,l=W.filter(w=>w.s=='learned').length,p=n?Math.round(l/n*100):0;
  $('#st').innerHTML=`<div class="pills"><span class="pill">🔥 ${S.streak} gün</span><span class="pill">⭐ ${S.xp} XP</span><span class="pill">🎯 bugün ${S.today}</span><span class="pill">📚 ${n}</span><span class="pill">✅ %${p}</span></div><div class="bar"><i style="width:${p}%"></i></div>`;
- const showFilters=['study','card','quiz','write','list'].includes(tab);
+ const showFilters=['study','card','quiz','write','duel','list'].includes(tab);
  $('#fl').style.display=showFilters?'flex':'none';
  $('#dkc').style.display=showFilters?'flex':'none';
  if(showFilters){
   $('#fl').innerHTML=['all',...Object.keys(ST)].map(k=>`<button class="chip ${filt==k?'on':''}" data-a="filt" data-v="${k}">${k=='all'?'Hepsi':ST[k]} ${k=='all'?n:W.filter(w=>w.s==k).length}</button>`).join('');
   $('#dkc').innerHTML=['all',...decks()].map(k=>`<button class="chip ${dk==k?'on':''}" data-a="deck" data-v="${esc(k)}">${k=='all'?'📖 Tüm dersler':esc(k)}</button>`).join('');
  }
- $('#tb').innerHTML=[['study','📚 Kelime Listesi'],['grammar','🎓 Konu Anlatımı'],['card','🔁 Tekrar'],['quiz','🧪 Test'],['write','✍️ Yazma'],['room','⚔️ Yarışma'],['list','➕ Yönet']].map(([k,t])=>`<button class="${tab==k?'on':''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
+ $('#tb').innerHTML=[['study','📚 Liste'],['grammar','🎓 Konu'],['card','🔁 Tekrar'],['quiz','🧪 Test'],['write','✍️ Yazma'],['duel','⚔️ Düello'],['room','🏆 Oda'],['list','➕ Yönet']].map(([k,t])=>`<button class="${tab==k?'on':''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
 
-function render(){head();({card:rCard,quiz:rQuiz,write:rWrite,list:rList,room:rRoom,study:rStudy,grammar:rGrammar})[tab]($('#m'))}
+function render(){head();({card:rCard,quiz:rQuiz,write:rWrite,list:rList,duel:rDuelTab,room:rRoom,study:rStudy,grammar:rGrammar})[tab]($('#m'))}
 
 function rGrammar(m){
- const nav=`<div class="chips">${[['all','📚 Tüm Konular'],...GRAMMAR_MODULES.map(g=>[g.id,g.title.split('.')[0]+'. '+g.title.split('(')[0].replace(/^\d+\.\s*/,'').trim()])].map(([id,lbl])=>`<button class="chip ${gSel==id?'on':''}" data-a="gsel" data-v="${id}">${esc(lbl)}</button>`).join('')}</div>`;
- const mods=GRAMMAR_MODULES.filter(g=>gSel=='all'||g.id==gSel);
+ const groups=['all',...new Set(GRAMMAR_MODULES.map(g=>g.group))];
+ const nav=`<div class="chips">${groups.map(g=>`<button class="chip ${gSel==g?'on':''}" data-a="gsel" data-v="${esc(g)}">${g=='all'?'📚 Tümü':esc(g)}</button>`).join('')}</div>`;
+ const mods=GRAMMAR_MODULES.filter(g=>gSel=='all'||g.group==gSel);
  m.innerHTML=nav+mods.map(g=>`
-  <div class="box">
-   <span class="g-badge">${esc(g.level)}</span>
-   <h3 style="margin:6px 0 4px">${esc(g.title)}</h3>
-   <p class="mu" style="margin-top:0">${esc(g.summary)}</p>
-   ${g.sections.map(sec=>`
-    <div class="g-sec">
-     <div style="font-weight:800;font-size:1.08rem">${esc(sec.name)}</div>
-     <div class="g-form">${esc(sec.formula)}</div>
-     <p style="margin:6px 0">${esc(sec.usage)}</p>
-     <div class="mu"><b>Anahtar İfadeler:</b> ${esc(sec.keywords)}</div>
-     ${sec.examples.map(ex=>`
-      <div class="g-ex">
-       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <b>${esc(ex.en)}</b>
-        <button style="padding:4px 9px;font-size:.82rem" data-a="speakraw" data-v="${esc(ex.en)}">🔊</button>
-       </div>
-       <div class="mu" style="margin-top:3px">${esc(ex.tr)}</div>
-      </div>
-     `).join('')}
-     ${sec.tip?`<div class="g-tip">💡 ${esc(sec.tip)}</div>`:''}
+  <div class="g-card">
+   <div class="g-head">
+    <h3 style="margin:0">${esc(g.title)}</h3>
+    <span class="g-badge">${esc(g.group)}</span>
+   </div>
+   <div class="g-form">${esc(g.formula)}</div>
+   <p style="margin:6px 0">${esc(g.usage)}</p>
+   <div class="mu"><b>Anahtar:</b> ${esc(g.keywords)}</div>
+   <div class="g-ex">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <b>${esc(g.example.en)}</b>
+     <button style="padding:4px 9px;font-size:.82rem" data-a="speakraw" data-v="${esc(g.example.en)}">🔊</button>
     </div>
-   `).join('')}
+    <div class="mu" style="margin-top:3px">${esc(g.example.tr)}</div>
+   </div>
+   <div class="g-tip">💡 ${esc(g.tip)}</div>
   </div>
  `).join('');
 }
@@ -934,7 +1678,7 @@ function act(a,v){
  else if(a=='dmake')duelMake()
  else if(a=='djoin')duelJoin($('#dc').value)
  else if(a=='dans')duelAns(+v)
- else if(a=='dquit'){D=null;render()}
+ else if(a=='dquit'){D=null;lastSpokenDuelKey='';render()}
  else if(a=='deck'){dk=v;C=R=Q=null;render()}
  else if(a=='cfg'){cfg={u:$('#su').value.trim(),k:$('#sk').value.trim()};localStorage.setItem(K+'_cfg',JSON.stringify(cfg));initSB();render()}
  else if(a=='login')login()
@@ -945,7 +1689,7 @@ function act(a,v){
  else if(a=='radd')addRoom()
  else if(a=='rref')refreshRoom()
  else if(a=='rleave')leaveRoom()
- else if(a=='speak'){speak(tab=='quiz'&&Q?Q.l[Q.i]?.en:C?.en)}
+ else if(a=='speak'){speak(tab=='quiz'&&Q?Q.l[Q.i]?.en:tab=='duel'&&D?.qs?.[D.i]?D.qs[D.i].q:C?.en)}
  else if(a=='rate'){mark(C,v);nextCard();render()}
  else if(a=='qdir'){qd=v;render()}
  else if(a=='qstart'){const p=pool().slice();if(W.filter(w=>w.tr).length<2){msg='En az 2 kelime gerekli.';return render()}
@@ -1019,27 +1763,36 @@ const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));retur
 const wsc=r=>r.wk==wk()?(r.wscore||0):0,lsc=r=>lbm=='week'?wsc(r):r.score;
 const lb=()=>`<div class="row"><button class="${lbm=='week'?'':'on'}" data-a="lbm" data-v="all">Genel</button><button class="${lbm=='week'?'on':''}" data-a="lbm" data-v="week">Bu hafta</button></div>`+RM.slice().sort((a,b)=>lsc(b)-lsc(a)).map((r,i)=>`<div class="rw"><b>${['🥇','🥈','🥉'][i]||i+1}</b> ${esc(r.name)}${r.user_id==ME.id?' (sen)':''}<span style="margin-left:auto">${lsc(r)} puan · %${r.total?Math.round(r.correct/r.total*100):0} doğru</span></div>`).join('')||'<p class="mu">Henüz kimse yok.</p>';
 
-function rRoom(m){if(ME&&SB&&D)return m.innerHTML=duelView();
+const authBox=()=>`<div class="box"><h3>Giriş / Kayıt</h3><input id="an" placeholder="Takma ad (kayıt için)"><input id="ae" type="email" placeholder="E-posta"><input id="ap" type="password" placeholder="Şifre (min 6)"><div class="row"><button class="pri" data-a="login">Giriş</button><button data-a="signup">Kayıt ol</button></div><p class="mu">${esc(msg)}</p></div>`;
+
+function rRoom(m){
  if(!window.supabase)return m.innerHTML='<div class="box">Supabase kütüphanesi yüklenemedi (internet bağlantısı?).</div>';
- if(!SB)return m.innerHTML=`<div class="box"><h3>Supabase bağlantısı</h3><p class="mu">Project Settings → API: URL ve anon public key. İstersen dosyadaki SB_URL / SB_KEY alanlarına yaz.</p><input id="su" placeholder="https://xxxx.supabase.co" value="${esc(cfg.u||'')}"><input id="sk" placeholder="anon public key" value="${esc(cfg.k||'')}"><button class="pri" data-a="cfg">Bağlan</button></div>`;
- if(!ME)return m.innerHTML=`<div class="box"><h3>Giriş / Kayıt</h3><input id="an" placeholder="Takma ad (kayıt için)"><input id="ae" type="email" placeholder="E-posta"><input id="ap" type="password" placeholder="Şifre (min 6)"><div class="row"><button class="pri" data-a="login">Giriş</button><button data-a="signup">Kayıt ol</button></div><p class="mu">${esc(msg)}</p></div>`;
+ if(!SB)return m.innerHTML=`<div class="box"><h3>Supabase bağlantısı</h3><input id="su" placeholder="https://xxxx.supabase.co" value="${esc(cfg.u||'')}"><input id="sk" placeholder="anon public key" value="${esc(cfg.k||'')}"><button class="pri" data-a="cfg">Bağlan</button></div>`;
+ if(!ME)return m.innerHTML=authBox();
  m.innerHTML=`<div class="box"><b>👤 ${esc(nm())}</b> <button data-a="logout">Çıkış</button> <span class="mu">☁️ kartların ve ilerlemen hesabına senkron</span></div>`+(ROOM?
  `<div class="box"><h3>🏆 ${esc(ROOM.name)} <span class="mu">kod: ${ROOM.code}</span></h3><p class="mu">Kodu arkadaşına gönder. Odadayken yaptığın her doğru +10 puan (zor +2). Ortak kartlar “👥 ${esc(ROOM.name)}” destesinde çıkar.</p><div id="lb">${lb()}</div></div>
- <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button class="rref" data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
- :`<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`)+duelBox();
+ <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
+ :`<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`);
  refreshRoom()}
 
-let D=null,dm='';const DT=12;
-const duelBox=()=>`<div class="box"><h3>⚔️ Düello</h3><p class="mu">Aynı 8 soru, soru başına ${DT} sn, hız bonuslu. Ders: <b>${dk=='all'?'tüm dersler':esc(dk)}</b></p><button class="pri" data-a="dmake">Düello kur</button><input id="dc" placeholder="Düello kodu" style="text-transform:uppercase"><button data-a="djoin">Katıl</button><p class="mu">${esc(dm)}</p></div>`;
-async function duelMake(){const p=pool(),all=W.filter(x=>x.tr);if(p.length<4||all.length<4){dm='Bu derste en az 4 kart gerekli.';return render()}
+let D=null,dm='',lastSpokenDuelKey='';const DT=12;
+function rDuelTab(m){
+ if(!window.supabase)return m.innerHTML='<div class="box">Supabase kütüphanesi yüklenemedi.</div>';
+ if(!SB)return m.innerHTML='<div class="box">Önce Supabase bağlantısı kurulmalı.</div>';
+ if(!ME)return m.innerHTML=authBox();
+ if(D)return m.innerHTML=duelView();
+ const p=pool();
+ m.innerHTML=`<div class="box"><h3>⚔️ Düello</h3><p class="mu">Kendi kelimelerinden 8 soru, soru başına ${DT} sn, otomatik sesli okuma ve hız bonusu.<br>Aktif kaynak: <b>${dk=='all'?'Tüm dersler':esc(dk)}</b> (${p.length} uygun kelime)</p><button class="pri" data-a="dmake">Düello kur</button><div class="row" style="margin-top:10px"><input id="dc" placeholder="Düello kodu" style="text-transform:uppercase"><button data-a="djoin">Katıl</button></div><p class="mu">${esc(dm)}</p></div>`;
+}
+async function duelMake(){const p=pool(),all=W.filter(x=>x.tr);if(p.length<4||all.length<4){dm='Seçili filtrede en az 4 kelime gerekli.';return render()}
  const qs=shuf(p).slice(0,8).map(w=>{const u=[];for(const x of shuf(all)){if(u.length>=3)break;if(x.id!=w.id&&x.tr.toLowerCase()!=w.tr.toLowerCase()&&!u.includes(x.tr))u.push(x.tr)}return{q:w.en,a:w.tr,o:shuf([w.tr,...u])}});
  const code=Math.random().toString(36).slice(2,7).toUpperCase(),{data,error}=await SB.from('duels').insert({code,host_name:nm(),qs}).select().single();
- if(error){dm=error.message;return render()}D={code,me:'h',qs,i:0,sc:0,a:null,left:DT,row:data};dm='';render()}
+ if(error){dm=error.message;return render()}D={code,me:'h',qs,i:0,sc:0,a:null,left:DT,row:data};dm='';lastSpokenDuelKey='';render()}
 async function duelJoin(code){code=code.trim().toUpperCase();const{data:r}=await SB.from('duels').select('*').eq('code',code).maybeSingle();
  if(!r){dm='Düello bulunamadı.';return render()}
  let me='h';if(r.host!=ME.id){if(r.guest&&r.guest!=ME.id){dm='Düello dolu.';return render()}me='g';
   if(!r.guest){const{data}=await SB.from('duels').update({guest:ME.id,guest_name:nm()}).eq('code',code).select().single();if(data)Object.assign(r,data)}}
- D={code,me,qs:r.qs,i:r[me+'n']||0,sc:r[me+'score']||0,a:null,left:DT,row:r};dm='';render()}
+ D={code,me,qs:r.qs,i:r[me+'n']||0,sc:r[me+'score']||0,a:null,left:DT,row:r};dm='';lastSpokenDuelKey='';render()}
 async function duelPoll(){if(!D||!SB)return;const{data}=await SB.from('duels').select('*').eq('code',D.code).maybeSingle();if(!data)return;
  const had=D.row.guest;D.row=data;if(!had&&data.guest)render();else{const el=$('#dp');if(el)el.innerHTML=dp()}}
 function duelAns(i){if(!D||D.a!=null)return;const q=D.qs[D.i],k=D.me;D.a=i;if(q.o[i]==q.a)D.sc+=10+Math.ceil(D.left/2);
@@ -1052,8 +1805,10 @@ function duelView(){const r=D.row,N=D.qs.length;
  if(!r.guest)return `<div class="box"><h3>⚔️ Rakip bekleniyor</h3><p>Düello kodu: <b style="font-size:1.6rem">${D.code}</b></p><button class="bad" data-a="dquit">İptal</button></div>`;
  if(D.i>=N)return `<div class="box"><div id="dp">${dp()}</div><button class="pri" data-a="dquit">Çık</button></div>`;
  const q=D.qs[D.i];
- return `<div class="box"><div id="dp">${dp()}</div></div><div class="bar"><i id="dt" style="width:${D.left/DT*100}%"></i></div><div class="card"><div class="mu">Soru ${D.i+1}/${N} · <span id="dl">${D.left} sn</span></div><div class="en">${esc(q.q)}</div></div>${q.o.map((o,i)=>`<button class="opt ${D.a!=null?(o==q.a?'c':i==D.a?'w':''):''}" data-a="dans" data-v="${i}">${esc(o)}</button>`).join('')}`}
-setInterval(()=>{if(!D||tab!='room'||!D.row.guest||D.a!=null||D.i>=D.qs.length)return;D.left--;const t=$('#dt');if(t)t.style.width=D.left/DT*100+'%';const x=$('#dl');if(x)x.textContent=D.left+' sn';if(D.left<=0)duelAns(-1)},1000);
+ const key=`${D.code}:${D.i}:${q.q}`;
+ if(tab=='duel'&&D.a==null&&lastSpokenDuelKey!==key){lastSpokenDuelKey=key;setTimeout(()=>speak(q.q),120)}
+ return `<div class="box"><div id="dp">${dp()}</div></div><div class="bar"><i id="dt" style="width:${D.left/DT*100}%"></i></div><div class="card"><div class="mu">Soru ${D.i+1}/${N} · <span id="dl">${D.left} sn</span></div><div class="en">${esc(q.q)}</div><button data-a="speak">🔊 Tekrar Oku</button></div>${q.o.map((o,i)=>`<button class="opt ${D.a!=null?(o==q.a?'c':i==D.a?'w':''):''}" data-a="dans" data-v="${i}">${esc(o)}</button>`).join('')}`}
+setInterval(()=>{if(!D||tab!='duel'||!D.row.guest||D.a!=null||D.i>=D.qs.length)return;D.left--;const t=$('#dt');if(t)t.style.width=D.left/DT*100+'%';const x=$('#dl');if(x)x.textContent=D.left+' sn';if(D.left<=0)duelAns(-1)},1000);
 setInterval(duelPoll,2000);
 
 let sq='';
@@ -1065,12 +1820,12 @@ function rStudy(m){m.innerHTML=`<input id="ssq" placeholder="Kelime veya anlam a
 
 function importText(t,d0,silent=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
  try{if(t[0]=='[')items=JSON.parse(t);else t.split('\n').forEach(l=>{l=l.trim();if(!l)return;
-  if(l[0]=='#'){d=l.replace(/^#+\s*/,'')||d;return}
+  if(/^#\s+/.test(l)){d=l.replace(/^#+\s*/,'')||d;return}
   const p=l.split(';'),x=p.length>=2&&(p[3]===undefined||ST[p[3]])?{en:p[0].trim(),tr:p[1].trim(),note:(p[2]||'').trim(),s:p[3],d:(p[4]||'').trim()||d}:parse(l);
   if(x){x.d=x.d||d;items.push(x)}})}catch(e){return 0}
  return addItems(items,silent)}
 
-setInterval(()=>{if(tab=='room'&&ROOM)refreshRoom()},5000);
+setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
 
 loadEmbedded(true);
 initSB();
