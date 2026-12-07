@@ -52,7 +52,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);bor
 <h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s),K='vocab_ielts_yds_v3';
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v4';
 const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
 
 const KELIMELER = `
@@ -792,13 +792,47 @@ function mark(w,r){xp(r);w.w=w.w||0;w.k=w.k||0;
  save()}
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 
-function parse(line){line=line.trim();if(!line)return null;
- for(const s of ['\t',' - ',' – ',' — ','|',';','=',':',',']){const i=line.indexOf(s);if(i>0){
-  let en=line.slice(0,i).trim(),tr=line.slice(i+s.length).trim(),note='',m=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,14})[\)\]]$/);
-  if(m){en=m[1];note=m[2]}
-  m=tr.match(/^(.+?)\s*[\(\[]([^\)\]]{1,40})[\)\]]$/);if(m&&!note){tr=m[1];note=m[2]}
-  if(en&&tr)return{en,tr,note}}}
- return{en:line,tr:'',note:''}}
+function parse(line){
+ line=line.trim();
+ if(!line)return null;
+ // Önce ana ayırıcıları kontrol et (virgül veya noktalı virgül çoklu Türkçe anlamlarda geçebilir)
+ for(const s of [' - ',' – ',' — ','\t','|','=']){
+  const i=line.indexOf(s);
+  if(i>0){
+   let en=line.slice(0,i).trim();
+   let tr=line.slice(i+s.length).trim();
+   let note='';
+   const mEn=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,16})[\)\]]$/);
+   if(mEn){en=mEn[1].trim();note=mEn[2].trim()}
+   // Sondaki tür/not bilgisini ayır (ör. (n.), (adj.), (adv.), (conj.), (v.))
+   const mTrEnd=tr.match(/^(.*?)\s*[\(\[]((?:n|v|adj|adv|conj|prep|pron|interj)\.?|isim|fiil|sıfat|zarf|bağlaç|edat)[\)\]]\s*$/i);
+   if(mTrEnd){
+    tr=mTrEnd[1].trim().replace(/[;,]\s*$/,'').trim();
+    if(!note)note=mTrEnd[2].trim();
+   }
+   // Arada kalan tek parantezli not varsa (ör. parça (metin); geçit)
+   const mTrMid=tr.match(/^([^()[\]]+?)\s*[\(\[]([^\)\]]{1,25})[\)\]]\s*(.*)$/);
+   if(mTrMid&&!note){
+    const before=mTrMid[1].trim();
+    const inside=mTrMid[2].trim();
+    const after=mTrMid[3].trim();
+    tr=[before,after].filter(Boolean).join(' ').replace(/\s*;\s*/g,'; ').replace(/\s{2,}/g,' ').trim();
+    note=inside;
+   }
+   if(en&&tr)return{en,tr,note};
+  }
+ }
+ // Yedek ayırıcı: yalnızca tek anlamlı satırlar için ';' veya ':'
+ for(const s of [';',':']){
+  const i=line.indexOf(s);
+  if(i>0){
+   let en=line.slice(0,i).trim();
+   let tr=line.slice(i+s.length).trim();
+   if(en&&tr)return{en,tr,note:''};
+  }
+ }
+ return{en:line,tr:'',note:''};
+}
 
 function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kelime')+'|'+w.en.toLowerCase()+'|'+w.tr.toLowerCase()));
  for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
@@ -988,10 +1022,10 @@ const lb=()=>`<div class="row"><button class="${lbm=='week'?'':'on'}" data-a="lb
 function rRoom(m){if(ME&&SB&&D)return m.innerHTML=duelView();
  if(!window.supabase)return m.innerHTML='<div class="box">Supabase kütüphanesi yüklenemedi (internet bağlantısı?).</div>';
  if(!SB)return m.innerHTML=`<div class="box"><h3>Supabase bağlantısı</h3><p class="mu">Project Settings → API: URL ve anon public key. İstersen dosyadaki SB_URL / SB_KEY alanlarına yaz.</p><input id="su" placeholder="https://xxxx.supabase.co" value="${esc(cfg.u||'')}"><input id="sk" placeholder="anon public key" value="${esc(cfg.k||'')}"><button class="pri" data-a="cfg">Bağlan</button></div>`;
- if(!ME)return m.innerHTML=`<div class="box"><h3>Giriş / Kayıt</h3><input id="an" placeholder="Takma ad (kayıt için)"><input id="ae" type="email" placeholder="E-posta"><input id="ap" type="password" placeholder="Şifre (min 6)"><div class="row"><button class="pri" data-a="login">Giriş</button><button class="signup">Kayıt ol</button></div><p class="mu">${esc(msg)}</p></div>`;
+ if(!ME)return m.innerHTML=`<div class="box"><h3>Giriş / Kayıt</h3><input id="an" placeholder="Takma ad (kayıt için)"><input id="ae" type="email" placeholder="E-posta"><input id="ap" type="password" placeholder="Şifre (min 6)"><div class="row"><button class="pri" data-a="login">Giriş</button><button data-a="signup">Kayıt ol</button></div><p class="mu">${esc(msg)}</p></div>`;
  m.innerHTML=`<div class="box"><b>👤 ${esc(nm())}</b> <button data-a="logout">Çıkış</button> <span class="mu">☁️ kartların ve ilerlemen hesabına senkron</span></div>`+(ROOM?
  `<div class="box"><h3>🏆 ${esc(ROOM.name)} <span class="mu">kod: ${ROOM.code}</span></h3><p class="mu">Kodu arkadaşına gönder. Odadayken yaptığın her doğru +10 puan (zor +2). Ortak kartlar “👥 ${esc(ROOM.name)}” destesinde çıkar.</p><div id="lb">${lb()}</div></div>
- <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
+ <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button class="rref" data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
  :`<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`)+duelBox();
  refreshRoom()}
 
