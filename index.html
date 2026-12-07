@@ -1842,7 +1842,33 @@ function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(RO
 
 try{cfg=JSON.parse(localStorage.getItem(K+'_cfg'))||{}}catch(e){}
 const SB_URL='https://slnbzmsixqefojpjdtuq.supabase.co',SB_KEY='sb_publishable_FgYZgqN-XjI7NJZfKgKS9w_aFRtJIIF';
-function initSB(){const u=SB_URL||cfg.u,k=SB_KEY||cfg.k;if(!u||!k||!window.supabase)return;
+function initSB() {
+  const u = (cfg.u || SB_URL || '').trim();
+  const k = (cfg.k || SB_KEY || '').trim();
+  if (!u || !k || !window.supabase || typeof window.supabase.createClient !== 'function') {
+    SB = null;
+    return;
+  }
+  try {
+    SB = window.supabase.createClient(u, k);
+    SB.auth.onAuthStateChange((_e, ss) => {
+      ME = ss?.user || null;
+      setTimeout(() => {
+        if (ME) {
+          pullState();
+          try { ROOM = JSON.parse(localStorage.getItem(K + '_room')); } catch (e) {}
+          refreshRoom();
+        } else {
+          ROOM = null;
+        }
+        render();
+      }, 0);
+    });
+  } catch (err) {
+    SB = null;
+    msg = 'Supabase başlatılamadı: ' + (err?.message || err);
+  }
+}
  SB=supabase.createClient(u,k);
  SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})}
 async function pullState(){try{const{data}=await SB.from('states').select('data').eq('user_id',ME.id).maybeSingle();
@@ -1896,7 +1922,13 @@ function rRoom(m){
 let D=null,dm='',lastSpokenDuelKey='';const DT=12;
 function rDuelTab(m){
  if(!window.supabase)return m.innerHTML='<div class="box">Supabase kütüphanesi yüklenemedi.</div>';
- if(!SB)return m.innerHTML='<div class="box">Önce Supabase bağlantısı kurulmalı.</div>';
+ if (!SB) {
+  initSB();
+  if (!SB) {
+    m.innerHTML = `<div class="box"><p>Önce Supabase bağlantısı kurulmalı.</p><button class="pri" data-a="tab" data-v="room">Oda / Bağlantı ekranına git</button></div>`;
+    return;
+  }
+}
  if(!ME)return m.innerHTML=authBox();
  if(D)return m.innerHTML=duelView();
  const p=pool();
