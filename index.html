@@ -2009,7 +2009,7 @@ function importText(t,d0,silent=false,overwriteEmbedded=false){t=t.trim();let it
  return addItems(items,silent,overwriteEmbedded)}
 
 setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
-const parse = parseLineItem;
+
 loadEmbedded(true);
 initSB();
 render();
