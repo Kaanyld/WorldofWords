@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Çalışma Atölyesi</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g1:#eef2ff;--g2:#fdf2f8;--cd:#fff;--tx:#1e1b3a;--mu:#6b6a85;--bd:#e0def5;--ac:#6d4aff;--ac2:#ff5fa2;--ok:#12a36b;--bad:#e5484d;--wa:#e08a00;--sh:0 8px 24px rgba(109,74,255,.15)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--g1:#0f1226;--g2:#1d1032;--cd:#1c1f3a;--tx:#ecebff;--mu:#a3a1c4;--bd:#34315a;--ac:#8b6bff;--ac2:#ff7ab6;--ok:#34d399;--bad:#f87171;--wa:#fbbf24;--sh:0 8px 24px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--g1:#0f1226;--g2:#1d1032;--cd:#1c1f3a;--tx:#ecebff;--mu:#a3a1c4;--bd:#34315a;--ac:#8b6bff;--ac2:#ff7ab6;--ok:#34d399;--bad:#f87171;--wa:#fbbf24;--sh:0 8px 24px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);background:var(--g1);background:linear-gradient(160deg,var(--g1),var(--g2)) fixed;font:16px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.en,.tr,.sen,.pill,.tabs button,.chip{font-family:"Fredoka","Nunito",system-ui,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:1.7rem;margin:4px 0 10px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1 small{font-size:.8rem;-webkit-text-fill-color:var(--mu);color:var(--mu)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:var(--cd);border-radius:99px;padding:4px 12px;box-shadow:var(--sh);font-weight:700;font-size:.9rem}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:2px solid var(--bd);border-radius:12px;padding:9px 14px}
+button{cursor:pointer;font-weight:600;transition:transform .12s,box-shadow .12s}button:hover{transform:translateY(-1px)}button:active{transform:scale(.95)}
+button.on,button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(109,74,255,.3)}
+button.ok{color:var(--ok);border-color:var(--ok)}button.bad{color:var(--bad);border-color:var(--bad)}button.wa{color:var(--wa);border-color:var(--wa)}
+.bar{height:8px;background:var(--bd);border-radius:4px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#7be0b4);transition:width .5s}
+.chips,.tabs,.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tabs{background:var(--cd);padding:5px;border-radius:16px;box-shadow:var(--sh)}.tabs button{flex:1;border:0;background:transparent;padding:8px 4px;font-size:.85rem;white-space:nowrap}.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.chip{padding:4px 12px;font-size:.85rem;border-radius:99px}
+.row button{flex:1}.box>input{width:100%;margin:4px 0}
+.card,.box{background:var(--cd);border-radius:20px;padding:18px;margin:10px 0;box-shadow:var(--sh)}
+.card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.fc{perspective:1000px;margin:10px 0;min-height:250px;cursor:pointer}
+.in{position:relative;min-height:250px;transition:transform .5s;transform-style:preserve-3d}.fc.fl .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--cd);border-radius:24px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:18px;text-align:center}
+.face.b{transform:rotateY(180deg);background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}.face.b .mu{color:rgba(255,255,255,.85)}
+.en{font-size:2.1rem;font-weight:800;word-break:break-word}.tr{font-size:1.5rem;font-weight:700}.mu{color:var(--mu);font-size:.9rem}
+.hint{letter-spacing:.15em;font-family:ui-monospace,monospace}
+.row>input{flex:1;min-width:140px}textarea,#sq,#ssq{width:100%;margin:6px 0}.sr{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.sr>div{flex:1}.sen{font-size:1.15rem}summary{cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;animation:pop .25s}.opt.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--cd))}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--cd))}
+.rw{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;padding:6px;border-radius:12px;background:var(--cd);box-shadow:var(--sh)}
+.rw input{flex:1 1 110px;min-width:0;padding:6px;border-width:1px}.rw select{padding:6px;border-width:1px}.rw.miss{outline:2px solid var(--bad)}
+.okt{color:var(--ok);font-weight:700}.badt{color:var(--bad);font-weight:700}
+.g-sec{border-top:1px solid var(--bd);padding-top:12px;margin-top:12px}
+.g-sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.g-form{display:inline-block;background:color-mix(in srgb,var(--ac) 14%,var(--cd));color:var(--ac);font-weight:800;padding:3px 10px;border-radius:8px;font-family:ui-monospace,monospace;font-size:.92rem;margin:4px 0}
+.g-ex{background:color-mix(in srgb,var(--bd) 35%,var(--cd));padding:10px 12px;border-radius:12px;margin:6px 0;border-left:4px solid var(--ac)}
+.g-tip{background:color-mix(in srgb,var(--wa) 14%,var(--cd));padding:9px 12px;border-radius:12px;margin:6px 0;border-left:4px solid var(--wa);font-size:.92rem}
+.g-badge{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--bd);margin-right:6px;font-weight:700}
+@keyframes pop{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head><body><div id="app">
+<h1>🧠 Çalışma Atölyesi <small>YDS &amp; IELTS hazırlık</small></h1><div id="st"></div><div class="chips" id="dkc"></div><div class="chips" id="fl"></div><div class="tabs" id="tb"></div><div id="m"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),K='vocab_ielts_yds_v3';
+const ST={new:'Yeni',hard:'Zor',learning:'Öğreniliyor',learned:'Öğrenildi'};
+
+const KELIMELER = `
+# YDS & IELTS En Çok Çıkan Kelimeler
+people - insanlar (n.)
+time - zaman (n.)
+passage - parça (metin); geçit (n.)
+language - dil (n.)
+study - çalışma, araştırma (n.)
+new - yeni (adj.)
+child - çocuk (n.)
+good - iyi (adj.)
+also - ayrıca, de/da (adv.)
+world - dünya (n.)
+food - yiyecek, gıda (n.)
+way - yol, yöntem (n.)
+different - farklı (adj.)
+year - yıl (n.)
+life - yaşam, hayat (n.)
+problem - sorun (n.)
+animal - hayvan (n.)
+human - insani, insan (adj.)
+disease - hastalık (n.)
+often - sık sık (adv.)
+century - yüzyıl (n.)
+activity - etkinlik, faaliyet (n.)
+country - ülke (n.)
+water - su (n.)
+system - sistem (n.)
+change - değişim, değişiklik (n.)
+result - sonuç (n.)
+development - gelişme, gelişim (n.)
+due - -den dolayı (due to); beklenen (adj.)
+social - sosyal, toplumsal (adj.)
+brain - beyin (n.)
+number - sayı (n.)
+high - yüksek (adj.)
+important - önemli (adj.)
+society - toplum (n.)
+research - araştırma (n.)
+use - kullanım (n.)
+information - bilgi (n.)
+idea - fikir (n.)
+large - büyük (adj.)
+great - büyük, harika (adj.)
+environment - çevre, ortam (n.)
+body - vücut, beden; kurum (n.)
+culture - kültür (n.)
+health - sağlık (n.)
+part - parça, bölüm (n.)
+condition - durum, koşul; hastalık (n.)
+certain - belirli; emin (adj.)
+effect - etki (n.)
+same - aynı (adj.)
+still - hâlâ; yine de (adv.)
+ability - yetenek, beceri (n.)
+area - alan, bölge (n.)
+well - iyi (adv.)
+amount - miktar (n.)
+period - dönem, süre (n.)
+researcher - araştırmacı (n.)
+species - tür (n.)
+just - sadece; az önce; tam (adv.)
+group - grup (n.)
+plant - bitki; tesis (n.)
+process - süreç (n.)
+product - ürün (n.)
+scientific - bilimsel (adj.)
+disorder - bozukluk (n.)
+long - uzun (adj.)
+scientist - bilim insanı (n.)
+level - düzey, seviye (n.)
+method - yöntem (n.)
+human - insan (n.)
+place - yer (n.)
+student - öğrenci (n.)
+age - yaş; çağ (n.)
+even - bile, hatta (adv.)
+need - ihtiyaç (n.)
+technology - teknoloji (n.)
+term - terim; dönem (n.)
+risk - risk (n.)
+impact - etki (n.)
+school - okul (n.)
+recent - yakın tarihli, son (adj.)
+issue - konu, sorun (n.)
+sleep - uyku (n.)
+global - küresel (adj.)
+business - iş, ticaret; işletme (n.)
+only - sadece (adv.)
+field - alan (n.)
+long - uzun süre (adv.)
+behaviour - davranış (n.)
+ancient - antik, eski (adj.)
+natural - doğal (adj.)
+work - iş; eser (n.)
+cultural - kültürel (adj.)
+practice - uygulama; pratik (n.)
+environmental - çevresel (adj.)
+possible - olası, mümkün (adj.)
+role - rol (n.)
+family - aile (n.)
+control - kontrol, denetim (n.)
+common - yaygın; ortak (adj.)
+significant - önemli (adj.)
+then - sonra; o zaman (adv.)
+always - her zaman (adv.)
+fact - gerçek (n.)
+production - üretim (n.)
+example - örnek (n.)
+physical - fiziksel (adj.)
+power - güç (n.)
+region - bölge (n.)
+small - küçük (adj.)
+temperature - sıcaklık (n.)
+very - çok (adv.)
+benefit - fayda, yarar (n.)
+community - topluluk, toplum (n.)
+early - erken (adj.)
+blood - kan (n.)
+bird - kuş (n.)
+history - tarih (n.)
+person - kişi (n.)
+experience - deneyim (n.)
+late - geç; son dönem (adj.)
+climate - iklim (n.)
+mental - zihinsel, ruhsal (adj.)
+evidence - kanıt (n.)
+today - bugün (adv.)
+memory - bellek, anı (n.)
+loss - kayıp (n.)
+cognitive - bilişsel (adj.)
+low - düşük (adj.)
+modern - modern (adj.)
+treatment - tedavi (n.)
+music - müzik (n.)
+likely - olası, muhtemel (adj.)
+means - araç, yol (n.)
+usually - genellikle (adv.)
+generally - genellikle (adv.)
+source - kaynak (n.)
+material - malzeme (n.)
+order - sıra; düzen; emir (n.)
+type - tür (n.)
+various - çeşitli (adj.)
+word - sözcük (n.)
+data - veri (n.)
+fear - korku (n.)
+patient - hasta (n.)
+author - yazar (n.)
+city - şehir (n.)
+old - eski, yaşlı (adj.)
+communication - iletişim (n.)
+now - şimdi, artık (adv.)
+parent - ebeveyn (n.)
+air - hava (n.)
+eye - göz (n.)
+intelligence - zekâ (n.)
+science - bilim (n.)
+technique - teknik (n.)
+only - tek (adj.)
+potential - olası, potansiyel (adj.)
+rate - oran, hız (n.)
+similar - benzer (adj.)
+true - doğru, gerçek (adj.)
+government - hükümet (n.)
+land - toprak, kara (n.)
+growth - büyüme (n.)
+healthy - sağlıklı (adj.)
+light - ışık (n.)
+energy - enerji (n.)
+question - soru (n.)
+cell - hücre (n.)
+form - biçim, form (n.)
+future - gelecek (n.)
+relationship - ilişki (n.)
+particular - belirli, özel (adj.)
+space - uzay; alan (n.)
+task - görev (n.)
+movement - hareket (n.)
+bacteria - bakteri(ler) (n.)
+help - yardım (n.)
+too - de/da; fazla (adv.)
+day - gün (n.)
+highly - son derece, oldukça (adv.)
+factor - etken, faktör (n.)
+able - yapabilen, muktedir (adj.)
+population - nüfus; popülasyon (n.)
+variety - çeşitlilik (n.)
+big - büyük (adj.)
+individual - birey (n.)
+individual - bireysel (adj.)
+far - çok; uzakta (adv.)
+image - görüntü, imaj (n.)
+wildlife - yaban hayatı (n.)
+really - gerçekten (adv.)
+kind - tür (n.)
+thing - şey (n.)
+artificial - yapay (adj.)
+company - şirket (n.)
+symptom - belirti (n.)
+theory - kuram (n.)
+reason - neden (n.)
+organisation - örgüt, kuruluş (n.)
+actually - aslında, gerçekte (adv.)
+end - son (n.)
+psychological - psikolojik (adj.)
+sense - duyu; anlam (n.)
+attention - dikkat, ilgi (n.)
+quality - kalite, nitelik (n.)
+woman - kadın (n.)
+case - durum, vaka (n.)
+difficult - zor (adj.)
+purpose - amaç (n.)
+knowledge - bilgi (n.)
+text - metin (n.)
+forest - orman (n.)
+already - zaten, çoktan (adv.)
+major - büyük, önemli (adj.)
+popular - popüler (adj.)
+feeling - duygu, his (n.)
+back - geri (adv.)
+nature - doğa (n.)
+strong - güçlü (adj.)
+consumer - tüketici (n.)
+consumption - tüketim (n.)
+finding - bulgu (n.)
+book - kitap (n.)
+meat - et (n.)
+skill - beceri (n.)
+interest - ilgi; çıkar (n.)
+main - ana, temel (adj.)
+lack - eksiklik (n.)
+economic - ekonomik (adj.)
+set - küme, takım (n.)
+state - durum; devlet (n.)
+expert - uzman (n.)
+planet - gezegen (n.)
+safety - güvenlik (n.)
+young - genç (adj.)
+fat - yağlı, şişman (adj.)
+mainly - esas olarak (adv.)
+structure - yapı (n.)
+medical - tıbbi (adj.)
+point - nokta; görüş (n.)
+function - işlev (n.)
+traditional - geleneksel (adj.)
+hand - el (n.)
+drug - ilaç; uyuşturucu (n.)
+medicine - tıp; ilaç (n.)
+model - model (n.)
+almost - neredeyse (adv.)
+range - aralık, yelpaze (n.)
+challenge - zorluk, meydan okuma (n.)
+increase - artış (n.)
+positive - olumlu (adj.)
+public - kamu, halka açık (adj.)
+recently - son zamanlarda (adv.)
+heart - kalp (n.)
+nation - ulus (n.)
+quite - oldukça (adv.)
+specific - belirli, özgül (adj.)
+understanding - anlayış, kavrayış (n.)
+damage - hasar, zarar (n.)
+mind - zihin, akıl (n.)
+ago - önce (adv.)
+ocean - okyanus (n.)
+adolescence - ergenlik (n.)
+gas - gaz (n.)
+film - film (n.)
+mathematics - matematik (n.)
+robot - robot (n.)
+effective - etkili (adj.)
+effort - çaba (n.)
+particularly - özellikle (adv.)
+technological - teknolojik (adj.)
+widely - yaygın olarak (adv.)
+late - geç (adv.)
+mass - kütle; kitle (n.)
+crop - ürün, ekin (n.)
+home - eve, evde (adv.)
+illness - hastalık (n.)
+member - üye (n.)
+pressure - baskı, basınç (n.)
+speaker - konuşmacı (n.)
+kidney - böbrek (n.)
+clearly - açıkça (adv.)
+difference - fark (n.)
+easy - kolay (adj.)
+civilisation - uygarlık (n.)
+limited - sınırlı (adj.)
+lot - çok (a lot of) (n.)
+political - siyasi (adj.)
+stress - stres (n.)
+value - değer (n.)
+cause - neden (n.)
+international - uluslararası (adj.)
+teacher - öğretmen (n.)
+emotion - duygu (n.)
+primary - birincil, temel (adj.)
+traffic - trafik (n.)
+concern - endişe; ilgi (n.)
+diet - beslenme, diyet (n.)
+hour - saat (n.)
+importance - önem (n.)
+never - asla, hiç (adv.)
+pattern - örüntü, kalıp (n.)
+failure - başarısızlık (n.)
+last - son (adj.)
+lead - kurşun (element); öncülük (n.)
+learning - öğrenme (n.)
+rich - zengin (adj.)
+infant - bebek (n.)
+network - ağ (n.)
+winter - kış (n.)
+especially - özellikle (adv.)
+matter - madde; konu (n.)
+high - yükseğe (adv.)
+strategy - strateji (n.)
+characteristic - özellik (n.)
+daily - günlük (adj.)
+event - olay (n.)
+month - ay (n.)
+right - doğru, tam (adv.)
+wild - yabani, vahşi (adj.)
+capacity - kapasite (n.)
+response - yanıt, tepki (n.)
+solution - çözüm (n.)
+exercise - egzersiz (n.)
+native - yerli; ana (dil) (adj.)
+identity - kimlik (n.)
+injury - yaralanma (n.)
+whale - balina (n.)
+yoga - yoga (n.)
+jellyfish - denizanası (n.)
+close - yakın; sıkı (adj.)
+addition - ekleme, ilave (n.)
+current - güncel, mevcut (adj.)
+difficulty - zorluk, güçlük (n.)
+critical - eleştirel; kritik (adj.)
+goal - hedef, amaç (n.)
+resource - kaynak (n.)
+concept - kavram (n.)
+harmful - zararlı (adj.)
+industry - endüstri, sanayi (n.)
+application - uygulama; başvuru (n.)
+market - pazar, piyasa (n.)
+speech - konuşma (n.)
+anxiety - kaygı, endişe (n.)
+bad - kötü (adj.)
+biological - biyolojik (adj.)
+centre - merkez (n.)
+fish - balık (n.)
+man - adam, insan (n.)
+reading - okuma (n.)
+gene - gen (n.)
+tradition - gelenek (n.)
+recreational - eğlence amaçlı, rekreasyonel (adj.)
+mostly - çoğunlukla (adv.)
+adult - yetişkin (n.)
+easily - kolayca (adv.)
+probably - muhtemelen (adv.)
+serious - ciddi (adj.)
+focus - odak (n.)
+influence - etki (n.)
+personal - kişisel (adj.)
+emotional - duygusal (adj.)
+psychologist - psikolog (n.)
+sea - deniz (n.)
+successful - başarılı (adj.)
+approach - yaklaşım (n.)
+genetic - genetik (adj.)
+ill - hasta (adj.)
+carbon - karbon (n.)
+greenhouse - sera (n.)
+character - karakter (n.)
+oil - petrol, yağ (n.)
+test - test (n.)
+tissue - doku (n.)
+tree - ağaç (n.)
+user - kullanıcı (n.)
+programme - program (n.)
+sensory - duyusal (adj.)
+insect - böcek (n.)
+academic - akademik (adj.)
+ever - hiç, şimdiye dek (adv.)
+local - yerel (adj.)
+nearly - neredeyse (adv.)
+object - nesne (n.)
+poor - yoksul; zayıf (adj.)
+real - gerçek (adj.)
+remains - kalıntılar (n.)
+consequence - sonuç (n.)
+doctor - doktor (n.)
+outcome - sonuç (n.)
+peer - akran (n.)
+powerful - güçlü (adj.)
+situation - durum (n.)
+vast - geniş, engin (adj.)
+thought - düşünce (n.)
+employee - çalışan (n.)
+exactly - tam olarak (adv.)
+normal - normal (adj.)
+story - öykü (n.)
+sunlight - güneş ışığı (n.)
+tool - araç (n.)
+view - görüş (n.)
+economy - ekonomi (n.)
+sector - sektör (n.)
+antibiotic - antibiyotik (n.)
+neuron - nöron (n.)
+sport - spor (n.)
+bee - arı (n.)
+considerable - kayda değer, önemli (adj.)
+course - ders, kurs; süreç (n.)
+advantage - avantaj, üstünlük (n.)
+management - yönetim (n.)
+success - başarı (n.)
+contrast - zıtlık, karşıtlık (n.)
+essential - gerekli, temel (adj.)
+exposure - maruz kalma (n.)
+infection - enfeksiyon (n.)
+short - kısa (adj.)
+universal - evrensel (adj.)
+aim - amaç, hedef (n.)
+attitude - tutum (n.)
+belief - inanç (n.)
+agricultural - tarımsal (adj.)
+creative - yaratıcı (adj.)
+habitat - yaşam alanı (n.)
+innovation - yenilik (n.)
+professional - profesyonel (adj.)
+vitamin - vitamin (n.)
+atmosphere - atmosfer (n.)
+nutrient - besin öğesi (n.)
+program - program (n.)
+classroom - sınıf (n.)
+game - oyun (n.)
+microorganism - mikroorganizma (n.)
+decline - düşüş, azalma (n.)
+instance - örnek (n.)
+capable - yetenekli, yapabilecek durumda (adj.)
+hard - çok, sıkı (çalışmak) (adv.)
+context - bağlam (n.)
+discovery - keşif (n.)
+even - düz; eşit (adj.)
+origin - köken (n.)
+performance - performans; başarım (n.)
+soil - toprak (n.)
+available - mevcut, elde edilebilir (adj.)
+basis - temel, esas (n.)
+computer - bilgisayar (n.)
+effectively - etkili biçimde (adv.)
+low - alçaktan (adv.)
+measure - önlem; ölçü (n.)
+opportunity - fırsat (n.)
+show - gösteri (n.)
+simple - basit (adj.)
+analysis - analiz, çözümleme (n.)
+death - ölüm (n.)
+decade - on yıl (n.)
+practical - pratik, uygulamalı (adj.)
+rise - artış, yükseliş (n.)
+weight - ağırlık (n.)
+aware - farkında (adj.)
+chemical - kimyasal madde (n.)
+friend - arkadaş (n.)
+message - mesaj (n.)
+military - askeri (adj.)
+surface - yüzey (n.)
+visual - görsel (adj.)
+childhood - çocukluk (n.)
+red - kırmızı (adj.)
+household - hane (n.)
+shyness - utangaçlık (n.)
+alphabet - alfabe (n.)
+clear - açık, net (adj.)
+early - erken (adv.)
+action - eylem, hareket (n.)
+central - merkezi, temel (adj.)
+complex - karmaşık (adj.)
+largely - büyük ölçüde (adv.)
+`;
+
+const GRAMMAR_MODULES = [
+  {
+    id: 'tenses-present',
+    title: '1. Present Tenses (Geniş ve Şimdiki Zamanlar)',
+    level: 'Temel & YDS/IELTS',
+    summary: 'Bilimsel gerçekler, alışkanlıklar, şu an süregelen eylemler ve geçmişten bugüne uzanan süreçler.',
+    sections: [
+      {
+        name: 'Simple Present Tense (Geniş Zaman)',
+        formula: 'Özne + V1 (he/she/it için V1 + s/es) | Olumsuz: do/does not + V1',
+        usage: 'Genel geçer bilimsel gerçekler, doğa kanunları, düzenli tekrarlanan alışkanlıklar ve akademik tanımlarda kullanılır. YDS pasajlarında tanım cümlelerinin %80’i bu zamandadır.',
+        keywords: 'always, usually, often, frequently, rarely, seldom, every day, generally, in general',
+        examples: [
+          { en: 'Water boils at 100 degrees Celsius under normal atmospheric pressure.', tr: 'Su, normal atmosfer basıncı altında 100 santigrat derecede kaynar.' },
+          { en: 'Chronic stress significantly undermines the human immune system.', tr: 'Kronik stres, insan bağışıklık sistemini önemli ölçüde zayıflatır.' }
+        ],
+        tip: 'YDS İpucu: Zaman bağlaçlarından (when, after, before, until, as soon as) sonra gelecek anlamı olsa bile asla "will" gelmez; Simple Present kullanılır.'
+      },
+      {
+        name: 'Present Continuous Tense (Şimdiki Zaman)',
+        formula: 'Özne + am / is / are + V-ing',
+        usage: 'Konuşma anında gerçekleşen eylemler, günümüzde değişmekte olan trendler (increasingly, rapidly) ve yakın gelecekteki kesinleşmiş planlar için kullanılır.',
+        keywords: 'now, right now, at the moment, currently, presently, nowadays, these days, increasingly',
+        examples: [
+          { en: 'Global temperatures are rising faster than scientists previously predicted.', tr: 'Küresel sıcaklıklar, bilim insanlarının önceden tahmin ettiğinden daha hızlı yükseliyor.' },
+          { en: 'Researchers are currently investigating the long-term effects of microplastics.', tr: 'Araştırmacılar şu sıralar mikroplastiklerin uzun vadeli etkilerini inceliyor.' }
+        ],
+        tip: 'Durum bildiren fiiller (stative verbs: know, believe, belong, consist of, seem, understand) genellikle -ing almaz.'
+      },
+      {
+        name: 'Present Perfect Tense (Yakın Geçmiş / Etkisi Süren Zaman)',
+        formula: 'Özne + have / has + V3 (Past Participle)',
+        usage: 'Geçmişte belirsiz bir zamanda yapılmış ve etkisi/sonucu günümüzde devam eden eylemler ile geçmişte başlayıp hâlâ süren durumları anlatır.',
+        keywords: 'since, for, so far, up to now, until now, recently, lately, already, yet, ever, over the past decade',
+        examples: [
+          { en: 'Technological advancements have transformed modern communication over the last twenty years.', tr: 'Teknolojik gelişmeler son yirmi yılda modern iletişimi dönüştürdü.' },
+          { en: 'Scientists have not yet found a definitive cure for the disease.', tr: 'Bilim insanları hastalık için henüz kesin bir tedavi bulamadılar.' }
+        ],
+        tip: 'YDS Altın Kuralı: "Since + Simple Past (V2), Present Perfect (have/has V3)" kalıbı sınavlarda en sık sorulan zaman uyumudur.'
+      },
+      {
+        name: 'Present Perfect Continuous Tense',
+        formula: 'Özne + have / has + been + V-ing',
+        usage: 'Geçmişte başlayıp şu anda da kesintisiz devam eden eylemlerin sürekliliğini ve ne kadar süredir devam ettiğini vurgular.',
+        keywords: 'for + süreç, since + başlangıç, all day, for years',
+        examples: [
+          { en: 'Astronomers have been searching for habitable exoplanets for decades.', tr: 'Gökbilimciler onlarca yıldır yaşanabilir ötegezegenler aramaktadır.' }
+        ],
+        tip: 'Eylemin sonucuna/sayısına odaklanılıyorsa Present Perfect, eylemin süresine odaklanılıyorsa Present Perfect Continuous seçilir.'
+      }
+    ]
+  },
+  {
+    id: 'tenses-past',
+    title: '2. Past Tenses (Geçmiş Zamanlar)',
+    level: 'YDS & IELTS Kritik',
+    summary: 'Tarihsel olaylar, geçmişte yarım kalan eylemler ve geçmişin geçmişi (Past Perfect).',
+    sections: [
+      {
+        name: 'Simple Past Tense (Di’li Geçmiş Zaman)',
+        formula: 'Özne + V2 (Düzenli fiillerde -ed) | Olumsuz: did not + V1',
+        usage: 'Geçmişte belirli bir zamanda başlamış ve tamamlanmış olaylar, tarihsel olgular ve biyografilerde kullanılır.',
+        keywords: 'yesterday, ago, in 1995, last year, during the 19th century, formerly, once, in ancient times',
+        examples: [
+          { en: 'Alexander Fleming discovered penicillin accidentally in 1928.', tr: 'Alexander Fleming penisilini 1928 yılında tesadüfen keşfetti.' },
+          { en: 'Ancient civilisations relied heavily on rivers for agriculture and trade.', tr: 'Antik uygarlıklar tarım ve ticaret için büyük ölçüde nehirlere bel bağlamıştı.' }
+        ],
+        tip: 'Cümlede geçmişe ait net bir tarih veya "ago / in ancient times" varsa Present Perfect değil, kesinlikle Simple Past kullanılır.'
+      },
+      {
+        name: 'Past Continuous Tense (Şimdiki Zamanın Hikâyesi)',
+        formula: 'Özne + was / were + V-ing',
+        usage: 'Geçmişte belirli bir anda devam etmekte olan eylemleri veya bir eylem sürerken başka bir eylemin araya girmesini anlatır.',
+        keywords: 'while, as, just as, when (genellikle V2 ile kesilir)',
+        examples: [
+          { en: 'While the team was conducting the experiment, they noticed an unexpected chemical reaction.', tr: 'Ekip deneyi yürütürken beklenmedik bir kimyasal tepkime fark etti.' }
+        ],
+        tip: '"While / As" bağlacından hemen sonra genellikle Past Continuous (was/were V-ing), diğer tarafta Simple Past (V2) yer alır.'
+      },
+      {
+        name: 'Past Perfect Tense (Miş’li Geçmiş Zaman)',
+        formula: 'Özne + had + V3',
+        usage: 'Geçmişteki iki olaydan daha önce gerçekleşmiş olanı vurgular ("geçmişin geçmişi"). Tek başına kullanılmaz, mutlaka geçmişte bir referans noktası ister.',
+        keywords: 'by the time, before, after, until, as soon as, already (past bağlamda)',
+        examples: [
+          { en: 'By the time rescue teams arrived at the area, the flood had already destroyed dozens of houses.', tr: 'Kurtarma ekipleri bölgeye ulaştığında, sel onlarca evi çoktan yıkmıştı.' }
+        ],
+        tip: 'By the time + Simple Past (V2), Past Perfect (had V3) kalıbı YDS gramer sorularının vazgeçilmezidir.'
+      }
+    ]
+  },
+  {
+    id: 'tenses-future',
+    title: '3. Future Tenses (Gelecek Zamanlar)',
+    level: 'IELTS Writing & YDS',
+    summary: 'Tahminler, planlar, gelecekte belirli bir anda sürecek veya tamamlanmış olacak eylemler.',
+    sections: [
+      {
+        name: 'Future Simple (will) & Be Going To',
+        formula: 'Özne + will + V1  |  Özne + am/is/are going to + V1',
+        usage: '"Will" kanıta dayanmayan tahminler, anlık kararlar ve akademik öngörülerde (predict, expect, probably); "be going to" ise mevcut kanıta dayalı tahminlerde ve önceden planlanmış niyetlerde kullanılır.',
+        keywords: 'tomorrow, next year, soon, in the future, probably, likely, predict, expect',
+        examples: [
+          { en: 'Artificial intelligence will likely reshape the global labor market within two decades.', tr: 'Yapay zekâ muhtemelen yirmi yıl içinde küresel iş gücü piyasasını yeniden şekillendirecek.' }
+        ],
+        tip: 'IELTS Writing Task 2’de gelecek öngörüleri yazarken "will" yerine "is likely to / is expected to" kullanmak puanını artırır.'
+      },
+      {
+        name: 'Future Perfect Tense (Gelecekte Tamamlanmış Eylem)',
+        formula: 'Özne + will have + V3',
+        usage: 'Gelecekte belirli bir tarihe veya olaya kadar tamamlanmış olacak eylemleri ifade eder.',
+        keywords: 'by + gelecek zaman (by 2030, by next month, by the end of the century)',
+        examples: [
+          { en: 'By 2050, the world population will have reached nearly 10 billion people.', tr: '2050 yılına gelindiğinde dünya nüfusu neredeyse 10 milyara ulaşmış olacak.' }
+        ],
+        tip: '"By + gelecek zaman" gördüğünde aklına ilk olarak Future Perfect (will have V3) gelmelidir.'
+      }
+    ]
+  },
+  {
+    id: 'conditionals',
+    title: '4. Conditionals (If Clauses - Koşul Cümleleri)',
+    level: 'YDS & IELTS Yüksek Öncelik',
+    summary: 'Gerçek koşullar, hayali/varsayımsal durumlar, geçmişteki pişmanlıklar ve devrik (inversion) yapılar.',
+    sections: [
+      {
+        name: 'Type 0 & Type 1 (Gerçek ve Olası Koşullar)',
+        formula: 'Type 0: If + V1, V1  |  Type 1: If + V1, will / can / may / should + V1',
+        usage: 'Type 0 her zaman doğru olan bilimsel yasaları; Type 1 ise gerçekleşmesi muhtemel gelecek durumlarını anlatır.',
+        keywords: 'if, unless (= if not), provided that, as long as, on condition that',
+        examples: [
+          { en: 'If governments do not take immediate action, coastal cities will face severe flooding.', tr: 'Hükümetler acil önlem almazsa kıyı şehirleri şiddetli sellerle karşı karşıya kalacak.' },
+          { en: 'Unless carbon emissions are reduced, global warming will accelerate.', tr: 'Karbon salınımları azaltılmadıkça küresel ısınma hızlanacaktır.' }
+        ],
+        tip: '"Unless" zaten olumsuz anlam taşır (-medikçe/-madıkça); bu yüzden unless’li yan cümlede tekrar "not" kullanılmaz.'
+      },
+      {
+        name: 'Type 2 (Şu Anki Gerçek Dışı / Hayali Durum)',
+        formula: 'If + Simple Past (V2 / were), would / could / might + V1',
+        usage: 'Şu anda gerçek olmayan, hayali veya gerçekleşmesi çok düşük olasılıklı durumları anlatır. Tüm öznelerle "were" kullanılır.',
+        keywords: 'If I were you, Were + Özne + to V1 (devrik yapı)',
+        examples: [
+          { en: 'If renewable energy were cheaper, developing countries would adopt it much faster.', tr: 'Yenilenebilir enerji daha ucuz olsaydı, gelişmekte olan ülkeler onu çok daha hızlı benimserdi.' }
+        ],
+        tip: 'YDS Devrik Yapı: "If it were not for..." = "Were it not for..." (Olmasaydı).'
+      },
+      {
+        name: 'Type 3 & Mixed Conditionals (Geçmişteki Gerçek Dışı Durum)',
+        formula: 'Type 3: If + had V3, would / could / might + have V3',
+        usage: 'Geçmişte yaşanmış olayların tersini hayal etmek için kullanılır. Mixed Type’ta ise geçmişteki bir koşulun bugünkü sonucu (If + had V3, would + V1) anlatılır.',
+        keywords: 'Had + Özne + V3 (devrik yapı), But for (olmasaydı)',
+        examples: [
+          { en: 'If the warning system had functioned properly, thousands of lives could have been saved.', tr: 'Uyarı sistemi düzgün çalışsaydı, binlerce hayat kurtarılabilirdi.' },
+          { en: 'Had they invested in education earlier, the economy would be stronger today. (Mixed)', tr: 'Eğitime daha erken yatırım yapsalardı, ekonomi bugün daha güçlü olurdu.' }
+        ],
+        tip: 'YDS’de "If" atılıp "Had" başa alınabilir: "Had the government intervened..." = "If the government had intervened..."'
+      }
+    ]
+  },
+  {
+    id: 'passive-modals',
+    title: '5. Passive Voice & Modals (Edilgen Çatı ve Kipler)',
+    level: 'Akademik Okuma & Yazma',
+    summary: 'Akademik metinlerin dili olan edilgen yapılar ve olasılık/zorunluluk/çıkarım kipleri.',
+    sections: [
+      {
+        name: 'Passive Voice (Edilgen Çatı)',
+        formula: 'be (am/is/are/was/were/been/being) + V3',
+        usage: 'Eylemi yapan kişiden ziyade eylemin kendisi veya etkilenen nesne önemli olduğunda kullanılır. Akademik makaleler ve IELTS Task 1 süreç tariflerinde zorunludur.',
+        keywords: 'by (tarafından), is believed to, is thought to, is estimated that',
+        examples: [
+          { en: 'Significant amounts of data were collected during the six-month clinical trial.', tr: 'Altı aylık klinik deney süresince önemli miktarda veri toplandı.' },
+          { en: 'The ancient temple is believed to have been built over 3,000 years ago.', tr: 'Antik tapınağın 3.000 yıldan daha uzun süre önce inşa edildiğine inanılmaktadır.' }
+        ],
+        tip: 'Cümle başında boşluktan sonra nesne yoksa ve fiil geçişli (nesne alan) bir fiilse %90 ihtimalle Passive yapı gerekir.'
+      },
+      {
+        name: 'Modals & Past Modals (Kipler ve Geçmiş Çıkarımlar)',
+        formula: 'Present: modal + V1  |  Past: modal + have + V3',
+        usage: 'Zorunluluk (must, have to), tavsiye (should, ought to), olasılık (may, might, could) ve geçmişe dair çıkarımlar (must have V3 = -mış olmalı, cannot have V3 = -mış olamaz, should have V3 = yapmalıydı ama yapmadı).',
+        keywords: 'must have V3 (güçlü geçmiş tahmin), could have V3 (mümkündü ama olmadı), should have V3 (pişmanlık/eleştiri)',
+        examples: [
+          { en: 'Early humans must have migrated across land bridges during the Ice Age.', tr: 'İlk insanlar Buzul Çağı sırasında kara köprülerinden göç etmiş olmalılar.' },
+          { en: 'Authorities should have implemented stricter regulations before the crisis escalated.', tr: 'Yetkililer kriz tırmanmadan önce daha sıkı düzenlemeler uygulamalıydı (ama uygulamadılar).' }
+        ],
+        tip: 'YDS Favorisi: "should have V3" her zaman geçmişte yapılmamış bir gerekliliği eleştirir.'
+      }
+    ]
+  },
+  {
+    id: 'conjunctions-clauses',
+    title: '6. Conjunctions & Relative Clauses (Bağlaçlar ve Sıfat Cümlecikleri)',
+    level: 'YDS %25 Soru Ağırlığı',
+    summary: 'Zıtlık, neden-sonuç, ekleme bağlaçları ile cümleleri birleştiren ilgi zamirleri.',
+    sections: [
+      {
+        name: 'Zıtlık Bağlaçları (Contrast)',
+        formula: 'Bağlaç + Cümle (S+V)  vs.  Edat + İsim / V-ing',
+        usage: 'İki zıt fikri birleştirir. Gramer sorularında arkalarından cümle mi yoksa isim öbeği mi aldıkları test edilir.',
+        keywords: 'Cümle alanlar: although, though, even though, whereas, while | İsim alanlar: despite, in spite of | Zarflar: however, nevertheless, nonetheless',
+        examples: [
+          { en: 'Although renewable energy requires high initial investment, it is cost-effective in the long run.', tr: 'Yenilenebilir enerji yüksek başlangıç yatırımı gerektirmesine rağmen, uzun vadede maliyet etkindir.' },
+          { en: 'Despite numerous warnings from experts, deforestation continues at an alarming rate.', tr: 'Uzmanların sayısız uyarısına rağmen ormansızlaşma endişe verici bir hızda devam ediyor.' }
+        ],
+        tip: 'Dikkat: "Despite the fact that" ifadesinin sonunda "that" olduğu için artık arkasından tam cümle gelir!'
+      },
+      {
+        name: 'Neden - Sonuç Bağlaçları (Cause & Effect)',
+        formula: 'Neden + Cümle / İsim  |  Sonuç + Cümle',
+        usage: 'Bir olayın sebebini veya doğurduğu sonucu açıklar.',
+        keywords: 'Neden (cümle): because, since, as | Neden (isim): because of, due to, owing to, on account of | Sonuç: therefore, thus, hence, consequently, as a result',
+        examples: [
+          { en: 'Many species are facing extinction due to habitat loss and climate change.', tr: 'Birçok tür, yaşam alanı kaybı ve iklim değişikliği nedeniyle yok olma tehlikesiyle karşı karşıya.' }
+        ],
+        tip: '"Due to / Owing to" ifadelerinden sonra fiil gelmez; isim veya isimleştirilmiş yapı (noun phrase) gelir.'
+      },
+      {
+        name: 'Relative Clauses (Sıfat Cümlecikleri)',
+        formula: 'İsim + who / which / that / whose / where / when',
+        usage: 'Kendinden önce gelen ismi niteler ve tanımlar. İki virgül arasında (Non-defining) kullanıldığında "that" kullanılamaz.',
+        keywords: 'who (insan), which (cansız/hayvan), whose (iyelik + isim), where (yer + tam cümle), in which (= where)',
+        examples: [
+          { en: 'Countries whose economies depend solely on tourism suffered greatly during the pandemic.', tr: 'Ekonomileri yalnızca turizme dayanan ülkeler salgın sırasında büyük zarar gördü.' }
+        ],
+        tip: '"Whose" hem insanlar hem de cansız varlıklar (countries whose economies...) için kullanılabilir ve hemen ardından yalın isim alır.'
+      }
+    ]
+  }
+];
+
+let W=[];try{W=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(W))}catch(e){}pushState()};
+let S={xp:0,streak:0,last:'',today:0,td:''};try{Object.assign(S,JSON.parse(localStorage.getItem(K+'_s')))}catch(e){}
+
+const day=d=>d.toISOString().slice(0,10);
+function xp(r){const t=day(new Date());if(S.td!=t){S.td=t;S.today=0}
+ if(S.last!=t){S.streak=S.last==day(new Date(Date.now()-864e5))?S.streak+1:1;S.last=t}
+ S.xp+={good:10,hard:3,again:1}[r];S.today++;roomScore(r);try{localStorage.setItem(K+'_s',JSON.stringify(S))}catch(e){}}
+
+let dk='all',ME=null,SB=null,ROOM=null,RM=[],cfg={},filt='all',tab='study',C=null,flip=false,Q=null,qd='en',R=null,q='',lim=50,msg='',rsc=false,bo=false,gSel='all';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const decks=()=>[...new Set(W.map(w=>w.d||'Kelime'))];
+const pool=()=>W.filter(w=>w.tr&&(dk=='all'||(w.d||'Kelime')==dk)&&(filt=='all'||w.s==filt));
+const wt=w=>({hard:4,new:2.5,learning:2,learned:.5}[w.s]||1)+Math.min(w.w||0,5)*1.5;
+
+function pick(p,avoid){const c=p.length>1?p.filter(w=>w.id!=avoid):p;let r=Math.random()*c.reduce((a,w)=>a+wt(w),0);for(const w of c){r-=wt(w);if(r<=0)return w}return c[c.length-1]}
+function mark(w,r){xp(r);w.w=w.w||0;w.k=w.k||0;
+ if(r=='again'){w.w++;w.k=0;if(w.s!='hard')w.s='learning'}
+ else if(r=='hard'){w.k=0;w.s='hard'}
+ else{w.k++;w.s=w.k>=2?'learned':'learning';if(w.w>0&&w.k>=2)w.w--}
+ save()}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+function parse(line){line=line.trim();if(!line)return null;
+ for(const s of ['\t',' - ',' – ',' — ','|',';','=',':',',']){const i=line.indexOf(s);if(i>0){
+  let en=line.slice(0,i).trim(),tr=line.slice(i+s.length).trim(),note='',m=en.match(/^(.+?)\s*[\(\[]([^\)\]]{1,14})[\)\]]$/);
+  if(m){en=m[1];note=m[2]}
+  m=tr.match(/^(.+?)\s*[\(\[]([^\)\]]{1,40})[\)\]]$/);if(m&&!note){tr=m[1];note=m[2]}
+  if(en&&tr)return{en,tr,note}}}
+ return{en:line,tr:'',note:''}}
+
+function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kelime')+'|'+w.en.toLowerCase()+'|'+w.tr.toLowerCase()));
+ for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
+  W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:x.tr||'',note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
+ if(!silent||n>0)save();return n}
+
+function loadEmbedded(silent=false){
+ const n=importText(KELIMELER,'YDS & IELTS En Çok Çıkan Kelimeler',true);
+ if(!silent){msg=n?n+' yeni kelime yüklendi.':'Tüm site kelimeleri zaten listenizde mevcut.';render()}
+}
+
+const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunamadı 🌱 Filtreyi değiştir ya da site listesini yeniden yükle.</p><button class="pri" data-a="reload">✨ Site kelimelerini yükle</button></div>';
+
+function head(){const n=W.length,l=W.filter(w=>w.s=='learned').length,p=n?Math.round(l/n*100):0;
+ $('#st').innerHTML=`<div class="pills"><span class="pill">🔥 ${S.streak} gün</span><span class="pill">⭐ ${S.xp} XP</span><span class="pill">🎯 bugün ${S.today}</span><span class="pill">📚 ${n}</span><span class="pill">✅ %${p}</span></div><div class="bar"><i style="width:${p}%"></i></div>`;
+ const showFilters=['study','card','quiz','write','list'].includes(tab);
+ $('#fl').style.display=showFilters?'flex':'none';
+ $('#dkc').style.display=showFilters?'flex':'none';
+ if(showFilters){
+  $('#fl').innerHTML=['all',...Object.keys(ST)].map(k=>`<button class="chip ${filt==k?'on':''}" data-a="filt" data-v="${k}">${k=='all'?'Hepsi':ST[k]} ${k=='all'?n:W.filter(w=>w.s==k).length}</button>`).join('');
+  $('#dkc').innerHTML=['all',...decks()].map(k=>`<button class="chip ${dk==k?'on':''}" data-a="deck" data-v="${esc(k)}">${k=='all'?'📖 Tüm dersler':esc(k)}</button>`).join('');
+ }
+ $('#tb').innerHTML=[['study','📚 Kelime Listesi'],['grammar','🎓 Konu Anlatımı'],['card','🔁 Tekrar'],['quiz','🧪 Test'],['write','✍️ Yazma'],['room','⚔️ Yarışma'],['list','➕ Yönet']].map(([k,t])=>`<button class="${tab==k?'on':''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
+
+function render(){head();({card:rCard,quiz:rQuiz,write:rWrite,list:rList,room:rRoom,study:rStudy,grammar:rGrammar})[tab]($('#m'))}
+
+function rGrammar(m){
+ const nav=`<div class="chips">${[['all','📚 Tüm Konular'],...GRAMMAR_MODULES.map(g=>[g.id,g.title.split('.')[0]+'. '+g.title.split('(')[0].replace(/^\d+\.\s*/,'').trim()])].map(([id,lbl])=>`<button class="chip ${gSel==id?'on':''}" data-a="gsel" data-v="${id}">${esc(lbl)}</button>`).join('')}</div>`;
+ const mods=GRAMMAR_MODULES.filter(g=>gSel=='all'||g.id==gSel);
+ m.innerHTML=nav+mods.map(g=>`
+  <div class="box">
+   <span class="g-badge">${esc(g.level)}</span>
+   <h3 style="margin:6px 0 4px">${esc(g.title)}</h3>
+   <p class="mu" style="margin-top:0">${esc(g.summary)}</p>
+   ${g.sections.map(sec=>`
+    <div class="g-sec">
+     <div style="font-weight:800;font-size:1.08rem">${esc(sec.name)}</div>
+     <div class="g-form">${esc(sec.formula)}</div>
+     <p style="margin:6px 0">${esc(sec.usage)}</p>
+     <div class="mu"><b>Anahtar İfadeler:</b> ${esc(sec.keywords)}</div>
+     ${sec.examples.map(ex=>`
+      <div class="g-ex">
+       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <b>${esc(ex.en)}</b>
+        <button style="padding:4px 9px;font-size:.82rem" data-a="speakraw" data-v="${esc(ex.en)}">🔊</button>
+       </div>
+       <div class="mu" style="margin-top:3px">${esc(ex.tr)}</div>
+      </div>
+     `).join('')}
+     ${sec.tip?`<div class="g-tip">💡 ${esc(sec.tip)}</div>`:''}
+    </div>
+   `).join('')}
+  </div>
+ `).join('');
+}
+
+function nextCard(){const p=pool();C=p.length?pick(p,C&&C.id):null;flip=false}
+function rCard(m){if(!C||!pool().includes(C))nextCard();if(!C)return m.innerHTML=empty();
+ m.innerHTML=`<div class="fc ${flip?'fl':''}" data-a="flip"><div class="in"><div class="face f"><div class="en">${esc(C.en)}</div><div class="mu">Çevirmek için dokun / Boşluk</div><div class="mu">${ST[C.s]}</div></div><div class="face b"><div class="tr">${esc(C.tr)}</div>${C.note?`<div class="mu">${esc(C.note)}</div>`:''}<div class="mu">${esc(C.en)}</div></div></div></div>
+ <div class="row"><button data-a="speak" title="S">🔊</button><button class="bad" data-a="rate" data-v="again">1 Tekrar</button><button class="wa" data-a="rate" data-v="hard">2 Zor</button><button class="ok" data-a="rate" data-v="good">3 Biliyorum</button></div>`}
+
+const ans=w=>qd=='en'?w.tr:w.en,qst=w=>qd=='en'?w.en:w.tr;
+function rQuiz(m){
+ if(!Q){m.innerHTML=`<div class="box"><div class="row"><button class="${qd=='en'?'on':''}" data-a="qdir" data-v="en">İngilizce → Türkçe</button><button class="${qd=='tr'?'on':''}" data-a="qdir" data-v="tr">Türkçe → İngilizce</button></div><button class="pri" data-a="qstart">Teste başla (10 soru)</button><p class="mu">${msg}</p></div>`;return}
+ if(Q.i>=Q.l.length){m.innerHTML=`<div class="box"><h3>Sonuç: ${Q.ok} / ${Q.l.length}</h3>${Q.bad.length?'<p>Yanlışlar:</p>'+Q.bad.map(w=>`<div>${esc(w.en)} — ${esc(w.tr)}</div>`).join(''):'<p class="okt">Hepsi doğru!</p>'}<button class="pri" data-a="qreset">Yeni test</button></div>`;return}
+ const w=Q.l[Q.i];
+ if(!Q.o){const all=W.filter(x=>x.tr&&x.id!=w.id&&ans(x).toLowerCase()!=ans(w).toLowerCase()),u=[];
+  for(const x of shuf(all)){if(u.length>=3)break;if(!u.some(y=>ans(y).toLowerCase()==ans(x).toLowerCase()))u.push(x)}
+  Q.o=shuf([w,...u]).map(ans)}
+ m.innerHTML=`<div class="mu">Soru ${Q.i+1}/${Q.l.length}</div><div class="card" style="cursor:default"><div class="en">${esc(qst(w))}</div>${qd=='en'?`<button data-a="speak">🔊</button>`:''}</div>
+ ${Q.o.map((o,i)=>`<button class="opt ${Q.a!=null?(o==ans(w)?'c':i==Q.a?'w':''):''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}
+ ${Q.a!=null?'<button class="pri" data-a="qnext">Sonraki (Enter)</button>':''}`}
+
+function nextW(){const p=pool();R=p.length?{w:pick(p,R&&R.w.id),h:0,r:null,v:''}:null}
+function rWrite(m){if(!R||!pool().includes(R.w))nextW();if(!R)return m.innerHTML=empty();
+ const w=R.w,hint=[...w.en].map((c,i)=>c==' '?' ':i<R.h?c:'_').join('');
+ m.innerHTML=`<div class="card" style="cursor:default"><div class="mu">Türkçesi:</div><div class="tr">${esc(w.tr)}</div>${w.note?`<div class="mu">${esc(w.note)}</div>`:''}<div class="en hint">${esc(R.r?w.en:hint)}</div></div>
+ <div class="row"><input id="wi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="İngilizcesini yaz" value="${esc(R.v)}" ${R.r?'disabled':''}><button class="pri" data-a="${R.r?'wnext':'wchk'}">${R.r?'Sonraki':'Kontrol'}</button>${R.r?'':'<button data-a="whint">💡 İpucu</button>'}</div>
+ ${R.r=='ok'?'<p class="okt">Doğru!</p>':R.r=='no'?'<p class="badt">Yanlış — doğrusu: '+esc(w.en)+'</p>':''}`;
+ if(!R.r)$('#wi').focus()}
+
+const rowsHtml=f=>f.slice(0,lim).map(w=>`<div class="rw ${w.tr?'':'miss'}" data-id="${w.id}"><input data-f="en" value="${esc(w.en)}"><input data-f="tr" value="${esc(w.tr)}" placeholder="Türkçe eksik"><input data-f="note" value="${esc(w.note)}" placeholder="tür / not"><input data-f="d" value="${esc(w.d||'Kelime')}" placeholder="deste"><select data-f="s">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${w.s==k?'selected':''}>${v}</option>`).join('')}</select><button data-a="del" data-v="${w.id}">✕</button></div>`).join('');
+const flt=()=>W.filter(w=>!q||(w.en+' '+w.tr).toLowerCase().includes(q));
+function rList(m){const f=flt();
+ m.innerHTML=`<div class="box"><input id="dn" list="dl" placeholder="Ders / deste adı (ör. Kendi Notlarım)" value="${dk=='all'?'':esc(dk)}"><datalist id="dl">${decks().map(d=>`<option value="${esc(d)}">`).join('')}</datalist><textarea id="pt" rows="4" placeholder="Kendi eklemek istediğin ekstra kelimeleri yaz (soru - cevap):&#10;abandon - terk etmek (v.)"></textarea><button class="pri" data-a="add">Ekle</button> <button data-a="reload">🔄 Site listesini güncelle</button> <span class="mu">${msg}</span></div>
+ <input id="sq" placeholder="Kartlarda ara…" value="${esc(q)}"><div id="rows">${rowsHtml(f)}</div>${f.length>lim?`<button data-a="more">Daha fazla (${f.length-lim})</button>`:''}
+ <details class="box" ${bo?'open':''}><summary>İlerleme Yedeği / Sıfırla</summary><textarea id="bk" rows="4" placeholder="Dışa aktarılan veya geri yüklenecek JSON verisi"></textarea><div class="row"><button data-a="ej">Dışa aktar (JSON)</button><button data-a="cp">Kopyala</button><button data-a="im">Geri yükle</button><button class="bad" data-a="rs">${rsc?'Emin misin? Evet, sıfırla':'İlerlemeyi sıfırla'}</button></div></details>`}
+
+function act(a,v){
+ if(a!='rs')rsc=false;
+ if(a=='tab'){tab=v;render()}
+ else if(a=='gsel'){gSel=v;render()}
+ else if(a=='filt'){filt=v;C=R=null;render()}
+ else if(a=='flip'){flip=!flip;const f=$('.fc');if(f)f.classList.toggle('fl',flip)}
+ else if(a=='reload'){loadEmbedded(false)}
+ else if(a=='sp'){speak(W.find(w=>w.id==v)?.en)}
+ else if(a=='speakraw'){speak(v)}
+ else if(a=='lbm'){lbm=v;const el=$('#lb');if(el)el.innerHTML=lb()}
+ else if(a=='dmake')duelMake()
+ else if(a=='djoin')duelJoin($('#dc').value)
+ else if(a=='dans')duelAns(+v)
+ else if(a=='dquit'){D=null;render()}
+ else if(a=='deck'){dk=v;C=R=Q=null;render()}
+ else if(a=='cfg'){cfg={u:$('#su').value.trim(),k:$('#sk').value.trim()};localStorage.setItem(K+'_cfg',JSON.stringify(cfg));initSB();render()}
+ else if(a=='login')login()
+ else if(a=='signup')signup()
+ else if(a=='logout'){SB.auth.signOut()}
+ else if(a=='rmake')makeRoom()
+ else if(a=='rjoin')joinRoom($('#rc').value)
+ else if(a=='radd')addRoom()
+ else if(a=='rref')refreshRoom()
+ else if(a=='rleave')leaveRoom()
+ else if(a=='speak'){speak(tab=='quiz'&&Q?Q.l[Q.i]?.en:C?.en)}
+ else if(a=='rate'){mark(C,v);nextCard();render()}
+ else if(a=='qdir'){qd=v;render()}
+ else if(a=='qstart'){const p=pool().slice();if(W.filter(w=>w.tr).length<2){msg='En az 2 kelime gerekli.';return render()}
+  const l=[];while(p.length&&l.length<10){const w=pick(p,0);l.push(w);p.splice(p.indexOf(w),1)}
+  Q={l,i:0,ok:0,bad:[],a:null,o:null};msg='';render()}
+ else if(a=='qans'){if(Q.a!=null)return;Q.a=+v;const w=Q.l[Q.i];
+  if(Q.o[Q.a]==ans(w)){Q.ok++;mark(w,'good')}else{Q.bad.push(w);mark(w,'again')}render()}
+ else if(a=='qnext'){Q.i++;Q.a=null;Q.o=null;render()}
+ else if(a=='qreset'){Q=null;render()}
+ else if(a=='wchk'){const x=$('#wi').value.trim();R.v=x;const ok=x.toLowerCase()==R.w.en.trim().toLowerCase();
+  mark(R.w,ok?'good':'again');R.r=ok?'ok':'no';render()}
+ else if(a=='whint'){R.v=$('#wi').value;if(R.h<R.w.en.length)R.h++;render()}
+ else if(a=='wnext'){nextW();render()}
+ else if(a=='add'){const n=importText($('#pt').value,$('#dn').value.trim()||'Kendi Notlarım');msg=n+' kart eklendi.';render()}
+ else if(a=='del'){W=W.filter(w=>w.id!=v);save();C=R=null;$('#rows').innerHTML=rowsHtml(flt());head()}
+ else if(a=='more'){lim+=50;render()}
+ else if(a=='ej'){bo=true;$('#bk').value=JSON.stringify(W.map(({en,tr,note,s,w,k,d})=>({en,tr,note,s,w,k,d})),null,1)}
+ else if(a=='cp'){const t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}}
+ else if(a=='im'){bo=true;const n=importText($('#bk').value);msg=n+' kart geri yüklendi.';render()}
+ else if(a=='rs'){if(!rsc){rsc=true;bo=true;return render()}W=[];loadEmbedded(true);C=R=Q=null;rsc=false;msg='Liste başlangıç haline sıfırlandı.';render()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id=='ssq'){sq=e.target.value.toLowerCase();$('#sr').innerHTML=studyHtml()}if(e.target.id=='sq'){q=e.target.value.toLowerCase();lim=50;$('#rows').innerHTML=rowsHtml(flt())}});
+document.addEventListener('change',e=>{const f=e.target.dataset.f,r=e.target.closest('.rw');if(!f||!r)return;
+ const w=W.find(x=>x.id==r.dataset.id);if(!w)return;w[f]=e.target.value.trim();
+ if(f=='s')w.k=0;r.classList.toggle('miss',!w.tr);save();head()});
+document.addEventListener('keydown',e=>{const t=e.target.tagName;
+ if(tab=='card'&&t!='INPUT'&&t!='TEXTAREA'&&t!='SELECT'&&C){
+  if(e.key==' '){e.preventDefault();act('flip')}
+  else if(e.key=='1'||e.key=='2'||e.key=='3')act('rate',['','again','hard','good'][+e.key]);
+  else if(e.key=='s'||e.key=='S')speak(C.en)}
+ else if(e.key=='Enter'){
+  if(tab=='write'&&R){e.preventDefault();act(R.r?'wnext':'wchk')}
+  else if(tab=='quiz'&&Q&&Q.a!=null&&Q.i<Q.l.length){e.preventDefault();act('qnext')}}});
+
+const deb=(f,t)=>{let i;return()=>{clearTimeout(i);i=setTimeout(f,t)}};
+const nm=()=>ME?(ME.user_metadata?.name||ME.email.split('@')[0]):'';
+const pushState=deb(async()=>{if(!SB||!ME)return;try{await SB.from('states').upsert({user_id:ME.id,data:{W,S},updated_at:new Date().toISOString()})}catch(e){}},1500);
+const pushRoom=deb(async()=>{if(!SB||!ME||!ROOM)return;try{await SB.from('room_members').upsert({room_code:ROOM.code,user_id:ME.id,name:nm(),score:ROOM.score,correct:ROOM.ok,total:ROOM.n,wk:ROOM.wk,wscore:ROOM.ws||0,updated_at:new Date().toISOString()})}catch(e){}},1200);
+function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(ROOM.wk!=wk()){ROOM.wk=wk();ROOM.ws=0}ROOM.score+=pt;ROOM.ws=(ROOM.ws||0)+pt;ROOM.n++;if(r=='good')ROOM.ok++;try{localStorage.setItem(K+'_room',JSON.stringify(ROOM))}catch(e){}pushRoom()}
+
+try{cfg=JSON.parse(localStorage.getItem(K+'_cfg'))||{}}catch(e){}
+const SB_URL='https://slnbzmsixqefojpjdtuq.supabase.co',SB_KEY='sb_publishable_FgYZgqN-XjI7NJZfKgKS9w_aFRtJIIF';
+function initSB(){const u=SB_URL||cfg.u,k=SB_KEY||cfg.k;if(!u||!k||!window.supabase)return;
+ SB=supabase.createClient(u,k);
+ SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})}
+async function pullState(){try{const{data}=await SB.from('states').select('data').eq('user_id',ME.id).maybeSingle();
+ if(data?.data){const d=data.data,ids=new Set(W.map(w=>w.id));(d.W||[]).forEach(w=>{if(!ids.has(w.id))W.push(w)});if(d.S&&d.S.xp>S.xp)S=d.S;save()}}catch(e){}render()}
+async function login(){const{error}=await SB.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value});msg=error?error.message:'';render()}
+async function signup(){const{error}=await SB.auth.signUp({email:$('#ae').value.trim(),password:$('#ap').value,options:{data:{name:$('#an').value.trim()}}});msg=error?error.message:'Kayıt tamam. E-posta onayı açıksa mailini onayla, sonra giriş yap.';render()}
+async function makeRoom(){const name=$('#rn').value.trim();if(!name){msg='Oda adı yaz.';return render()}
+ const code=Math.random().toString(36).slice(2,7).toUpperCase(),{error}=await SB.from('rooms').insert({code,name,owner:ME.id});
+ if(error){msg=error.message;return render()}await joinRoom(code)}
+async function joinRoom(code){code=code.trim().toUpperCase();
+ const{data:r}=await SB.from('rooms').select('*').eq('code',code).maybeSingle();if(!r){msg='Oda bulunamadı.';return render()}
+ const{data:me}=await SB.from('room_members').select('*').eq('room_code',code).eq('user_id',ME.id).maybeSingle();
+ ROOM={code,name:r.name,score:me?.score||0,ok:me?.correct||0,n:me?.total||0,wk:me?.wk,ws:me?.wscore||0};
+ await SB.from('room_members').upsert({room_code:code,user_id:ME.id,name:nm(),score:ROOM.score,correct:ROOM.ok,total:ROOM.n});
+ localStorage.setItem(K+'_room',JSON.stringify(ROOM));msg='';await refreshRoom();render()}
+async function refreshRoom(){if(!SB||!ME||!ROOM)return;
+ const[a,b]=await Promise.all([SB.from('room_members').select('*').eq('room_code',ROOM.code).order('score',{ascending:false}),SB.from('room_cards').select('*').eq('room_code',ROOM.code)]);
+ RM=a.data||[];
+ if(b.data&&b.data.length&&addItems(b.data.map(r=>({en:r.en,tr:r.tr,note:r.note,d:'👥 '+ROOM.name}))))render();
+ const el=$('#lb');if(el)el.innerHTML=lb()}
+async function addRoom(){const rows=$('#rt').value.split('\n').map(parse).filter(x=>x&&x.tr).map(x=>({room_code:ROOM.code,en:x.en,tr:x.tr,note:x.note}));
+ if(rows.length)await SB.from('room_cards').insert(rows);await refreshRoom();render()}
+async function leaveRoom(){await SB.from('room_members').delete().eq('room_code',ROOM.code).eq('user_id',ME.id);ROOM=null;RM=[];localStorage.removeItem(K+'_room');render()}
+
+let lbm='all';
+const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return day(d)};
+const wsc=r=>r.wk==wk()?(r.wscore||0):0,lsc=r=>lbm=='week'?wsc(r):r.score;
+const lb=()=>`<div class="row"><button class="${lbm=='week'?'':'on'}" data-a="lbm" data-v="all">Genel</button><button class="${lbm=='week'?'on':''}" data-a="lbm" data-v="week">Bu hafta</button></div>`+RM.slice().sort((a,b)=>lsc(b)-lsc(a)).map((r,i)=>`<div class="rw"><b>${['🥇','🥈','🥉'][i]||i+1}</b> ${esc(r.name)}${r.user_id==ME.id?' (sen)':''}<span style="margin-left:auto">${lsc(r)} puan · %${r.total?Math.round(r.correct/r.total*100):0} doğru</span></div>`).join('')||'<p class="mu">Henüz kimse yok.</p>';
+
+function rRoom(m){if(ME&&SB&&D)return m.innerHTML=duelView();
+ if(!window.supabase)return m.innerHTML='<div class="box">Supabase kütüphanesi yüklenemedi (internet bağlantısı?).</div>';
+ if(!SB)return m.innerHTML=`<div class="box"><h3>Supabase bağlantısı</h3><p class="mu">Project Settings → API: URL ve anon public key. İstersen dosyadaki SB_URL / SB_KEY alanlarına yaz.</p><input id="su" placeholder="https://xxxx.supabase.co" value="${esc(cfg.u||'')}"><input id="sk" placeholder="anon public key" value="${esc(cfg.k||'')}"><button class="pri" data-a="cfg">Bağlan</button></div>`;
+ if(!ME)return m.innerHTML=`<div class="box"><h3>Giriş / Kayıt</h3><input id="an" placeholder="Takma ad (kayıt için)"><input id="ae" type="email" placeholder="E-posta"><input id="ap" type="password" placeholder="Şifre (min 6)"><div class="row"><button class="pri" data-a="login">Giriş</button><button class="signup">Kayıt ol</button></div><p class="mu">${esc(msg)}</p></div>`;
+ m.innerHTML=`<div class="box"><b>👤 ${esc(nm())}</b> <button data-a="logout">Çıkış</button> <span class="mu">☁️ kartların ve ilerlemen hesabına senkron</span></div>`+(ROOM?
+ `<div class="box"><h3>🏆 ${esc(ROOM.name)} <span class="mu">kod: ${ROOM.code}</span></h3><p class="mu">Kodu arkadaşına gönder. Odadayken yaptığın her doğru +10 puan (zor +2). Ortak kartlar “👥 ${esc(ROOM.name)}” destesinde çıkar.</p><div id="lb">${lb()}</div></div>
+ <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
+ :`<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`)+duelBox();
+ refreshRoom()}
+
+let D=null,dm='';const DT=12;
+const duelBox=()=>`<div class="box"><h3>⚔️ Düello</h3><p class="mu">Aynı 8 soru, soru başına ${DT} sn, hız bonuslu. Ders: <b>${dk=='all'?'tüm dersler':esc(dk)}</b></p><button class="pri" data-a="dmake">Düello kur</button><input id="dc" placeholder="Düello kodu" style="text-transform:uppercase"><button data-a="djoin">Katıl</button><p class="mu">${esc(dm)}</p></div>`;
+async function duelMake(){const p=pool(),all=W.filter(x=>x.tr);if(p.length<4||all.length<4){dm='Bu derste en az 4 kart gerekli.';return render()}
+ const qs=shuf(p).slice(0,8).map(w=>{const u=[];for(const x of shuf(all)){if(u.length>=3)break;if(x.id!=w.id&&x.tr.toLowerCase()!=w.tr.toLowerCase()&&!u.includes(x.tr))u.push(x.tr)}return{q:w.en,a:w.tr,o:shuf([w.tr,...u])}});
+ const code=Math.random().toString(36).slice(2,7).toUpperCase(),{data,error}=await SB.from('duels').insert({code,host_name:nm(),qs}).select().single();
+ if(error){dm=error.message;return render()}D={code,me:'h',qs,i:0,sc:0,a:null,left:DT,row:data};dm='';render()}
+async function duelJoin(code){code=code.trim().toUpperCase();const{data:r}=await SB.from('duels').select('*').eq('code',code).maybeSingle();
+ if(!r){dm='Düello bulunamadı.';return render()}
+ let me='h';if(r.host!=ME.id){if(r.guest&&r.guest!=ME.id){dm='Düello dolu.';return render()}me='g';
+  if(!r.guest){const{data}=await SB.from('duels').update({guest:ME.id,guest_name:nm()}).eq('code',code).select().single();if(data)Object.assign(r,data)}}
+ D={code,me,qs:r.qs,i:r[me+'n']||0,sc:r[me+'score']||0,a:null,left:DT,row:r};dm='';render()}
+async function duelPoll(){if(!D||!SB)return;const{data}=await SB.from('duels').select('*').eq('code',D.code).maybeSingle();if(!data)return;
+ const had=D.row.guest;D.row=data;if(!had&&data.guest)render();else{const el=$('#dp');if(el)el.innerHTML=dp()}}
+function duelAns(i){if(!D||D.a!=null)return;const q=D.qs[D.i],k=D.me;D.a=i;if(q.o[i]==q.a)D.sc+=10+Math.ceil(D.left/2);
+ D.row[k+'score']=D.sc;D.row[k+'n']=D.i+1;SB.from('duels').update({[k+'score']:D.sc,[k+'n']:D.i+1}).eq('code',D.code).then(()=>{});
+ render();setTimeout(()=>{D.i++;D.a=null;D.left=DT;render()},1100)}
+function dp(){const r=D.row,me=D.me,op=me=='h'?'g':'h',N=D.qs.length,on=r[op=='h'?'host_name':'guest_name']||'?',os=r[op+'score']||0,oc=r[op+'n']||0,ms=r[me+'score']||0;let v='';
+ if(D.i>=N&&oc>=N)v=ms>os?'🎉 Kazandın!':ms<os?'😅 '+esc(on)+' kazandı':'🤝 Berabere';else if(D.i>=N)v='Rakibin bitirmesi bekleniyor…';
+ return `<div class="pills"><span class="pill">Sen ${ms} · ${Math.min(D.i,N)}/${N}</span><span class="pill">${esc(on)} ${os} · ${oc}/${N}</span></div>${v?`<h3>${v}</h3>`:''}`}
+function duelView(){const r=D.row,N=D.qs.length;
+ if(!r.guest)return `<div class="box"><h3>⚔️ Rakip bekleniyor</h3><p>Düello kodu: <b style="font-size:1.6rem">${D.code}</b></p><button class="bad" data-a="dquit">İptal</button></div>`;
+ if(D.i>=N)return `<div class="box"><div id="dp">${dp()}</div><button class="pri" data-a="dquit">Çık</button></div>`;
+ const q=D.qs[D.i];
+ return `<div class="box"><div id="dp">${dp()}</div></div><div class="bar"><i id="dt" style="width:${D.left/DT*100}%"></i></div><div class="card"><div class="mu">Soru ${D.i+1}/${N} · <span id="dl">${D.left} sn</span></div><div class="en">${esc(q.q)}</div></div>${q.o.map((o,i)=>`<button class="opt ${D.a!=null?(o==q.a?'c':i==D.a?'w':''):''}" data-a="dans" data-v="${i}">${esc(o)}</button>`).join('')}`}
+setInterval(()=>{if(!D||tab!='room'||!D.row.guest||D.a!=null||D.i>=D.qs.length)return;D.left--;const t=$('#dt');if(t)t.style.width=D.left/DT*100+'%';const x=$('#dl');if(x)x.textContent=D.left+' sn';if(D.left<=0)duelAns(-1)},1000);
+setInterval(duelPoll,2000);
+
+let sq='';
+function studyHtml(){const f=W.filter(w=>(dk=='all'||(w.d||'Kelime')==dk)&&(!sq||(w.en+' '+w.tr+' '+w.note).toLowerCase().includes(sq)));
+ if(!f.length)return W.length?'<div class="box">Sonuç yok.</div>':empty();
+ const g={};f.slice(0,500).forEach(w=>(g[w.d||'Kelime']=g[w.d||'Kelime']||[]).push(w));
+ return Object.entries(g).map(([d,a])=>`<details class="box" open><summary><b>${esc(d)}</b> <span class="mu">${a.length} kelime</span></summary>${a.map(w=>`<div class="sr"><div><b class="sen">${esc(w.en)}</b> <span class="mu">${esc(w.note)}</span><div>${w.tr?esc(w.tr):'<i class="badt">cevap eksik</i>'}</div></div><span class="pill">${ST[w.s]}</span><button data-a="sp" data-v="${w.id}">🔊</button></div>`).join('')}</details>`).join('')}
+function rStudy(m){m.innerHTML=`<input id="ssq" placeholder="Kelime veya anlam ara…" value="${esc(sq)}"><div id="sr">${studyHtml()}</div>`}
+
+function importText(t,d0,silent=false){t=t.trim();let items=[],d=d0||(dk=='all'?'Kelime':dk);
+ try{if(t[0]=='[')items=JSON.parse(t);else t.split('\n').forEach(l=>{l=l.trim();if(!l)return;
+  if(l[0]=='#'){d=l.replace(/^#+\s*/,'')||d;return}
+  const p=l.split(';'),x=p.length>=2&&(p[3]===undefined||ST[p[3]])?{en:p[0].trim(),tr:p[1].trim(),note:(p[2]||'').trim(),s:p[3],d:(p[4]||'').trim()||d}:parse(l);
+  if(x){x.d=x.d||d;items.push(x)}})}catch(e){return 0}
+ return addItems(items,silent)}
+
+setInterval(()=>{if(tab=='room'&&ROOM)refreshRoom()},5000);
+
+loadEmbedded(true);
+initSB();
+render();
+</script></body></html>
