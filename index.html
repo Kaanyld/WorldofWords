@@ -591,7 +591,7 @@ surgery - ameliyat (isim)
 waste - atık; israf (isim)
 chemical - kimyasal (sıfat)
 exploration - keşif (isim)
-middle - orta (sıfat)
+middle - orta (isim)
 salt - tuz (isim)
 botanical - botanik, bitkisel (sıfat)
 honeybee - bal arısı (isim)
@@ -999,7 +999,7 @@ vision - görme; vizyon (isim)
 accident - kaza (isim)
 advocate - savunucu, destekçi (isim)
 astronomer - gökbilimci (isim)
-average - ortalama (isim)
+average - ortalama (sıfat)
 eventually - sonunda, nihayetinde (zarf)
 literacy - okuryazarlık (isim)
 meditation - meditasyon (isim)
@@ -1530,6 +1530,8 @@ const shuf=a=>a.slice().sort(()=>Math.random()-.5);
 const decks=()=>[...new Set(W.map(w=>w.d||'Kelime'))];
 const pool=()=>W.filter(w=>w.tr&&(dk=='all'||(w.d||'Kelime')==dk)&&(filt=='all'||w.s==filt));
 const wt=w=>({hard:4,new:2.5,learning:2,learned:.5}[w.s]||1)+Math.min(w.w||0,5)*1.5;
+const itemKey=w=>(w.d||'Kelime').trim().toLowerCase()+'|'+String(w.en||'').trim().toLowerCase()+'|'+String(w.tr||'').trim().toLowerCase();
+const stableId=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return 'w_'+(h>>>0).toString(36)};
 
 function pick(p,avoid){const c=p.length>1?p.filter(w=>w.id!=avoid):p;let r=Math.random()*c.reduce((a,w)=>a+wt(w),0);for(const w of c){r-=wt(w);if(r<=0)return w}return c[c.length-1]}
 function mark(w,r){xp(r);w.w=w.w||0;w.k=w.k||0;
@@ -1573,45 +1575,28 @@ function parse(line){
  return{en:raw,tr:'',note:''};
 }
 
-function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>(w.d||'Kelime')+'|'+w.en.toLowerCase()+'|'+w.tr.toLowerCase()));
- for(const x of a){if(!x||!x.en)continue;const k=(x.d||'Kelime')+'|'+x.en.toLowerCase()+'|'+(x.tr||'').toLowerCase();if(seen.has(k))continue;seen.add(k);
-  W.push({id:uid(),d:x.d||'Kelime',en:x.en,tr:splitMeaningsToLines(x.tr||''),note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
+function addItems(a,silent=false){let n=0;const seen=new Set(W.map(w=>itemKey(w)));
+ for(const x of a){if(!x||!x.en)continue;const tr=splitMeaningsToLines(x.tr||'');const d=x.d||'Kelime';const k=d.trim().toLowerCase()+'|'+String(x.en).trim().toLowerCase()+'|'+tr.trim().toLowerCase();if(seen.has(k))continue;seen.add(k);
+  W.push({id:stableId(k),d,en:x.en,tr,note:x.note||'',s:ST[x.s]?x.s:'new',w:x.w|0,k:x.k|0});n++}
  if(!silent||n>0)save();return n}
 
-function loadEmbedded(silent = false) {
-  const deckName = 'YDS & IELTS En Çok Çıkan Kelimeler';
-  const seen = new Set();
-  const parsed = [];
-
-  KELIMELER.split(/\r?\n/).forEach(l => {
-    const item = parse(l);
-    if (item && item.en) {
-      const k = deckName.toLowerCase() + '|' + item.en.toLowerCase() + '|' + item.tr.toLowerCase();
-      if (seen.has(k)) return;
-      seen.add(k);
-      parsed.push({
-        id: stableId(k),
-        d: deckName,
-        en: item.en,
-        tr: item.tr,
-        note: item.note || '',
-        s: 'new',
-        w: 0,
-        k: 0
-      });
-    }
-  });
-
-  const existingCustom = W.filter(w => w.d !== deckName);
-  W = [...parsed, ...existingCustom];
-  save();
-  if (!silent) { msg = parsed.length + ' kelime yüklendi.'; render(); }
-}
-
-  const existingCustom = W.filter(w => w.d !== deckName);
-  W = [...parsed, ...existingCustom];
-  save();
-  if (!silent) { msg = parsed.length + ' kelime yüklendi.'; render(); }
+function loadEmbedded(silent=false){
+ const deckName='YDS & IELTS En Çok Çıkan Kelimeler';
+ const seen=new Set();
+ const parsed=[];
+ KELIMELER.split(/\r?\n/).forEach(l=>{
+  const item=parse(l);
+  if(item&&item.en){
+   const k=deckName.toLowerCase()+'|'+item.en.toLowerCase()+'|'+item.tr.toLowerCase();
+   if(seen.has(k))return;
+   seen.add(k);
+   parsed.push({id:stableId(k),d:deckName,en:item.en,tr:item.tr,note:item.note||'',s:'new',w:0,k:0});
+  }
+ });
+ const existingCustom=W.filter(w=>w.d!==deckName);
+ W=[...parsed,...existingCustom];
+ try{localStorage.setItem(K,JSON.stringify(W))}catch(e){}
+ if(!silent){msg=parsed.length+' kelime yüklendi.';render()}
 }
 
 const empty=()=>'<div class="box"><p>Seçili filtrede veya derste kelime bulunamadı 🌱 Filtreyi değiştir ya da site listesini yeniden yükle.</p><button class="pri" data-a="reload">✨ Site kelimelerini yükle</button></div>';
@@ -1751,13 +1736,8 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;
   else if(tab=='quiz'&&Q&&Q.a!=null&&Q.i<Q.l.length){e.preventDefault();act('qnext')}}});
 
 const deb=(f,t)=>{let i;return()=>{clearTimeout(i);i=setTimeout(f,t)}};
-const nm=()=>ME?(ME.user_metadata?.name||ME.email.split('@')[0]):'';const pushState = deb(async () => {
-  if (!SB || !ME) return;
-  const dedup = [...new Map(W.map(w => [itemKey(w), w])).values()];
-  try {
-    await SB.from('states').upsert({ user_id: ME.id, data: { W: dedup, S }, updated_at: new Date().toISOString() });
-  } catch (e) {}
-}, 1500);
+const nm=()=>ME?(ME.user_metadata?.name||ME.email.split('@')[0]):'';
+const pushState=deb(async()=>{if(!SB||!ME)return;const dedup=[...new Map(W.map(w=>[itemKey(w),w])).values()];try{await SB.from('states').upsert({user_id:ME.id,data:{W:dedup,S},updated_at:new Date().toISOString()})}catch(e){}},1500);
 const pushRoom=deb(async()=>{if(!SB||!ME||!ROOM)return;try{await SB.from('room_members').upsert({room_code:ROOM.code,user_id:ME.id,name:nm(),score:ROOM.score,correct:ROOM.ok,total:ROOM.n,wk:ROOM.wk,wscore:ROOM.ws||0,updated_at:new Date().toISOString()})}catch(e){}},1200);
 function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(ROOM.wk!=wk()){ROOM.wk=wk();ROOM.ws=0}ROOM.score+=pt;ROOM.ws=(ROOM.ws||0)+pt;ROOM.n++;if(r=='good')ROOM.ok++;try{localStorage.setItem(K+'_room',JSON.stringify(ROOM))}catch(e){}pushRoom()}
 
@@ -1771,33 +1751,12 @@ function initSB(){
   SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)});
  }catch(e){SB=null}
 }
-async function pullState() {
-  try {
-    const { data } = await SB.from('states').select('data').eq('user_id', ME.id).maybeSingle();
-    if (data?.data) {
-      const d = data.data;
-      const map = new Map(W.map(w => [itemKey(w), w]));
-      (d.W || []).forEach(rw => {
-        if (!rw || !rw.en) return;
-        const norm = { ...rw, tr: splitMeaningsToLines(rw.tr || ''), d: rw.d || 'Kelime' };
-        const key = itemKey(norm);
-        const cur = map.get(key);
-        if (!cur) {
-          map.set(key, { ...norm, id: norm.id || stableId(key) });
-        } else {
-          if (ST[norm.s] && cur.s === 'new') cur.s = norm.s;
-          cur.w = Math.max(cur.w || 0, norm.w || 0);
-          cur.k = Math.max(cur.k || 0, norm.k || 0);
-        }
-      });
-      W = [...map.values()];
-      if (d.S && d.S.xp > S.xp) S = d.S;
-      try { localStorage.setItem(K, JSON.stringify(W)); } catch (e) {}
-      pushState();
-    }
-  } catch (e) {}
-  render();
-}
+async function pullState(){try{const{data}=await SB.from('states').select('data').eq('user_id',ME.id).maybeSingle();
+ if(data?.data){const d=data.data,map=new Map(W.map(w=>[itemKey(w),w]));
+  (d.W||[]).forEach(rw=>{if(!rw||!rw.en)return;const norm={...rw,tr:splitMeaningsToLines(rw.tr||''),d:rw.d||'Kelime'};const key=itemKey(norm);const cur=map.get(key);
+   if(!cur){map.set(key,{...norm,id:norm.id||stableId(key)})}
+   else{if(ST[norm.s]&&cur.s=='new')cur.s=norm.s;cur.w=Math.max(cur.w||0,norm.w||0);cur.k=Math.max(cur.k||0,norm.k||0)}});
+  W=[...map.values()];if(d.S&&d.S.xp>S.xp)S=d.S;try{localStorage.setItem(K,JSON.stringify(W))}catch(e){}pushState()}}catch(e){}render()}
 async function login(){const{error}=await SB.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value});msg=error?error.message:'';render()}
 async function signup(){const{error}=await SB.auth.signUp({email:$('#ae').value.trim(),password:$('#ap').value,options:{data:{name:$('#an').value.trim()}}});msg=error?error.message:'Kayıt tamam. E-posta onayı açıksa mailini onayla, sonra giriş yap.';render()}
 async function makeRoom(){const name=$('#rn').value.trim();if(!name){msg='Oda adı yaz.';return render()}
