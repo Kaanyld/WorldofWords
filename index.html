@@ -1843,14 +1843,21 @@ function roomScore(r){if(!ROOM)return;const pt={good:10,hard:2,again:0}[r];if(RO
 try{cfg=JSON.parse(localStorage.getItem(K+'_cfg'))||{}}catch(e){}
 const SB_URL='https://slnbzmsixqefojpjdtuq.supabase.co',SB_KEY='sb_publishable_FgYZgqN-XjI7NJZfKgKS9w_aFRtJIIF';
 function initSB() {
-  const u = (cfg.u || SB_URL || '').trim();
-  const k = (cfg.k || SB_KEY || '').trim();
-  if (!u || !k || !window.supabase || typeof window.supabase.createClient !== 'function') {
+  const u = ((cfg && cfg.u) || SB_URL || '').trim();
+  const k = ((cfg && cfg.k) || SB_KEY || '').trim();
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
     SB = null;
+    msg = 'Supabase SDK yüklenemedi.';
+    return;
+  }
+  if (!u || !k) {
+    SB = null;
+    msg = 'Supabase URL veya Key eksik.';
     return;
   }
   try {
     SB = window.supabase.createClient(u, k);
+    msg = '';
     SB.auth.onAuthStateChange((_e, ss) => {
       ME = ss?.user || null;
       setTimeout(() => {
@@ -1866,8 +1873,34 @@ function initSB() {
     });
   } catch (err) {
     SB = null;
-    msg = 'Supabase başlatılamadı: ' + (err?.message || err);
+    msg = 'Supabase hatası: ' + (err && err.message ? err.message : String(err));
   }
+}
+
+function rRoom(m) {
+  if (!SB) initSB();
+  if (!SB) {
+    m.innerHTML = `<div class="box"><h3>Supabase bağlantısı</h3><p class="badt">${esc(msg || 'Bağlantı kurulamadı.')}</p><input id="su" placeholder="https://xxxx.supabase.co" value="${esc((cfg && cfg.u) || SB_URL || '')}"><input id="sk" placeholder="anon public key" value="${esc((cfg && cfg.k) || SB_KEY || '')}"><button class="pri" data-a="cfg">Bağlan</button></div>`;
+    return;
+  }
+  if (!ME) return m.innerHTML = authBox();
+  m.innerHTML = `<div class="box"><b>👤 ${esc(nm())}</b> <button data-a="logout">Çıkış</button> <span class="mu">☁️ kartların ve ilerlemen hesabına senkron</span></div>` + (ROOM
+    ? `<div class="box"><h3>🏆 ${esc(ROOM.name)} <span class="mu">kod: ${ROOM.code}</span></h3><p class="mu">Kodu arkadaşına gönder. Odadayken yaptığın her doğru +10 puan (zor +2). Ortak kartlar “👥 ${esc(ROOM.name)}” destesinde çıkar.</p><div id="lb">${lb()}</div></div>
+    <div class="box"><b>Ortak kart ekle</b><textarea id="rt" rows="3" placeholder="soru - cevap"></textarea><div class="row"><button class="pri" data-a="radd">Ekle</button><button class="rref" data-a="rref">Yenile</button><button class="bad" data-a="rleave">Ayrıl</button></div></div>`
+    : `<div class="box"><h3>Oda kur / katıl</h3><input id="rn" placeholder="Oda adı"><button class="pri" data-a="rmake">Oda kur</button><input id="rc" placeholder="Oda kodu" style="text-transform:uppercase"><button class="pri" data-a="rjoin">Katıl</button><p class="mu">${esc(msg)}</p></div>`);
+  refreshRoom();
+}
+
+function rDuelTab(m) {
+  if (!SB) initSB();
+  if (!SB) {
+    m.innerHTML = `<div class="box"><p class="badt">${esc(msg || 'Önce Supabase bağlantısı kurulmalı.')}</p><button class="pri" data-a="tab" data-v="room">Oda bağlantısına git</button></div>`;
+    return;
+  }
+  if (!ME) return m.innerHTML = authBox();
+  if (D) return m.innerHTML = duelView();
+  const p = pool();
+  m.innerHTML = `<div class="box"><h3>⚔️ Düello</h3><p class="mu">Kendi kelimelerinden 8 soru, soru başına ${DT} sn, otomatik sesli okuma ve hız bonusu.<br>Aktif kaynak: <b>${dk == 'all' ? 'Tüm dersler' : esc(dk)}</b> (${p.length} uygun kelime)</p><button class="pri" data-a="dmake">Düello kur</button><div class="row" style="margin-top:10px"><input id="dc" placeholder="Düello kodu" style="text-transform:uppercase"><button data-a="djoin">Katıl</button></div><p class="mu">${esc(dm)}</p></div>`;
 }
  SB=supabase.createClient(u,k);
  SB.auth.onAuthStateChange((_e,ss)=>{ME=ss?.user||null;setTimeout(()=>{if(ME){pullState();try{ROOM=JSON.parse(localStorage.getItem(K+'_room'))}catch(e){}refreshRoom()}else{ROOM=null}render()},0)})}
@@ -1976,7 +2009,7 @@ function importText(t,d0,silent=false,overwriteEmbedded=false){t=t.trim();let it
  return addItems(items,silent,overwriteEmbedded)}
 
 setInterval(()=>{if((tab=='room'&&ROOM)||(tab=='duel'&&D))refreshRoom()},5000);
-
+const parse = parseLineItem;
 loadEmbedded(true);
 initSB();
 render();
