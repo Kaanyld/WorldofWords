@@ -1639,11 +1639,21 @@ function rGrammar(m){
  `).join('');
 }
 
-function nextCard(){const p=pool();C=p.length?pick(p,C&&C.id):null;flip=false}
-function rCard(m){if(!C||!pool().includes(C))nextCard();if(!C)return m.innerHTML=empty();
- m.innerHTML=`<div class="fc ${flip?'fl':''}" data-a="flip"><div class="in"><div class="face f"><div class="en">${esc(C.en)}</div><div class="mu">Çevirmek için dokun / Boşluk</div><div class="mu">${ST[C.s]}</div></div><div class="face b"><div class="tr">${esc(C.tr)}</div>${C.note?`<div class="mu">${esc(C.note)}</div>`:''}<div class="mu">${esc(C.en)}</div></div></div></div>
- <div class="row"><button data-a="speak" title="S">🔊</button><button class="bad" data-a="rate" data-v="again">1 Tekrar</button><button class="wa" data-a="rate" data-v="hard">2 Zor</button><button class="ok" data-a="rate" data-v="good">3 Biliyorum</button></div>`}
+function nextCard(){
+ const p=pool();
+ if(!p.length){C=null;flip=false;return}
+ const prevId=C&&C.id;
+ C=pick(p,prevId);
+ flip=false;
+}
 
+function rCard(m){
+ const p=pool();
+ if(!p.length){C=null;return m.innerHTML=empty()}
+ if(!C||!p.some(x=>x.id===C.id))nextCard();
+ if(!C)return m.innerHTML=empty();
+ m.innerHTML=`<div class="fc ${flip?'fl':''}" data-a="flip"><div class="in"><div class="face f"><div class="en">${esc(C.en)}</div><div class="mu">Çevirmek için dokun / Boşluk</div><div class="mu">${ST[C.s]} · ${p.length} kart</div></div><div class="face b"><div class="tr">${esc(C.tr)}</div>${C.note?`<div class="mu">${esc(C.note)}</div>`:''}<div class="mu">${esc(C.en)}</div></div></div></div>
+ <div class="row"><button data-a="speak" title="S">🔊</button><button class="bad" data-a="rate" data-v="again">1 Tekrar</button><button class="wa" data-a="rate" data-v="hard">2 Zor</button><button class="ok" data-a="rate" data-v="good">3 Biliyorum</button></div>`}
 const formatQuizText=t=>String(t||'').replace(/\s*\n+\s*/g,', ').trim();
 const ans=w=>qd=='en'?formatQuizText(w.tr):w.en;
 const qst=w=>qd=='en'?w.en:formatQuizText(w.tr);
@@ -1656,9 +1666,9 @@ function rQuiz(m){
  if(!Q.o){const all=W.filter(x=>x.tr&&x.id!=w.id&&ans(x).toLowerCase()!=targetAns.toLowerCase()),u=[];
   for(const x of shuf(all)){if(u.length>=3)break;const cand=ans(x);if(!u.some(y=>y.toLowerCase()==cand.toLowerCase()))u.push(cand)}
   Q.o=shuf([targetAns,...u])}
- m.innerHTML=`<div class="mu">Soru ${Q.i+1}/${Q.l.length}</div><div class="card" style="cursor:default"><div class="en">${esc(qst(w))}</div>${qd=='en'?`<button data-a="speak">🔊</button>`:''}</div>
- ${Q.o.map((o,i)=>`<button class="opt ${Q.a!=null?(o==targetAns?'c':i==Q.a?'w':''):''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}
- ${Q.a!=null?'<button class="pri" data-a="qnext">Sonraki (Enter)</button>':''}`}
+ m.innerHTML=`<div class="mu">Soru ${Q.i+1}/${Q.l.length}</div><div class="card" style="cursor:default;min-height:150px"><div class="en">${esc(qst(w))}</div>${qd=='en'?`<button data-a="speak">🔊</button>`:''}</div>
+ ${Q.a!=null?'<button class="pri" style="width:100%;margin:6px 0" data-a="qnext">Sonraki (Enter)</button>':''}
+ ${Q.o.map((o,i)=>`<button class="opt ${Q.a!=null?(o==targetAns?'c':i==Q.a?'w':''):''}" data-a="qans" data-v="${i}">${esc(o)}</button>`).join('')}`}
 
 function nextW(){const p=pool();R=p.length?{w:pick(p,R&&R.w.id),h:0,r:null,v:''}:null}
 function rWrite(m){if(!R||!pool().includes(R.w))nextW();if(!R)return m.innerHTML=empty();
